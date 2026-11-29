@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T06:06:43Z",
+  "updated_at": "2026-11-29T14:37:03Z",
   "availability": [
     {
       "kind": "status",
@@ -11,18 +11,6 @@
       "position": "MID",
       "status": "Injured",
       "headline": "Cody Gakpo (MID): Calf injury - Expected back 2 Dec",
-      "url": "#/moves"
-    },
-    {
-      "kind": "status",
-      "badge": "Squad",
-      "source": "Squad Report",
-      "date": "2026-11-29",
-      "display_date": "Doubtful",
-      "player": "Victor Munoz",
-      "position": "MID",
-      "status": "Doubtful",
-      "headline": "Victor Munoz (MID): Knee injury - 75% chance of playing",
       "url": "#/moves"
     },
     {
@@ -149,10 +137,10 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
-      "date": "2026-11-28",
-      "display_date": "Nov 28",
-      "headline": "Gerrard on Anfield hat-trick against Everton after years of stick",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cw24erzj74p6o?at_medium=RSS&at_campaign=rss"
+      "date": "2026-11-29",
+      "display_date": "Nov 29",
+      "headline": "Work in progress but Liverpool find belief again with Iraola",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmn4k7vdqx4vo?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
@@ -160,8 +148,8 @@
       "source": "BBC Sport",
       "date": "2026-11-28",
       "display_date": "Nov 28",
-      "headline": "Work in progress but Liverpool find belief again with Iraola",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmn4k7vdqx4vo?at_medium=RSS&at_campaign=rss"
+      "headline": "Gerrard on Anfield hat-trick against Everton after years of stick",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cw24erzj74p6o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
@@ -194,6 +182,24 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-11-29",
+      "display_date": "Nov 29",
+      "headline": "Everton 1-1 Liverpool: Premier League – as it happened",
+      "url": "https://www.theguardian.com/football/live/2026/nov/29/everton-v-liverpool-premier-league-live"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-11-29",
+      "display_date": "Nov 29",
+      "headline": "Everton battle back to claim draw against Liverpool in frantic Merseyside derby",
+      "url": "https://www.theguardian.com/football/2026/nov/29/everton-liverpool-premier-league-match-report"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-11-28",
       "display_date": "Nov 28",
       "headline": "Basque to the future: Andoni Iraola fired up for first Merseyside derby",
@@ -216,24 +222,6 @@
       "display_date": "Nov 26",
       "headline": "Champions League review: Lille monster Bayern, De Bruyne’s sad return and more United chaos",
       "url": "https://www.theguardian.com/football/2026/nov/26/champions-league-review-lille-bayern-munich-kevin-de-bruyne-napoli"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-11-26",
-      "display_date": "Nov 26",
-      "headline": "Manchester United held in Lisbon: is Mauricio Pochettino just unlucky? – Football Weekly podcast",
-      "url": "https://www.theguardian.com/football/audio/2026/nov/26/manchester-united-held-in-lisbon-is-mauricio-pochettino-just-unlucky-football-weekly"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-11-26",
-      "display_date": "Nov 26",
-      "headline": "Manchester United, Liverpool and Spurs using same law firm to set up legal claim against City",
-      "url": "https://www.theguardian.com/football/2026/nov/26/manchester-united-liverpool-tottenham-arsenal-city-legal-claim-financial-breaches-damages"
     }
   ]
 }
