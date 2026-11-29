@@ -87,14 +87,16 @@ def run(offline: bool = False) -> dict[str, Any]:
         return stub
 
     headers = {"X-Auth-Token": api_key}
-    season_qs = f"?season={season_override}" if season_override.isdigit() else ""
+    target_year = int(season_override) if season_override.isdigit() else fallback_year
+    season_qs = f"?season={target_year}"
 
     payload: dict[str, Any] = {
         "live": True,
-        "season_year": int(season_override) if season_override.isdigit() else fallback_year,
-        "season": format_season_label(int(season_override) if season_override.isdigit() else fallback_year),
+        "season_year": target_year,
+        "season": format_season_label(target_year),
         "fetched_at": utc_now_iso(),
         "throttle": {},
+        "cl_finished_matches": [],
         "errors": [],
     }
 
@@ -116,7 +118,7 @@ def run(offline: bool = False) -> dict[str, Any]:
                     payload["season_year"] = detected_year
                     payload["season"] = format_season_label(detected_year)
         except Exception as exc:  # noqa: BLE001
-            # If an explicit ?season=YYYY override is not available yet on Football-Data.org, retry active season
+            # If ?season=YYYY is not available yet on Football-Data.org, retry active season without ?season=
             if season_qs and url.endswith(season_qs):
                 base_url = url[: -len(season_qs)]
                 try:
@@ -129,7 +131,6 @@ def run(offline: bool = False) -> dict[str, Any]:
                         if detected_year:
                             payload["season_year"] = detected_year
                             payload["season"] = format_season_label(detected_year)
-                            season_override = ""
                     continue
                 except Exception as exc2:  # noqa: BLE001
                     exc = exc2
@@ -137,21 +138,36 @@ def run(offline: bool = False) -> dict[str, Any]:
             payload["errors"].append(f"{key}: {exc}")
             print(f"[01_fetch_football_data] Warning on {key}: {exc}")
 
+    # Check if CL standings omitted 'form'; if so, fetch finished CL matches (1 call) to compute exact form
+    cl_blocks = (payload.get("cl_standings") or {}).get("standings") or []
+    cl_table = cl_blocks[0].get("table", []) if cl_blocks else []
+    cl_missing_form = bool(cl_table) and all(not r.get("form") for r in cl_table)
+
     # Fetch Liverpool matches for the detected (or requested) season
-    matches_url = f"{FOOTBALL_DATA_BASE}/teams/{LFC_FOOTBALL_DATA_ID}/matches"
-    if season_override.isdigit():
-        matches_url += f"?season={season_override}"
-    elif payload.get("pl_standings"):
-        matches_url += f"?season={payload['season_year']}"
+    matches_url = f"{FOOTBALL_DATA_BASE}/teams/{LFC_FOOTBALL_DATA_ID}/matches?season={payload['season_year']}"
 
     try:
         m_data, resp_headers = http_get_json_with_headers(matches_url, headers=headers)
         payload["matches"] = m_data.get("matches", [])
-        payload["throttle"] = _respect_fd_throttle(resp_headers, more_requests_coming=False)
+        payload["throttle"] = _respect_fd_throttle(resp_headers, more_requests_coming=cl_missing_form)
     except Exception as exc:  # noqa: BLE001
         payload["matches"] = []
         payload["errors"].append(f"matches: {exc}")
         print(f"[01_fetch_football_data] Warning on matches: {exc}")
+
+    if cl_missing_form:
+        try:
+            cl_m_url = f"{FOOTBALL_DATA_BASE}/competitions/CL/matches?season={payload['season_year']}&status=FINISHED"
+            cl_m_data, resp_headers = http_get_json_with_headers(cl_m_url, headers=headers)
+            payload["cl_finished_matches"] = cl_m_data.get("matches", [])
+            payload["throttle"] = _respect_fd_throttle(resp_headers, more_requests_coming=False)
+            print(
+                f"[01_fetch_football_data] Fetched {len(payload['cl_finished_matches'])} finished CL matches "
+                "to backfill missing standings form"
+            )
+        except Exception as exc:  # noqa: BLE001
+            payload["errors"].append(f"cl_finished_matches: {exc}")
+            print(f"[01_fetch_football_data] Warning on cl_finished_matches: {exc}")
 
     if payload.get("pl_standings") is None and not payload.get("matches"):
         payload["live"] = False

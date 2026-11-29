@@ -382,6 +382,52 @@ def _build_attendance(pl_standings: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _compute_form_from_fd_matches(raw_matches: list[dict[str, Any]]) -> dict[str, str]:
+    """Compute exact last-5 W/D/L form string per club from finished Football-Data.org matches."""
+    history: dict[str, list[str]] = defaultdict(list)
+    finished = [m for m in (raw_matches or []) if m.get("status") == "FINISHED"]
+    finished.sort(key=lambda m: (m.get("utcDate") or "", m.get("matchday") or 0))
+    for m in finished:
+        ft = (m.get("score") or {}).get("fullTime") or {}
+        hs, as_ = ft.get("home"), ft.get("away")
+        if hs is None or as_ is None:
+            continue
+        h_obj = m.get("homeTeam") or {}
+        a_obj = m.get("awayTeam") or {}
+        h_name = normalize_team_name(h_obj.get("shortName") or h_obj.get("name", ""))
+        a_name = normalize_team_name(a_obj.get("shortName") or a_obj.get("name", ""))
+        if hs > as_:
+            history[h_name].append("W")
+            history[a_name].append("L")
+        elif hs < as_:
+            history[h_name].append("L")
+            history[a_name].append("W")
+        else:
+            history[h_name].append("D")
+            history[a_name].append("D")
+    return {team: "".join(res[-5:]) for team, res in history.items()}
+
+
+def _backfill_standings_form(
+    standings: list[dict[str, Any]],
+    form_map: dict[str, str],
+    lfc_matches: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Populate missing form strings on any club row using derived match results."""
+    lfc_fallback = ""
+    if lfc_matches:
+        lfc_finished = [m for m in lfc_matches if m.get("status") == "FINISHED" and m.get("result")]
+        lfc_fallback = "".join(m["result"] for m in lfc_finished[-5:])
+
+    for row in standings:
+        if not row.get("form"):
+            derived = form_map.get(row["team"], "")
+            if not derived and row.get("is_lfc"):
+                derived = lfc_fallback
+            row["form"] = derived
+    return standings
+
+
 def _summarize_cup(name: str, code: str, matches: list[dict[str, Any]], entry_note: str) -> dict[str, Any]:
     played = [m for m in matches if m.get("status") == "FINISHED"]
     upcoming = [m for m in matches if m.get("status") != "FINISHED"]
@@ -468,6 +514,17 @@ def run() -> dict[str, Any]:
     elif not cl_matches:
         fallback_all = get_fallback_matches(season_year)
         cl_matches = [m for m in fallback_all if m["competition_code"] == "CL"]
+
+    # Backfill missing Form strings (Football-Data.org sometimes omits 'form' on standings)
+    if fpl_live:
+        fpl_standings_for_form = _build_pl_standings_from_fpl(fpl_raw)
+        pl_form_map = {r["team"]: r["form"] for r in fpl_standings_for_form if r.get("form")}
+    else:
+        pl_form_map = {}
+    _backfill_standings_form(pl_standings, pl_form_map, pl_matches)
+
+    cl_form_map = _compute_form_from_fd_matches(fd_raw.get("cl_finished_matches") or [])
+    _backfill_standings_form(cl_standings, cl_form_map, cl_matches)
 
     carabao_matches = espn_raw.get("carabao_cup") or []
     fa_cup_matches = espn_raw.get("fa_cup") or []
