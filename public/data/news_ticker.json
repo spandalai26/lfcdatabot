@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T18:36:50Z",
+  "updated_at": "2026-11-29T22:37:12Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -45,6 +45,15 @@
       "source": "BBC Sport",
       "date": "2026-11-29",
       "display_date": "Nov 29",
+      "headline": "Arsenal not at their best - but do they have realistic title rivals?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmq8l3xvp0vdo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-11-29",
+      "display_date": "Nov 29",
       "headline": "'Liverpool should've won that game' - Fan after derby draw",
       "url": "https://www.bbc.co.uk/sport/football/videos/c6x29x2rvrpgo?at_medium=RSS&at_campaign=rss"
     },
@@ -74,15 +83,6 @@
       "display_date": "Nov 28",
       "headline": "What does Gerrard think of Ngumoha?",
       "url": "https://www.bbc.co.uk/sport/football/videos/cmly701p777jo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-11-27",
-      "display_date": "Nov 27",
-      "headline": "Fans give conflicting Merseyside derby predictions",
-      "url": "https://www.bbc.co.uk/sport/football/videos/c6gqxnkw8k94o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
