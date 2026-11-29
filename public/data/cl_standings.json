@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-11-29T01:21:42Z",
+  "updated_at": "2026-11-29T06:06:39Z",
   "source": "Football-Data.org v4",
   "live": true,
   "standings": [
@@ -17,7 +17,7 @@
       "gd": 10,
       "points": 15,
       "ppg": 3.0,
-      "form": "",
+      "form": "WWWWW",
       "zone": "top8"
     },
     {
@@ -33,7 +33,7 @@
       "gd": 15,
       "points": 13,
       "ppg": 2.6,
-      "form": "",
+      "form": "DWWWW",
       "zone": "top8"
     },
     {
@@ -49,7 +49,7 @@
       "gd": 14,
       "points": 12,
       "ppg": 2.4,
-      "form": "",
+      "form": "WWWLW",
       "zone": "top8"
     },
     {
@@ -65,7 +65,7 @@
       "gd": 11,
       "points": 12,
       "ppg": 2.4,
-      "form": "",
+      "form": "WWLWW",
       "zone": "top8"
     },
     {
@@ -81,7 +81,7 @@
       "gd": 7,
       "points": 12,
       "ppg": 2.4,
-      "form": "",
+      "form": "WLWWW",
       "zone": "top8"
     },
     {
@@ -97,7 +97,7 @@
       "gd": 4,
       "points": 12,
       "ppg": 2.4,
-      "form": "",
+      "form": "WLWWW",
       "zone": "top8"
     },
     {
@@ -113,7 +113,7 @@
       "gd": 5,
       "points": 11,
       "ppg": 2.2,
-      "form": "",
+      "form": "DWDWW",
       "zone": "top8"
     },
     {
@@ -129,7 +129,7 @@
       "gd": 5,
       "points": 10,
       "ppg": 2.0,
-      "form": "",
+      "form": "DWWLW",
       "zone": "top8"
     },
     {
@@ -145,7 +145,7 @@
       "gd": 4,
       "points": 10,
       "ppg": 2.0,
-      "form": "",
+      "form": "DWLWW",
       "zone": "playoff"
     },
     {
@@ -161,7 +161,7 @@
       "gd": 2,
       "points": 10,
       "ppg": 2.0,
-      "form": "",
+      "form": "DWWLW",
       "zone": "playoff"
     },
     {
@@ -177,7 +177,7 @@
       "gd": 5,
       "points": 9,
       "ppg": 1.8,
-      "form": "",
+      "form": "LLWWW",
       "zone": "playoff"
     },
     {
@@ -193,7 +193,7 @@
       "gd": 4,
       "points": 9,
       "ppg": 1.8,
-      "form": "",
+      "form": "WWWLL",
       "zone": "playoff"
     },
     {
@@ -209,7 +209,7 @@
       "gd": 1,
       "points": 9,
       "ppg": 1.8,
-      "form": "",
+      "form": "LWWWL",
       "zone": "playoff"
     },
     {
@@ -225,7 +225,7 @@
       "gd": 0,
       "points": 9,
       "ppg": 1.8,
-      "form": "",
+      "form": "WWWLL",
       "zone": "playoff"
     },
     {
@@ -241,7 +241,7 @@
       "gd": 6,
       "points": 8,
       "ppg": 1.6,
-      "form": "",
+      "form": "LWDDW",
       "zone": "playoff"
     },
     {
@@ -257,7 +257,7 @@
       "gd": -4,
       "points": 8,
       "ppg": 1.6,
-      "form": "",
+      "form": "WWDLD",
       "zone": "playoff"
     },
     {
@@ -273,7 +273,7 @@
       "gd": 1,
       "points": 7,
       "ppg": 1.4,
-      "form": "",
+      "form": "LLDWW",
       "zone": "playoff"
     },
     {
@@ -289,7 +289,7 @@
       "gd": 1,
       "points": 7,
       "ppg": 1.4,
-      "form": "",
+      "form": "WLDWL",
       "zone": "playoff"
     },
     {
@@ -305,7 +305,7 @@
       "gd": 0,
       "points": 7,
       "ppg": 1.4,
-      "form": "",
+      "form": "DWLLW",
       "zone": "playoff"
     },
     {
@@ -321,7 +321,7 @@
       "gd": -4,
       "points": 7,
       "ppg": 1.4,
-      "form": "",
+      "form": "WDLWL",
       "zone": "playoff"
     },
     {
@@ -337,7 +337,7 @@
       "gd": 0,
       "points": 6,
       "ppg": 1.2,
-      "form": "",
+      "form": "LWWLL",
       "zone": "playoff"
     },
     {
@@ -353,7 +353,7 @@
       "gd": 0,
       "points": 6,
       "ppg": 1.2,
-      "form": "",
+      "form": "WWLLL",
       "zone": "playoff"
     },
     {
@@ -369,7 +369,7 @@
       "gd": -4,
       "points": 6,
       "ppg": 1.2,
-      "form": "",
+      "form": "WLLWL",
       "zone": "playoff"
     },
     {
@@ -385,7 +385,7 @@
       "gd": -5,
       "points": 6,
       "ppg": 1.2,
-      "form": "",
+      "form": "WLLWL",
       "zone": "playoff"
     },
     {
@@ -401,7 +401,7 @@
       "gd": 2,
       "points": 5,
       "ppg": 1.0,
-      "form": "",
+      "form": "DLWLD",
       "zone": "eliminated"
     },
     {
@@ -417,7 +417,7 @@
       "gd": -1,
       "points": 4,
       "ppg": 0.8,
-      "form": "",
+      "form": "LLLWD",
       "zone": "eliminated"
     },
     {
@@ -433,7 +433,7 @@
       "gd": -3,
       "points": 4,
       "ppg": 0.8,
-      "form": "",
+      "form": "LWLDL",
       "zone": "eliminated"
     },
     {
@@ -449,7 +449,7 @@
       "gd": -5,
       "points": 4,
       "ppg": 0.8,
-      "form": "",
+      "form": "DLWLL",
       "zone": "eliminated"
     },
     {
@@ -465,7 +465,7 @@
       "gd": -5,
       "points": 4,
       "ppg": 0.8,
-      "form": "",
+      "form": "WDLLL",
       "zone": "eliminated"
     },
     {
@@ -481,7 +481,7 @@
       "gd": -5,
       "points": 4,
       "ppg": 0.8,
-      "form": "",
+      "form": "LLWLD",
       "zone": "eliminated"
     },
     {
@@ -497,7 +497,7 @@
       "gd": -7,
       "points": 3,
       "ppg": 0.6,
-      "form": "",
+      "form": "LLLLW",
       "zone": "eliminated"
     },
     {
@@ -513,7 +513,7 @@
       "gd": -8,
       "points": 3,
       "ppg": 0.6,
-      "form": "",
+      "form": "LLLWL",
       "zone": "eliminated"
     },
     {
@@ -529,7 +529,7 @@
       "gd": -9,
       "points": 3,
       "ppg": 0.6,
-      "form": "",
+      "form": "LLLWL",
       "zone": "eliminated"
     },
     {
@@ -545,7 +545,7 @@
       "gd": -14,
       "points": 3,
       "ppg": 0.6,
-      "form": "",
+      "form": "LLLLW",
       "zone": "eliminated"
     },
     {
@@ -561,7 +561,7 @@
       "gd": -5,
       "points": 1,
       "ppg": 0.2,
-      "form": "",
+      "form": "LLDLL",
       "zone": "eliminated"
     },
     {
@@ -577,7 +577,7 @@
       "gd": -18,
       "points": 0,
       "ppg": 0.0,
-      "form": "",
+      "form": "LLLLL",
       "zone": "eliminated"
     }
   ]
