@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LFC Data Bot — Liverpool FC Stats, Standings &amp; Analytics</title>
+    <meta
+      name="description"
+      content="An automated data dashboard tracking Liverpool Football Club across the Premier League and Champions League with live stats, xG analytics, historical comparisons, and season projections."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <a href="#/" class="brand" data-nav="home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>LFC Data Bot</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="#/squad" data-nav="squad">Squad</a>
+          <a href="#/moves" data-nav="moves">Moves</a>
+          <a href="#/about" data-nav="about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="app" class="page-container">
+      <div class="loading-state">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading Liverpool FC data…</p>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand">LFC Data Bot</div>
+            <p class="footer-tagline">
+              An automated dashboard tracking Liverpool Football Club across the Premier League and Champions League with live stats, standings, xG and historical context.
+            </p>
+            <div class="footer-links">
+              <a href="#/">Dashboard</a>
+              <a href="#/squad">Squad</a>
+              <a href="#/moves">Moves</a>
+              <a href="#/about">About</a>
+              <a href="./data/manifest.json" target="_blank" rel="noopener">Data Manifest</a>
+            </div>
+          </div>
+          <div class="footer-meta" id="footer-meta">
+            <div>Updated automatically via GitHub Actions</div>
+            <div>Sources: Football-Data.org, Official FPL API, BBC / Guardian / ESPN RSS</div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          Inspired by <a href="https://dodgersdata.bot/" target="_blank" rel="noopener">dodgersdata.bot</a> · Built for Liverpool FC supporters · You'll Never Walk Alone.
+        </div>
+      </div>
+    </footer>
+
+    <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

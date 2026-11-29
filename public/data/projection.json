@@ -1,0 +1,139 @@
+{
+  "updated_at": "2026-11-29T00:50:39Z",
+  "season": "2026-27",
+  "trials": 3000,
+  "remaining_pl_matches": 27,
+  "projected_points": 67.9,
+  "projected_gd": 23.4,
+  "p10_points": 59,
+  "median_points": 68,
+  "p90_points": 76,
+  "title_pct": 2.8,
+  "top4_pct": 45.8,
+  "top5_ucl_pct": 65.2,
+  "cl_top8_pct": 79.4,
+  "contenders": [
+    {
+      "team": "Brighton",
+      "is_lfc": false,
+      "title_pct": 49.2
+    },
+    {
+      "team": "Arsenal",
+      "is_lfc": false,
+      "title_pct": 33.8
+    },
+    {
+      "team": "Brentford",
+      "is_lfc": false,
+      "title_pct": 7.4
+    },
+    {
+      "team": "Man City",
+      "is_lfc": false,
+      "title_pct": 4.8
+    },
+    {
+      "team": "Liverpool",
+      "is_lfc": true,
+      "title_pct": 2.8
+    },
+    {
+      "team": "Leeds",
+      "is_lfc": false,
+      "title_pct": 1.8
+    }
+  ],
+  "points_histogram": [
+    {
+      "bin_start": 54,
+      "bin_end": 55,
+      "label": "54-55",
+      "pct": 1.6
+    },
+    {
+      "bin_start": 56,
+      "bin_end": 57,
+      "label": "56-57",
+      "pct": 3.0
+    },
+    {
+      "bin_start": 58,
+      "bin_end": 59,
+      "label": "58-59",
+      "pct": 4.6
+    },
+    {
+      "bin_start": 60,
+      "bin_end": 61,
+      "label": "60-61",
+      "pct": 6.1
+    },
+    {
+      "bin_start": 62,
+      "bin_end": 63,
+      "label": "62-63",
+      "pct": 8.9
+    },
+    {
+      "bin_start": 64,
+      "bin_end": 65,
+      "label": "64-65",
+      "pct": 9.8
+    },
+    {
+      "bin_start": 66,
+      "bin_end": 67,
+      "label": "66-67",
+      "pct": 11.7
+    },
+    {
+      "bin_start": 68,
+      "bin_end": 69,
+      "label": "68-69",
+      "pct": 11.2
+    },
+    {
+      "bin_start": 70,
+      "bin_end": 71,
+      "label": "70-71",
+      "pct": 11.3
+    },
+    {
+      "bin_start": 72,
+      "bin_end": 73,
+      "label": "72-73",
+      "pct": 9.8
+    },
+    {
+      "bin_start": 74,
+      "bin_end": 75,
+      "label": "74-75",
+      "pct": 7.6
+    },
+    {
+      "bin_start": 76,
+      "bin_end": 77,
+      "label": "76-77",
+      "pct": 5.1
+    },
+    {
+      "bin_start": 78,
+      "bin_end": 79,
+      "label": "78-79",
+      "pct": 3.5
+    },
+    {
+      "bin_start": 80,
+      "bin_end": 81,
+      "label": "80-81",
+      "pct": 2.2
+    },
+    {
+      "bin_start": 82,
+      "bin_end": 83,
+      "label": "82-83",
+      "pct": 1.1
+    }
+  ]
+}

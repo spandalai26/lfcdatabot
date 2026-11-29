@@ -1,0 +1,186 @@
+{
+  "updated_at": "2026-11-29T00:50:37Z",
+  "note": "Premier League average home attendance and stadium capacity benchmarks (Anfield Road Stand expansion: 61,276).",
+  "clubs": [
+    {
+      "team": "Man Utd",
+      "is_lfc": false,
+      "stadium": "Old Trafford",
+      "avg_attendance": 73747,
+      "capacity": 74310,
+      "fill_pct": 99.2,
+      "rank": 1
+    },
+    {
+      "team": "Spurs",
+      "is_lfc": false,
+      "stadium": "Tottenham Hotspur Stadium",
+      "avg_attendance": 61127,
+      "capacity": 62850,
+      "fill_pct": 97.3,
+      "rank": 2
+    },
+    {
+      "team": "Liverpool",
+      "is_lfc": true,
+      "stadium": "Anfield",
+      "avg_attendance": 60324,
+      "capacity": 61276,
+      "fill_pct": 98.4,
+      "rank": 3
+    },
+    {
+      "team": "Arsenal",
+      "is_lfc": false,
+      "stadium": "Emirates Stadium",
+      "avg_attendance": 60251,
+      "capacity": 60704,
+      "fill_pct": 99.3,
+      "rank": 4
+    },
+    {
+      "team": "Man City",
+      "is_lfc": false,
+      "stadium": "Etihad Stadium",
+      "avg_attendance": 52756,
+      "capacity": 53400,
+      "fill_pct": 98.8,
+      "rank": 5
+    },
+    {
+      "team": "Newcastle",
+      "is_lfc": false,
+      "stadium": "St James' Park",
+      "avg_attendance": 52187,
+      "capacity": 52305,
+      "fill_pct": 99.8,
+      "rank": 6
+    },
+    {
+      "team": "Everton",
+      "is_lfc": false,
+      "stadium": "Hill Dickinson Stadium",
+      "avg_attendance": 51850,
+      "capacity": 52888,
+      "fill_pct": 98.0,
+      "rank": 7
+    },
+    {
+      "team": "Sunderland",
+      "is_lfc": false,
+      "stadium": "Stadium of Light",
+      "avg_attendance": 46420,
+      "capacity": 49000,
+      "fill_pct": 94.7,
+      "rank": 8
+    },
+    {
+      "team": "Aston Villa",
+      "is_lfc": false,
+      "stadium": "Villa Park",
+      "avg_attendance": 42082,
+      "capacity": 42657,
+      "fill_pct": 98.7,
+      "rank": 9
+    },
+    {
+      "team": "Chelsea",
+      "is_lfc": false,
+      "stadium": "Stamford Bridge",
+      "avg_attendance": 39672,
+      "capacity": 40341,
+      "fill_pct": 98.3,
+      "rank": 10
+    },
+    {
+      "team": "Leeds",
+      "is_lfc": false,
+      "stadium": "Elland Road",
+      "avg_attendance": 36840,
+      "capacity": 37645,
+      "fill_pct": 97.9,
+      "rank": 11
+    },
+    {
+      "team": "Brighton",
+      "is_lfc": false,
+      "stadium": "Amex Stadium",
+      "avg_attendance": 31482,
+      "capacity": 31876,
+      "fill_pct": 98.8,
+      "rank": 12
+    },
+    {
+      "team": "Coventry City",
+      "is_lfc": false,
+      "stadium": "Coventry Building Society Arena",
+      "avg_attendance": 30150,
+      "capacity": 32609,
+      "fill_pct": 92.5,
+      "rank": 13
+    },
+    {
+      "team": "Nott'm Forest",
+      "is_lfc": false,
+      "stadium": "City Ground",
+      "avg_attendance": 30018,
+      "capacity": 30404,
+      "fill_pct": 98.7,
+      "rank": 14
+    },
+    {
+      "team": "Ipswich",
+      "is_lfc": false,
+      "stadium": "Portman Road",
+      "avg_attendance": 29742,
+      "capacity": 30017,
+      "fill_pct": 99.1,
+      "rank": 15
+    },
+    {
+      "team": "Fulham",
+      "is_lfc": false,
+      "stadium": "Craven Cottage",
+      "avg_attendance": 26825,
+      "capacity": 29600,
+      "fill_pct": 90.6,
+      "rank": 16
+    },
+    {
+      "team": "Crystal Palace",
+      "is_lfc": false,
+      "stadium": "Selhurst Park",
+      "avg_attendance": 25120,
+      "capacity": 25486,
+      "fill_pct": 98.6,
+      "rank": 17
+    },
+    {
+      "team": "Hull City",
+      "is_lfc": false,
+      "stadium": "MKM Stadium",
+      "avg_attendance": 23480,
+      "capacity": 25586,
+      "fill_pct": 91.8,
+      "rank": 18
+    },
+    {
+      "team": "Brentford",
+      "is_lfc": false,
+      "stadium": "Gtech Community Stadium",
+      "avg_attendance": 17082,
+      "capacity": 17250,
+      "fill_pct": 99.0,
+      "rank": 19
+    },
+    {
+      "team": "Bournemouth",
+      "is_lfc": false,
+      "stadium": "Vitality Stadium",
+      "avg_attendance": 11184,
+      "capacity": 11307,
+      "fill_pct": 98.9,
+      "rank": 20
+    }
+  ]
+}

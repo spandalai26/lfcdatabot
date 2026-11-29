@@ -1,0 +1,299 @@
+{
+  "updated_at": "2026-11-29T00:32:37Z",
+  "availability": [
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-11-29",
+      "display_date": "Injured",
+      "player": "Cody Gakpo",
+      "position": "MID",
+      "status": "Injured",
+      "headline": "Cody Gakpo (MID): Calf injury - Expected back 2 Dec",
+      "url": "#/moves"
+    },
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-11-29",
+      "display_date": "Doubtful",
+      "player": "Victor Munoz",
+      "position": "MID",
+      "status": "Doubtful",
+      "headline": "Victor Munoz (MID): Knee injury - 75% chance of playing",
+      "url": "#/moves"
+    },
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-11-29",
+      "display_date": "Doubtful",
+      "player": "Ryan Gravenberch",
+      "position": "MID",
+      "status": "Doubtful",
+      "headline": "Ryan Gravenberch (MID): Foot injury - 25% chance of playing",
+      "url": "#/moves"
+    },
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-11-29",
+      "display_date": "Unavailable",
+      "player": "Stefan Bajčetić Maquieira",
+      "position": "MID",
+      "status": "Unavailable",
+      "headline": "Stefan Bajčetić Maquieira (MID): Has joined Celta Vigo permanently",
+      "url": "#/moves"
+    },
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-11-29",
+      "display_date": "Injured",
+      "player": "Conor Bradley",
+      "position": "DEF",
+      "status": "Injured",
+      "headline": "Conor Bradley (DEF): Knee injury - Expected back 12 Dec",
+      "url": "#/moves"
+    },
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-11-29",
+      "display_date": "Unavailable",
+      "player": "Curtis Jones",
+      "position": "MID",
+      "status": "Unavailable",
+      "headline": "Curtis Jones (MID): Has joined Internazionale permanently",
+      "url": "#/moves"
+    },
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-11-29",
+      "display_date": "Injured",
+      "player": "Hugo Ekitiké",
+      "position": "FWD",
+      "status": "Injured",
+      "headline": "Hugo Ekitiké (FWD): Achilles injury - Unknown return date",
+      "url": "#/moves"
+    },
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-11-29",
+      "display_date": "Unavailable",
+      "player": "Harvey Elliott",
+      "position": "MID",
+      "status": "Unavailable",
+      "headline": "Harvey Elliott (MID): Has joined Valencia on loan for the rest of the season",
+      "url": "#/moves"
+    },
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-11-29",
+      "display_date": "Injured",
+      "player": "Vitezslav Jaros",
+      "position": "GKP",
+      "status": "Injured",
+      "headline": "Vitezslav Jaros (GKP): Knee injury - Unknown return date",
+      "url": "#/moves"
+    },
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-11-29",
+      "display_date": "Injured",
+      "player": "Giovanni Leoni",
+      "position": "DEF",
+      "status": "Injured",
+      "headline": "Giovanni Leoni (DEF): Knee injury - Expected back 12 Dec",
+      "url": "#/moves"
+    },
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-11-29",
+      "display_date": "Unavailable",
+      "player": "Armin Pecsi",
+      "position": "GKP",
+      "status": "Unavailable",
+      "headline": "Armin Pecsi (GKP): Has joined TSV Hartberg on loan for the rest of the season",
+      "url": "#/moves"
+    },
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-11-29",
+      "display_date": "Unavailable",
+      "player": "Calvin Ramsay",
+      "position": "DEF",
+      "status": "Unavailable",
+      "headline": "Calvin Ramsay (DEF): Has joined St Mirren on loan for the rest of the season",
+      "url": "#/moves"
+    }
+  ],
+  "transfers": [
+    {
+      "date": "2026-08-29",
+      "type": "Signing",
+      "player": "Alexander Isak",
+      "detail": "Joined Liverpool FC on permanent transfer — added elite central finishing and pressing pace.",
+      "direction": "in"
+    },
+    {
+      "date": "2026-07-23",
+      "type": "Signing",
+      "player": "Hugo Ekitike",
+      "detail": "Signed permanent deal to reinforce central attacking depth across PL & UCL.",
+      "direction": "in"
+    },
+    {
+      "date": "2026-06-26",
+      "type": "Signing",
+      "player": "Milos Kerkez",
+      "detail": "Arrived at Anfield to strengthen left-back progression and overlapping width.",
+      "direction": "in"
+    },
+    {
+      "date": "2026-06-20",
+      "type": "Signing",
+      "player": "Florian Wirtz",
+      "detail": "Marquee creative signing adding elite chance creation between the lines.",
+      "direction": "in"
+    },
+    {
+      "date": "2026-06-01",
+      "type": "Signing",
+      "player": "Jeremie Frimpong",
+      "detail": "Signed to inject high-speed ball carrying and final-third threat on the right flank.",
+      "direction": "in"
+    },
+    {
+      "date": "2026-06-01",
+      "type": "Signing",
+      "player": "Giorgi Mamardashvili",
+      "detail": "Completed pre-agreed move to join Liverpool's goalkeeping union.",
+      "direction": "in"
+    },
+    {
+      "date": "2026-04-17",
+      "type": "Contract",
+      "player": "Virgil van Dijk",
+      "detail": "Club captain signed contract extension committing leadership at Anfield.",
+      "direction": "contract"
+    },
+    {
+      "date": "2026-04-11",
+      "type": "Contract",
+      "player": "Mohamed Salah",
+      "detail": "Signed contract extension continuing his record-breaking Anfield career.",
+      "direction": "contract"
+    }
+  ],
+  "news": [
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-11-28",
+      "display_date": "Nov 28",
+      "headline": "Gerrard on Anfield hat-trick against Everton after years of stick",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cw24erzj74p6o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-11-28",
+      "display_date": "Nov 28",
+      "headline": "Work in progress but Liverpool find belief again with Iraola",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmn4k7vdqx4vo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-11-28",
+      "display_date": "Nov 28",
+      "headline": "What does Gerrard think of Ngumoha?",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cmly701p777jo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-11-27",
+      "display_date": "Nov 27",
+      "headline": "Fans give conflicting Merseyside derby predictions",
+      "url": "https://www.bbc.co.uk/sport/football/videos/c6gqxnkw8k94o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-11-27",
+      "display_date": "Nov 27",
+      "headline": "What makes or breaks a high press?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/crgqxn1k283zo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-11-28",
+      "display_date": "Nov 28",
+      "headline": "Basque to the future: Andoni Iraola fired up for first Merseyside derby",
+      "url": "https://www.theguardian.com/football/2026/nov/28/andoni-iraola-first-merseyside-derby-liverpool-everton-premier-league"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-11-27",
+      "display_date": "Nov 27",
+      "headline": "Premier League: 10 things to look out for this weekend",
+      "url": "https://www.theguardian.com/football/2026/nov/27/premier-league-10-things-to-look-out-for-this-weekend"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-11-26",
+      "display_date": "Nov 26",
+      "headline": "Champions League review: Lille monster Bayern, De Bruyne’s sad return and more United chaos",
+      "url": "https://www.theguardian.com/football/2026/nov/26/champions-league-review-lille-bayern-munich-kevin-de-bruyne-napoli"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-11-26",
+      "display_date": "Nov 26",
+      "headline": "Manchester United held in Lisbon: is Mauricio Pochettino just unlucky? – Football Weekly podcast",
+      "url": "https://www.theguardian.com/football/audio/2026/nov/26/manchester-united-held-in-lisbon-is-mauricio-pochettino-just-unlucky-football-weekly"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-11-26",
+      "display_date": "Nov 26",
+      "headline": "Manchester United, Liverpool and Spurs using same law firm to set up legal claim against City",
+      "url": "https://www.theguardian.com/football/2026/nov/26/manchester-united-liverpool-tottenham-arsenal-city-legal-claim-financial-breaches-damages"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "lfc-data-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Automated Liverpool FC statistical dashboard and data pipeline inspired by Dodgers Data Bot",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "data:update": "python scripts/run_pipeline.py",
+    "data:seed": "python scripts/run_pipeline.py --offline"
+  },
+  "dependencies": {
+    "d3": "^7.9.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
