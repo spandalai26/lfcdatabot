@@ -1,13 +1,12 @@
 /**
- * about.js — /about page: architecture, data sources, live manifest status, and JSON downloads.
+ * about.js — /about page: architecture, refresh schedule, and data sources.
  */
 
 import { loadManifest } from '../lib/dataLoader.js';
-import { escapeHtml, fmtNum } from '../lib/formatters.js';
+import { escapeHtml } from '../lib/formatters.js';
 
 export async function renderAbout(root) {
   const manifest = await loadManifest();
-  const datasets = Object.entries(manifest.datasets || {});
 
   root.innerHTML = `
     <section class="dashboard-section first-section">
@@ -43,36 +42,6 @@ export async function renderAbout(root) {
             <li><strong>RSS Feeds:</strong> BBC Sport, The Guardian, and ESPN FC Liverpool headlines.</li>
           </ul>
         </div>
-      </div>
-
-      <div class="subsection-title">Published JSON datasets (manifest index)</div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Dataset</th>
-              <th>Description</th>
-              <th class="num">Size</th>
-              <th>Hash</th>
-              <th class="num">Download</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${datasets
-              .map(
-                ([key, meta]) => `
-              <tr>
-                <td><code>${escapeHtml(key)}</code></td>
-                <td style="white-space:normal;">${escapeHtml(meta.description)}</td>
-                <td class="num">${fmtNum(meta.bytes / 1024, 1)} KB</td>
-                <td><code>${escapeHtml(meta.hash)}</code></td>
-                <td class="num"><a href="${escapeHtml(meta.path)}" target="_blank" rel="noopener">JSON &nearr;</a></td>
-              </tr>
-            `
-              )
-              .join('')}
-          </tbody>
-        </table>
       </div>
     </section>
   `;
