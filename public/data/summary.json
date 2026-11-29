@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29T14:37:03Z",
-  "updated_display": "November 29, 2026 at 14:37 UTC",
+  "updated_at": "2026-11-29T18:36:50Z",
+  "updated_display": "November 29, 2026 at 18:36 UTC",
   "dateline_date": "November 29",
   "season": "2026-27",
   "phase": {
@@ -8,7 +8,7 @@
     "label": "Regular season",
     "pl_matches_played": 11,
     "cl_active": true,
-    "detected_at": "2026-11-29T14:37:03Z"
+    "detected_at": "2026-11-29T18:36:50Z"
   },
   "trend": "up",
   "headline": "How are Liverpool doing?",
@@ -71,7 +71,7 @@
     {
       "label": "Premier League rank",
       "value": "4th",
-      "sub": "Behind Arsenal (28 pts)",
+      "sub": "Behind Arsenal (29 pts)",
       "tone": "primary"
     },
     {
@@ -82,14 +82,14 @@
     },
     {
       "label": "Points back",
-      "value": "-6",
+      "value": "-7",
       "sub": "Arsenal lead",
       "tone": "alert"
     },
     {
       "label": "Goals scored",
       "value": "19",
-      "sub": "5th in PL · 1.58/match",
+      "sub": "7th in PL · 1.58/match",
       "tone": "primary"
     },
     {
@@ -112,8 +112,8 @@
     },
     {
       "label": "Projected points",
-      "value": "67",
-      "sub": "Title odds: 2.9% · Top 4: 42.4%",
+      "value": "68",
+      "sub": "Title odds: 4.7% · Top 4: 46.5%",
       "tone": "primary"
     }
   ],
@@ -131,12 +131,12 @@
     {
       "label": "Goals / match",
       "value": "1.58",
-      "sub": "5th in Premier League"
+      "sub": "7th in Premier League"
     },
     {
       "label": "Top scorer (PL)",
       "value": "Isak (7)",
-      "sub": "6.8 xG · 0.68/90"
+      "sub": "6.9 xG · 0.68/90"
     },
     {
       "label": "Top creator (PL)",

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T14:37:03Z",
+  "updated_at": "2026-11-29T18:36:50Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -45,6 +45,15 @@
       "source": "BBC Sport",
       "date": "2026-11-29",
       "display_date": "Nov 29",
+      "headline": "'Liverpool should've won that game' - Fan after derby draw",
+      "url": "https://www.bbc.co.uk/sport/football/videos/c6x29x2rvrpgo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-11-29",
+      "display_date": "Nov 29",
       "headline": "Work in progress but Liverpool find belief again with Iraola",
       "url": "https://www.bbc.co.uk/sport/football/articles/cmn4k7vdqx4vo?at_medium=RSS&at_campaign=rss"
     },
@@ -78,11 +87,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-11-27",
-      "display_date": "Nov 27",
-      "headline": "What makes or breaks a high press?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/crgqxn1k283zo?at_medium=RSS&at_campaign=rss"
+      "source": "The Guardian",
+      "date": "2026-11-29",
+      "display_date": "Nov 29",
+      "headline": "Iraola frustrated by Liverpool’s lack of ‘sharpness’ in derby draw with Everton",
+      "url": "https://www.theguardian.com/football/2026/nov/29/liverpool-everton-andoni-iraola-david-moyes-merseyside-derby-premier-league"
     },
     {
       "kind": "news",
@@ -99,17 +108,8 @@
       "source": "The Guardian",
       "date": "2026-11-29",
       "display_date": "Nov 29",
-      "headline": "Everton battle back to claim draw against Liverpool in frantic Merseyside derby",
+      "headline": "Everton battle back to draw with Liverpool in frantic Merseyside derby",
       "url": "https://www.theguardian.com/football/2026/nov/29/everton-liverpool-premier-league-match-report"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-11-28",
-      "display_date": "Nov 28",
-      "headline": "Basque to the future: Andoni Iraola fired up for first Merseyside derby",
-      "url": "https://www.theguardian.com/football/2026/nov/28/andoni-iraola-first-merseyside-derby-liverpool-everton-premier-league"
     },
     {
       "kind": "move",
