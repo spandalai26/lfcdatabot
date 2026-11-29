@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T00:32:37Z",
+  "updated_at": "2026-11-29T01:21:44Z",
   "availability": [
     {
       "kind": "status",
@@ -42,18 +42,6 @@
       "badge": "Squad",
       "source": "Squad Report",
       "date": "2026-11-29",
-      "display_date": "Unavailable",
-      "player": "Stefan Bajčetić Maquieira",
-      "position": "MID",
-      "status": "Unavailable",
-      "headline": "Stefan Bajčetić Maquieira (MID): Has joined Celta Vigo permanently",
-      "url": "#/moves"
-    },
-    {
-      "kind": "status",
-      "badge": "Squad",
-      "source": "Squad Report",
-      "date": "2026-11-29",
       "display_date": "Injured",
       "player": "Conor Bradley",
       "position": "DEF",
@@ -66,35 +54,11 @@
       "badge": "Squad",
       "source": "Squad Report",
       "date": "2026-11-29",
-      "display_date": "Unavailable",
-      "player": "Curtis Jones",
-      "position": "MID",
-      "status": "Unavailable",
-      "headline": "Curtis Jones (MID): Has joined Internazionale permanently",
-      "url": "#/moves"
-    },
-    {
-      "kind": "status",
-      "badge": "Squad",
-      "source": "Squad Report",
-      "date": "2026-11-29",
       "display_date": "Injured",
       "player": "Hugo Ekitiké",
       "position": "FWD",
       "status": "Injured",
       "headline": "Hugo Ekitiké (FWD): Achilles injury - Unknown return date",
-      "url": "#/moves"
-    },
-    {
-      "kind": "status",
-      "badge": "Squad",
-      "source": "Squad Report",
-      "date": "2026-11-29",
-      "display_date": "Unavailable",
-      "player": "Harvey Elliott",
-      "position": "MID",
-      "status": "Unavailable",
-      "headline": "Harvey Elliott (MID): Has joined Valencia on loan for the rest of the season",
       "url": "#/moves"
     },
     {
@@ -119,30 +83,6 @@
       "position": "DEF",
       "status": "Injured",
       "headline": "Giovanni Leoni (DEF): Knee injury - Expected back 12 Dec",
-      "url": "#/moves"
-    },
-    {
-      "kind": "status",
-      "badge": "Squad",
-      "source": "Squad Report",
-      "date": "2026-11-29",
-      "display_date": "Unavailable",
-      "player": "Armin Pecsi",
-      "position": "GKP",
-      "status": "Unavailable",
-      "headline": "Armin Pecsi (GKP): Has joined TSV Hartberg on loan for the rest of the season",
-      "url": "#/moves"
-    },
-    {
-      "kind": "status",
-      "badge": "Squad",
-      "source": "Squad Report",
-      "date": "2026-11-29",
-      "display_date": "Unavailable",
-      "player": "Calvin Ramsay",
-      "position": "DEF",
-      "status": "Unavailable",
-      "headline": "Calvin Ramsay (DEF): Has joined St Mirren on loan for the rest of the season",
       "url": "#/moves"
     }
   ],
