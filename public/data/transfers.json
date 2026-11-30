@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T14:37:31Z",
+  "updated_at": "2026-11-30T18:39:39Z",
   "availability": [
     {
       "kind": "status",
@@ -137,6 +137,15 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-11-30",
+      "display_date": "Nov 30",
+      "headline": "New football project set up in honour of Diogo Jota",
+      "url": "https://www.bbc.co.uk/news/articles/cwlyl102yz8po?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-11-29",
       "display_date": "Nov 29",
       "headline": "Arsenal not at their best - but do they have realistic title rivals?",
@@ -168,15 +177,6 @@
       "display_date": "Nov 28",
       "headline": "Gerrard on Anfield hat-trick against Everton after years of stick",
       "url": "https://www.bbc.co.uk/sport/football/videos/cw24erzj74p6o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-11-28",
-      "display_date": "Nov 28",
-      "headline": "What does Gerrard think of Ngumoha?",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cmly701p777jo?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
@@ -222,24 +222,6 @@
       "display_date": "Nov 28",
       "headline": "Basque to the future: Andoni Iraola fired up for first Merseyside derby",
       "url": "https://www.theguardian.com/football/2026/nov/28/andoni-iraola-first-merseyside-derby-liverpool-everton-premier-league"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "ESPN FC",
-      "date": "2026-11-30",
-      "display_date": "Nov 30",
-      "headline": "Arsenal-Man City was a tipping point: The Premier League's reputation is in shreds",
-      "url": "https://www.espn.com/soccer/story/_/id/50643449/premier-league-arsenal-man-city-var-viktor-gyokeres"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "ESPN FC",
-      "date": "2026-11-30",
-      "display_date": "Nov 30",
-      "headline": "Van Dijk criticises 'sloppy' Liverpool in Merseyside derby draw",
-      "url": "https://www.espn.com/soccer/story/_/id/50644024/virgil-van-dijk-liverpool-everton-derby"
     }
   ]
 }
