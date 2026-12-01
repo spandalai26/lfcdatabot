@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-01T18:48:06Z",
-  "updated_display": "December 1, 2026 at 18:48 UTC",
+  "updated_at": "2026-12-01T22:39:53Z",
+  "updated_display": "December 1, 2026 at 22:39 UTC",
   "dateline_date": "December 1",
   "season": "2026-27",
   "phase": {
@@ -8,7 +8,7 @@
     "label": "Regular season",
     "pl_matches_played": 12,
     "cl_active": true,
-    "detected_at": "2026-12-01T18:48:06Z"
+    "detected_at": "2026-12-01T22:39:53Z"
   },
   "trend": "up",
   "headline": "How are Liverpool doing?",
@@ -122,7 +122,7 @@
     {
       "label": "Projected points",
       "value": "68",
-      "sub": "Title odds: 4.7% · Top 4: 46.5%",
+      "sub": "Title odds: 4.5% · Top 4: 46.2%",
       "tone": "primary"
     }
   ],

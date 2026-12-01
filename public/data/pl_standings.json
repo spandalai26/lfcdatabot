@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-01T18:48:03Z",
+  "updated_at": "2026-12-01T22:39:50Z",
   "source": "Football-Data.org v4",
   "live": true,
   "standings": [
@@ -214,6 +214,22 @@
     },
     {
       "position": 14,
+      "team": "Coventry City",
+      "is_lfc": false,
+      "played": 13,
+      "won": 5,
+      "drawn": 0,
+      "lost": 8,
+      "gf": 15,
+      "ga": 24,
+      "gd": -9,
+      "points": 15,
+      "ppg": 1.15,
+      "form": "WLWLW",
+      "zone": "mid"
+    },
+    {
+      "position": 15,
       "team": "Nott'm Forest",
       "is_lfc": false,
       "played": 12,
@@ -229,35 +245,19 @@
       "zone": "mid"
     },
     {
-      "position": 15,
+      "position": 16,
       "team": "Ipswich",
       "is_lfc": false,
-      "played": 12,
+      "played": 13,
       "won": 3,
       "drawn": 3,
-      "lost": 6,
+      "lost": 7,
       "gf": 17,
-      "ga": 24,
-      "gd": -7,
+      "ga": 26,
+      "gd": -9,
       "points": 12,
-      "ppg": 1.0,
-      "form": "DLLDD",
-      "zone": "mid"
-    },
-    {
-      "position": 16,
-      "team": "Coventry City",
-      "is_lfc": false,
-      "played": 12,
-      "won": 4,
-      "drawn": 0,
-      "lost": 8,
-      "gf": 13,
-      "ga": 24,
-      "gd": -11,
-      "points": 12,
-      "ppg": 1.0,
-      "form": "LWLWL",
+      "ppg": 0.92,
+      "form": "LDLLD",
       "zone": "mid"
     },
     {
