@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T18:48:53Z",
+  "updated_at": "2026-12-02T22:40:57Z",
   "availability": [
     {
       "kind": "status",
@@ -182,6 +182,15 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-12-02",
+      "display_date": "Dec 2",
+      "headline": "Bradley Barcola’s first league goal lifts Liverpool to late win over Sunderland",
+      "url": "https://www.theguardian.com/football/2026/dec/02/liverpool-sunderland-premier-league-match-report"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-12-01",
       "display_date": "Dec 1",
       "headline": "Premier League news: Arteta insists Arsenal are ‘owed a lot’ over referee decisions",
@@ -213,15 +222,6 @@
       "display_date": "Nov 29",
       "headline": "Everton 1-1 Liverpool: Premier League – as it happened",
       "url": "https://www.theguardian.com/football/live/2026/nov/29/everton-v-liverpool-premier-league-live"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-11-29",
-      "display_date": "Nov 29",
-      "headline": "Everton battle back to draw with Liverpool in frantic Merseyside derby",
-      "url": "https://www.theguardian.com/football/2026/nov/29/everton-liverpool-premier-league-match-report"
     }
   ]
 }
