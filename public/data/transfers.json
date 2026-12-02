@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-01T22:39:53Z",
+  "updated_at": "2026-12-02T06:09:02Z",
   "availability": [
     {
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "display_date": "Injured",
       "player": "Cody Gakpo",
       "position": "MID",
@@ -17,7 +17,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "display_date": "Injured",
       "player": "Ryan Gravenberch",
       "position": "MID",
@@ -29,7 +29,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "display_date": "Injured",
       "player": "Conor Bradley",
       "position": "DEF",
@@ -41,7 +41,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "display_date": "Injured",
       "player": "Hugo Ekitiké",
       "position": "FWD",
@@ -53,7 +53,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "display_date": "Injured",
       "player": "Vitezslav Jaros",
       "position": "GKP",
@@ -65,7 +65,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "display_date": "Injured",
       "player": "Giovanni Leoni",
       "position": "DEF",
@@ -222,6 +222,24 @@
       "display_date": "Nov 29",
       "headline": "Everton battle back to draw with Liverpool in frantic Merseyside derby",
       "url": "https://www.theguardian.com/football/2026/nov/29/everton-liverpool-premier-league-match-report"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "ESPN FC",
+      "date": "2026-12-01",
+      "display_date": "Dec 1",
+      "headline": "Transfer rumors, news: AC Milan eye swoop for Van Dijk, Fernandes",
+      "url": "https://www.espn.com/soccer/story/_/id/50651521/transfer-rumors-news-liverpool-man-united-milan-fernandes-van-dijk"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "ESPN FC",
+      "date": "2026-11-30",
+      "display_date": "Nov 30",
+      "headline": "Arsenal-Man City was a tipping point: The Premier League's reputation is in shreds",
+      "url": "https://www.espn.com/soccer/story/_/id/50643449/premier-league-arsenal-man-city-var-viktor-gyokeres"
     }
   ]
 }
