@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-02T22:40:53Z",
+  "updated_at": "2026-12-03T06:09:34Z",
   "source": "Official FPL API (Opta xG/xA) + ESPN Roster",
   "benchmark_xgi": 0.42,
   "players": [
@@ -9,10 +9,10 @@
       "name": "Alexander Isak",
       "position": "FWD",
       "minutes": 1011,
-      "latest_xgi": 0.98,
-      "season_xgi_90": 0.72,
+      "latest_xgi": 0.95,
+      "season_xgi_90": 0.71,
       "trend": "up",
-      "delta": 0.04,
+      "delta": 0.01,
       "values": [
         {
           "match": 1,
@@ -60,7 +60,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.98
+          "xgi": 0.95
         }
       ]
     },
@@ -69,10 +69,10 @@
       "name": "Rio Ngumoha",
       "position": "MID",
       "minutes": 399,
-      "latest_xgi": 0.83,
+      "latest_xgi": 0.82,
       "season_xgi_90": 0.67,
       "trend": "up",
-      "delta": 0.19,
+      "delta": 0.18,
       "values": [
         {
           "match": 1,
@@ -116,7 +116,7 @@
         },
         {
           "match": 11,
-          "xgi": 0.83
+          "xgi": 0.82
         }
       ]
     },
@@ -125,10 +125,10 @@
       "name": "Bradley Barcola",
       "position": "MID",
       "minutes": 750,
-      "latest_xgi": 0.7,
+      "latest_xgi": 0.71,
       "season_xgi_90": 0.53,
       "trend": "up",
-      "delta": 0.05,
+      "delta": 0.06,
       "values": [
         {
           "match": 1,
@@ -172,7 +172,7 @@
         },
         {
           "match": 11,
-          "xgi": 0.7
+          "xgi": 0.71
         }
       ]
     },
@@ -181,10 +181,10 @@
       "name": "Dominik Szoboszlai",
       "position": "MID",
       "minutes": 841,
-      "latest_xgi": 0.41,
+      "latest_xgi": 0.42,
       "season_xgi_90": 0.47,
       "trend": "down",
-      "delta": -0.02,
+      "delta": -0.01,
       "values": [
         {
           "match": 1,
@@ -228,7 +228,7 @@
         },
         {
           "match": 11,
-          "xgi": 0.41
+          "xgi": 0.42
         }
       ]
     },
@@ -341,10 +341,10 @@
       "name": "Victor Munoz",
       "position": "MID",
       "minutes": 566,
-      "latest_xgi": 0.36,
-      "season_xgi_90": 0.36,
+      "latest_xgi": 0.33,
+      "season_xgi_90": 0.35,
       "trend": "up",
-      "delta": 0.13,
+      "delta": 0.1,
       "values": [
         {
           "match": 1,
@@ -392,7 +392,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.36
+          "xgi": 0.33
         }
       ]
     },
@@ -401,10 +401,10 @@
       "name": "Alexis Mac Allister",
       "position": "MID",
       "minutes": 944,
-      "latest_xgi": 0.22,
-      "season_xgi_90": 0.25,
+      "latest_xgi": 0.23,
+      "season_xgi_90": 0.26,
       "trend": "down",
-      "delta": -0.05,
+      "delta": -0.04,
       "values": [
         {
           "match": 1,
@@ -452,7 +452,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.22
+          "xgi": 0.23
         }
       ]
     },
@@ -521,10 +521,10 @@
       "name": "Virgil van Dijk",
       "position": "DEF",
       "minutes": 1170,
-      "latest_xgi": 0.18,
+      "latest_xgi": 0.17,
       "season_xgi_90": 0.1,
-      "trend": "up",
-      "delta": 0.0,
+      "trend": "down",
+      "delta": -0.01,
       "values": [
         {
           "match": 1,
@@ -572,7 +572,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.18
+          "xgi": 0.17
         }
       ]
     },
