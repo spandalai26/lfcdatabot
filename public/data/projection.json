@@ -1,47 +1,47 @@
 {
-  "updated_at": "2026-12-03T18:47:33Z",
+  "updated_at": "2026-12-03T22:40:14Z",
   "season": "2026-27",
   "trials": 3000,
   "remaining_pl_matches": 25,
-  "projected_points": 69.4,
-  "projected_gd": 25.0,
+  "projected_points": 69.3,
+  "projected_gd": 24.9,
   "p10_points": 61,
   "median_points": 69,
   "p90_points": 78,
-  "title_pct": 7.1,
-  "top4_pct": 55.1,
-  "top5_ucl_pct": 74.0,
+  "title_pct": 7.2,
+  "top4_pct": 54.4,
+  "top5_ucl_pct": 72.8,
   "cl_top8_pct": 79.4,
   "contenders": [
     {
       "team": "Arsenal",
       "is_lfc": false,
-      "title_pct": 36.5
+      "title_pct": 38.3
     },
     {
       "team": "Brighton",
       "is_lfc": false,
-      "title_pct": 34.9
+      "title_pct": 32.3
     },
     {
       "team": "Man City",
       "is_lfc": false,
-      "title_pct": 11.3
+      "title_pct": 11.9
     },
     {
       "team": "Brentford",
       "is_lfc": false,
-      "title_pct": 8.9
+      "title_pct": 8.6
     },
     {
       "team": "Liverpool",
       "is_lfc": true,
-      "title_pct": 7.1
+      "title_pct": 7.2
     },
     {
-      "team": "Leeds",
+      "team": "Bournemouth",
       "is_lfc": false,
-      "title_pct": 0.7
+      "title_pct": 0.6
     }
   ],
   "points_histogram": [
@@ -55,85 +55,85 @@
       "bin_start": 58,
       "bin_end": 59,
       "label": "58-59",
-      "pct": 2.8
+      "pct": 3.1
     },
     {
       "bin_start": 60,
       "bin_end": 61,
       "label": "60-61",
-      "pct": 4.7
+      "pct": 4.9
     },
     {
       "bin_start": 62,
       "bin_end": 63,
       "label": "62-63",
-      "pct": 7.2
+      "pct": 7.5
     },
     {
       "bin_start": 64,
       "bin_end": 65,
       "label": "64-65",
-      "pct": 9.6
+      "pct": 8.7
     },
     {
       "bin_start": 66,
       "bin_end": 67,
       "label": "66-67",
-      "pct": 10.9
+      "pct": 11.8
     },
     {
       "bin_start": 68,
       "bin_end": 69,
       "label": "68-69",
-      "pct": 13.3
+      "pct": 11.0
     },
     {
       "bin_start": 70,
       "bin_end": 71,
       "label": "70-71",
-      "pct": 12.0
+      "pct": 12.5
     },
     {
       "bin_start": 72,
       "bin_end": 73,
       "label": "72-73",
-      "pct": 10.8
+      "pct": 10.7
     },
     {
       "bin_start": 74,
       "bin_end": 75,
       "label": "74-75",
-      "pct": 9.4
+      "pct": 8.8
     },
     {
       "bin_start": 76,
       "bin_end": 77,
       "label": "76-77",
-      "pct": 5.9
+      "pct": 7.0
     },
     {
       "bin_start": 78,
       "bin_end": 79,
       "label": "78-79",
-      "pct": 4.8
+      "pct": 4.4
     },
     {
       "bin_start": 80,
       "bin_end": 81,
       "label": "80-81",
-      "pct": 2.6
+      "pct": 3.1
     },
     {
       "bin_start": 82,
       "bin_end": 83,
       "label": "82-83",
-      "pct": 1.7
+      "pct": 1.5
     },
     {
       "bin_start": 84,
       "bin_end": 85,
       "label": "84-85",
-      "pct": 0.8
+      "pct": 0.9
     }
   ]
 }

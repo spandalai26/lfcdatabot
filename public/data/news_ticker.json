@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T18:47:35Z",
+  "updated_at": "2026-12-03T22:40:15Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -45,6 +45,15 @@
       "source": "BBC Sport",
       "date": "2026-12-03",
       "display_date": "Dec 3",
+      "headline": "Liverpool opener included mistake, Pro Ref tells Sunderland",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cqd01y7zvdp1o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-03",
+      "display_date": "Dec 3",
       "headline": "Liverpool fan joyous after last-gasp Anfield winner",
       "url": "https://www.bbc.co.uk/sport/football/videos/c6p3ez158ejjo?at_medium=RSS&at_campaign=rss"
     },
@@ -74,15 +83,6 @@
       "display_date": "Nov 30",
       "headline": "New football project set up in honour of Diogo Jota",
       "url": "https://www.bbc.co.uk/news/articles/cwlyl102yz8po?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-11-29",
-      "display_date": "Nov 29",
-      "headline": "Arsenal not at their best - but do they have realistic title rivals?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmq8l3xvp0vdo?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
