@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T18:38:43Z",
+  "updated_at": "2026-12-04T22:37:37Z",
   "availability": [
     {
       "kind": "status",
@@ -222,24 +222,6 @@
       "display_date": "Nov 30",
       "headline": "Premier League: 10 talking points from the weekend’s action",
       "url": "https://www.theguardian.com/football/2026/nov/30/premier-league-10-talking-points-from-the-weekend-action"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "ESPN FC",
-      "date": "2026-12-04",
-      "display_date": "Dec 4",
-      "headline": "Were Liverpool right to pick Iraola over Alonso? A win over Chelsea would confirm it",
-      "url": "https://www.espn.com/soccer/story/_/id/50664323/liverpool-manager-chelsea-andoni-iraola-xabi-alonso"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "ESPN FC",
-      "date": "2026-12-03",
-      "display_date": "Dec 3",
-      "headline": "Liverpool, Chelsea win late; Man United lose again: Premier League reaction",
-      "url": "https://www.espn.com/soccer/story/_/id/50666720/premier-league-reaction-results-man-united-lose"
     }
   ]
 }
