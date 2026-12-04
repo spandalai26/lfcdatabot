@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T06:06:59Z",
+  "updated_at": "2026-12-04T14:37:56Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -43,6 +43,15 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-04",
+      "display_date": "Dec 4",
+      "headline": "'No conclusive image' the ball was out - Iraola",
+      "url": "https://www.bbc.co.uk/sport/football/videos/c8kgkx5g1y7do?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-03",
       "display_date": "Dec 3",
       "headline": "Liverpool opener included mistake, Pro Ref tells Sunderland",
@@ -78,11 +87,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-11-30",
-      "display_date": "Nov 30",
-      "headline": "New football project set up in honour of Diogo Jota",
-      "url": "https://www.bbc.co.uk/news/articles/cwlyl102yz8po?at_medium=RSS&at_campaign=rss"
+      "source": "The Guardian",
+      "date": "2026-12-04",
+      "display_date": "Dec 4",
+      "headline": "Van Dijk feels club museum visit helps players learn ‘good things and tragedy’ at Liverpool",
+      "url": "https://www.theguardian.com/football/2026/dec/04/virgil-van-dijk-club-museum-visit-helps-players-learn-liverpool"
     },
     {
       "kind": "news",
@@ -101,15 +110,6 @@
       "display_date": "Dec 2",
       "headline": "Bradley Barcola’s first league goal lifts Liverpool to late win over Sunderland",
       "url": "https://www.theguardian.com/football/2026/dec/02/liverpool-sunderland-premier-league-match-report"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-01",
-      "display_date": "Dec 1",
-      "headline": "Premier League news: Arteta insists Arsenal are ‘owed a lot’ over referee decisions",
-      "url": "https://www.theguardian.com/football/2026/dec/01/premier-league-news-mikel-arteta-arsenal-referees-liverpool-chelsea-everton"
     },
     {
       "kind": "move",
