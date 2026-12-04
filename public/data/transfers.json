@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-03T22:40:15Z",
+  "updated_at": "2026-12-04T06:06:59Z",
   "availability": [
     {
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "display_date": "Injured",
       "player": "Cody Gakpo",
       "position": "MID",
@@ -17,7 +17,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "display_date": "Injured",
       "player": "Ryan Gravenberch",
       "position": "MID",
@@ -29,7 +29,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "display_date": "Injured",
       "player": "Conor Bradley",
       "position": "DEF",
@@ -41,7 +41,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "display_date": "Injured",
       "player": "Hugo Ekitiké",
       "position": "FWD",
@@ -53,7 +53,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "display_date": "Injured",
       "player": "Vitezslav Jaros",
       "position": "GKP",
@@ -65,7 +65,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "display_date": "Injured",
       "player": "Giovanni Leoni",
       "position": "DEF",
@@ -182,6 +182,15 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-12-04",
+      "display_date": "Dec 4",
+      "headline": "Premier League: 10 things to look out for this weekend",
+      "url": "https://www.theguardian.com/football/2026/dec/04/premier-league-10-things-to-look-out-for-this-weekend"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-12-02",
       "display_date": "Dec 2",
       "headline": "Bradley Barcola’s first league goal lifts Liverpool to late win over Sunderland",
@@ -213,15 +222,6 @@
       "display_date": "Nov 29",
       "headline": "Iraola frustrated by Liverpool’s lack of ‘sharpness’ in derby draw with Everton",
       "url": "https://www.theguardian.com/football/2026/nov/29/liverpool-everton-andoni-iraola-david-moyes-merseyside-derby-premier-league"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-11-29",
-      "display_date": "Nov 29",
-      "headline": "Everton 1-1 Liverpool: Premier League – as it happened",
-      "url": "https://www.theguardian.com/football/live/2026/nov/29/everton-v-liverpool-premier-league-live"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T22:40:15Z",
+  "updated_at": "2026-12-04T06:06:59Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -7,7 +7,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "display_date": "Injured",
       "player": "Cody Gakpo",
       "position": "MID",
@@ -19,7 +19,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "display_date": "Injured",
       "player": "Ryan Gravenberch",
       "position": "MID",
@@ -31,7 +31,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "display_date": "Injured",
       "player": "Conor Bradley",
       "position": "DEF",
@@ -88,6 +88,15 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-12-04",
+      "display_date": "Dec 4",
+      "headline": "Premier League: 10 things to look out for this weekend",
+      "url": "https://www.theguardian.com/football/2026/dec/04/premier-league-10-things-to-look-out-for-this-weekend"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-12-02",
       "display_date": "Dec 2",
       "headline": "Bradley Barcola’s first league goal lifts Liverpool to late win over Sunderland",
@@ -101,15 +110,6 @@
       "display_date": "Dec 1",
       "headline": "Premier League news: Arteta insists Arsenal are ‘owed a lot’ over referee decisions",
       "url": "https://www.theguardian.com/football/2026/dec/01/premier-league-news-mikel-arteta-arsenal-referees-liverpool-chelsea-everton"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-11-30",
-      "display_date": "Nov 30",
-      "headline": "Premier League: 10 talking points from the weekend’s action",
-      "url": "https://www.theguardian.com/football/2026/nov/30/premier-league-10-talking-points-from-the-weekend-action"
     },
     {
       "kind": "move",
