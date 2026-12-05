@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-05T18:37:13Z",
+  "updated_at": "2026-12-05T22:36:46Z",
   "source": "Official FPL API (Opta xG/xA) + ESPN Roster",
   "benchmark_xgi": 0.42,
   "players": [
@@ -9,10 +9,10 @@
       "name": "Alexander Isak",
       "position": "FWD",
       "minutes": 1074,
-      "latest_xgi": 0.53,
+      "latest_xgi": 0.54,
       "season_xgi_90": 0.68,
       "trend": "down",
-      "delta": -0.42,
+      "delta": -0.41,
       "values": [
         {
           "match": 1,
@@ -60,7 +60,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.53
+          "xgi": 0.54
         }
       ]
     },
