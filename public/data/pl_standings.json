@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-05T06:06:32Z",
+  "updated_at": "2026-12-05T14:36:52Z",
   "source": "Football-Data.org v4",
   "live": true,
   "standings": [
@@ -40,16 +40,16 @@
       "position": 3,
       "team": "Liverpool",
       "is_lfc": true,
-      "played": 13,
+      "played": 14,
       "won": 7,
       "drawn": 4,
-      "lost": 2,
+      "lost": 3,
       "gf": 21,
-      "ga": 12,
-      "gd": 9,
+      "ga": 15,
+      "gd": 6,
       "points": 25,
-      "ppg": 1.92,
-      "form": "WDWWL",
+      "ppg": 1.79,
+      "form": "LWDWW",
       "zone": "ucl"
     },
     {
@@ -86,6 +86,22 @@
     },
     {
       "position": 6,
+      "team": "Chelsea",
+      "is_lfc": false,
+      "played": 14,
+      "won": 7,
+      "drawn": 1,
+      "lost": 6,
+      "gf": 27,
+      "ga": 24,
+      "gd": 3,
+      "points": 22,
+      "ppg": 1.57,
+      "form": "WWLLL",
+      "zone": "mid"
+    },
+    {
+      "position": 7,
       "team": "Brentford",
       "is_lfc": false,
       "played": 13,
@@ -101,7 +117,7 @@
       "zone": "mid"
     },
     {
-      "position": 7,
+      "position": 8,
       "team": "Leeds",
       "is_lfc": false,
       "played": 13,
@@ -117,7 +133,7 @@
       "zone": "mid"
     },
     {
-      "position": 8,
+      "position": 9,
       "team": "Spurs",
       "is_lfc": false,
       "played": 13,
@@ -130,22 +146,6 @@
       "points": 19,
       "ppg": 1.46,
       "form": "DWWLW",
-      "zone": "mid"
-    },
-    {
-      "position": 9,
-      "team": "Chelsea",
-      "is_lfc": false,
-      "played": 13,
-      "won": 6,
-      "drawn": 1,
-      "lost": 6,
-      "gf": 24,
-      "ga": 24,
-      "gd": 0,
-      "points": 19,
-      "ppg": 1.46,
-      "form": "WLLLW",
       "zone": "mid"
     },
     {

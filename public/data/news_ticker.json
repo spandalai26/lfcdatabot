@@ -1,8 +1,32 @@
 {
-  "updated_at": "2026-12-05T06:06:34Z",
+  "updated_at": "2026-12-05T14:36:55Z",
   "rss_live": true,
   "count": 14,
   "items": [
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-12-05",
+      "display_date": "Suspended",
+      "player": "Alexis Mac Allister",
+      "position": "MID",
+      "status": "Suspended",
+      "headline": "Alexis Mac Allister (MID): Suspended until 19 Dec",
+      "url": "#/moves"
+    },
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-12-05",
+      "display_date": "Suspended",
+      "player": "Bradley Barcola",
+      "position": "MID",
+      "status": "Suspended",
+      "headline": "Bradley Barcola (MID): Suspended until 19 Dec",
+      "url": "#/moves"
+    },
     {
       "kind": "status",
       "badge": "Squad",
@@ -16,28 +40,31 @@
       "url": "#/moves"
     },
     {
-      "kind": "status",
-      "badge": "Squad",
-      "source": "Squad Report",
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-05",
-      "display_date": "Injured",
-      "player": "Ryan Gravenberch",
-      "position": "MID",
-      "status": "Injured",
-      "headline": "Ryan Gravenberch (MID): Foot injury - Unknown return date",
-      "url": "#/moves"
+      "display_date": "Dec 5",
+      "headline": "Nightmare for Barcola and Caicedo runs show - Chelsea v Liverpool player ratings",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c3pw40qpy217o?at_medium=RSS&at_campaign=rss"
     },
     {
-      "kind": "status",
-      "badge": "Squad",
-      "source": "Squad Report",
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-05",
-      "display_date": "Injured",
-      "player": "Conor Bradley",
-      "position": "DEF",
-      "status": "Injured",
-      "headline": "Conor Bradley (DEF): Knee injury - Expected back 12 Dec",
-      "url": "#/moves"
+      "display_date": "Dec 5",
+      "headline": "Arrest after brick hits police at football match",
+      "url": "https://www.bbc.co.uk/news/articles/cwx2e4yk5ed4o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-05",
+      "display_date": "Dec 5",
+      "headline": "From Anfield to Harvard: Origi on Liverpool and life after football",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cjy5x9rw9k59o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
@@ -60,33 +87,6 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-03",
-      "display_date": "Dec 3",
-      "headline": "Liverpool fan joyous after last-gasp Anfield winner",
-      "url": "https://www.bbc.co.uk/sport/football/videos/c6p3ez158ejjo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-03",
-      "display_date": "Dec 3",
-      "headline": "Iraola praises Barcola",
-      "url": "https://www.bbc.co.uk/sport/football/videos/c30rk9kqrkg4o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-02",
-      "display_date": "Dec 2",
-      "headline": "Barcola finally 'arrives' for Liverpool - but Sunderland fury at opener",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm36gzl6g5p1o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
       "source": "The Guardian",
       "date": "2026-12-04",
       "display_date": "Dec 4",
@@ -97,19 +97,19 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
-      "date": "2026-12-04",
-      "display_date": "Dec 4",
-      "headline": "Premier League: 10 things to look out for this weekend",
-      "url": "https://www.theguardian.com/football/2026/dec/04/premier-league-10-things-to-look-out-for-this-weekend"
+      "date": "2026-12-05",
+      "display_date": "Dec 5",
+      "headline": "Chelsea 3-0 Liverpool: Premier League – live",
+      "url": "https://www.theguardian.com/football/live/2026/dec/05/chelsea-v-liverpool-premier-league-live-score-updates"
     },
     {
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
-      "date": "2026-12-02",
-      "display_date": "Dec 2",
-      "headline": "Bradley Barcola’s first league goal lifts Liverpool to late win over Sunderland",
-      "url": "https://www.theguardian.com/football/2026/dec/02/liverpool-sunderland-premier-league-match-report"
+      "date": "2026-12-04",
+      "display_date": "Dec 4",
+      "headline": "Premier League: 10 things to look out for this weekend",
+      "url": "https://www.theguardian.com/football/2026/dec/04/premier-league-10-things-to-look-out-for-this-weekend"
     },
     {
       "kind": "move",

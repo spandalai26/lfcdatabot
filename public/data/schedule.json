@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-05T06:06:32Z",
+  "updated_at": "2026-12-05T14:36:52Z",
   "last_10": [
     {
       "id": "PL-13",
@@ -18,7 +18,7 @@
       "gd": 1,
       "result": "W",
       "points": 3,
-      "xg": 2.5,
+      "xg": 2.61,
       "xga": 0.72,
       "table_position": 3,
       "difficulty": 2,
@@ -27,7 +27,7 @@
       "cum_gf": 21,
       "cum_ga": 12,
       "cum_gd": 9,
-      "cum_xg": 23.62,
+      "cum_xg": 23.72,
       "cum_xga": 15.26,
       "rolling_5_ppg": 2.0,
       "rolling_5_pct": 0.667
@@ -48,7 +48,7 @@
       "gd": 0,
       "result": "D",
       "points": 1,
-      "xg": 1.52,
+      "xg": 1.54,
       "xga": 0.71,
       "table_position": 4,
       "difficulty": 3,
@@ -57,7 +57,7 @@
       "cum_gf": 19,
       "cum_ga": 11,
       "cum_gd": 8,
-      "cum_xg": 21.12,
+      "cum_xg": 21.11,
       "cum_xga": 14.54,
       "rolling_5_ppg": 2.0,
       "rolling_5_pct": 0.667
@@ -99,7 +99,7 @@
       "gd": 4,
       "result": "W",
       "points": 3,
-      "xg": 4.3,
+      "xg": 4.35,
       "xga": 0.65,
       "table_position": 4,
       "difficulty": 3,
@@ -108,7 +108,7 @@
       "cum_gf": 18,
       "cum_ga": 10,
       "cum_gd": 8,
-      "cum_xg": 19.6,
+      "cum_xg": 19.57,
       "cum_xga": 13.83,
       "rolling_5_ppg": 2.4,
       "rolling_5_pct": 0.8
@@ -138,7 +138,7 @@
       "cum_gf": 14,
       "cum_ga": 10,
       "cum_gd": 4,
-      "cum_xg": 15.3,
+      "cum_xg": 15.22,
       "cum_xga": 13.18,
       "rolling_5_ppg": 1.8,
       "rolling_5_pct": 0.6
@@ -189,7 +189,7 @@
       "cum_gf": 11,
       "cum_ga": 9,
       "cum_gd": 2,
-      "cum_xg": 12.66,
+      "cum_xg": 12.58,
       "cum_xga": 10.58,
       "rolling_5_ppg": 1.8,
       "rolling_5_pct": 0.6
@@ -243,7 +243,7 @@
       "cum_gf": 11,
       "cum_ga": 8,
       "cum_gd": 3,
-      "cum_xg": 11.62,
+      "cum_xg": 11.54,
       "cum_xga": 9.6,
       "rolling_5_ppg": 2.0,
       "rolling_5_pct": 0.667
