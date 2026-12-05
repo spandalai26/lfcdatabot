@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T14:36:55Z",
+  "updated_at": "2026-12-05T18:37:17Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -45,8 +45,17 @@
       "source": "BBC Sport",
       "date": "2026-12-05",
       "display_date": "Dec 5",
-      "headline": "Nightmare for Barcola and Caicedo runs show - Chelsea v Liverpool player ratings",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c3pw40qpy217o?at_medium=RSS&at_campaign=rss"
+      "headline": "Lethargic Liverpool struggle to maintain Iraola intensity",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cqx2w4jwkvv1o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-05",
+      "display_date": "Dec 5",
+      "headline": "'Liverpool's worst performance of the season'",
+      "url": "https://www.bbc.co.uk/sport/football/videos/ckvg25vw98z6o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
@@ -78,15 +87,6 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-03",
-      "display_date": "Dec 3",
-      "headline": "Liverpool opener included mistake, Pro Ref tells Sunderland",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cqd01y7zvdp1o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
       "source": "The Guardian",
       "date": "2026-12-04",
       "display_date": "Dec 4",
@@ -99,17 +99,17 @@
       "source": "The Guardian",
       "date": "2026-12-05",
       "display_date": "Dec 5",
-      "headline": "Chelsea 3-0 Liverpool: Premier League – live",
-      "url": "https://www.theguardian.com/football/live/2026/dec/05/chelsea-v-liverpool-premier-league-live-score-updates"
+      "headline": "Xabi Alonso’s Chelsea show true colours at last with Emegha at their beating heart | Jonathan WIlson",
+      "url": "https://www.theguardian.com/football/2026/dec/05/xabi-alonso-chelsea-emmanuel-emegha-liverpool"
     },
     {
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
-      "date": "2026-12-04",
-      "display_date": "Dec 4",
-      "headline": "Premier League: 10 things to look out for this weekend",
-      "url": "https://www.theguardian.com/football/2026/dec/04/premier-league-10-things-to-look-out-for-this-weekend"
+      "date": "2026-12-05",
+      "display_date": "Dec 5",
+      "headline": "Chelsea 3-0 Liverpool: Premier League – as it happened",
+      "url": "https://www.theguardian.com/football/live/2026/dec/05/chelsea-v-liverpool-premier-league-live-score-updates"
     },
     {
       "kind": "move",
