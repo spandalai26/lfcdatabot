@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-06T06:06:26Z",
+  "updated_at": "2026-12-06T14:36:41Z",
   "source": "Official FPL API (Opta xG/xA) + ESPN Roster",
   "count": 32,
   "players": [
@@ -556,7 +556,7 @@
       "red_cards": 0,
       "status": "i",
       "status_label": "Injured",
-      "news": "Calf injury - Expected back 5 Dec",
+      "news": "Calf injury - Expected back 12 Dec",
       "xgi_series": [
         0.45,
         0.55,
