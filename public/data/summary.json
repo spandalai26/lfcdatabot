@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-07T06:09:19Z",
-  "updated_display": "December 7, 2026 at 06:09 UTC",
+  "updated_at": "2026-12-07T14:37:35Z",
+  "updated_display": "December 7, 2026 at 14:37 UTC",
   "dateline_date": "December 7",
   "season": "2026-27",
   "phase": {
     "phase": "regular_season",
     "label": "Regular season",
-    "pl_matches_played": 13,
+    "pl_matches_played": 14,
     "cl_active": true,
-    "detected_at": "2026-12-07T06:09:19Z"
+    "detected_at": "2026-12-07T14:37:35Z"
   },
-  "trend": "up",
+  "trend": "down",
   "headline": "How are Liverpool doing?",
   "record_str": "7-4-3",
   "points": 25,
@@ -18,38 +18,8 @@
   "position_ordinal": "3rd",
   "ppg": 1.79,
   "win_pct": 50,
-  "lead_text": "LIVERPOOL (December 7) — Liverpool sit 3rd in the Premier League with 25 points (7-4-3, 1.79 PPG) through 14 matches, compared with 22 points at this stage in 2025-26. In their most recent outing (Premier League), Liverpool defeated Sunderland 2-1 at Anfield. In the Champions League, Liverpool sit 5th (4W-0D-1L, 12 pts). In the Carabao Cup, Liverpool are 2W-0L (Active — Quarterfinals vs Bournemouth).",
+  "lead_text": "LIVERPOOL (December 7) — Liverpool sit 3rd in the Premier League with 25 points (7-4-3, 1.79 PPG) through 14 matches, compared with 22 points at this stage in 2025-26. In their most recent outing (Premier League), Liverpool fell to Chelsea 0-3 away. In the Champions League, Liverpool sit 5th (4W-0D-1L, 12 pts). In the Carabao Cup, Liverpool are 2W-0L (Active — Quarterfinals vs Bournemouth).",
   "last_match": {
-    "id": "PL-13",
-    "competition": "Premier League",
-    "competition_code": "PL",
-    "matchday": 13,
-    "date": "2026-12-02",
-    "utc_date": "2026-12-02T19:30:00Z",
-    "opponent": "Sunderland",
-    "venue": "Home",
-    "home_away": "H",
-    "status": "FINISHED",
-    "gf": 2,
-    "ga": 1,
-    "gd": 1,
-    "result": "W",
-    "points": 3,
-    "xg": 2.61,
-    "xga": 0.72,
-    "table_position": 3,
-    "difficulty": 2,
-    "pl_game_number": 13,
-    "cum_points": 25,
-    "cum_gf": 21,
-    "cum_ga": 12,
-    "cum_gd": 9,
-    "cum_xg": 23.72,
-    "cum_xga": 15.26,
-    "rolling_5_ppg": 2.0,
-    "rolling_5_pct": 0.667
-  },
-  "next_match": {
     "id": "PL-14",
     "competition": "Premier League",
     "competition_code": "PL",
@@ -59,6 +29,36 @@
     "opponent": "Chelsea",
     "venue": "Away",
     "home_away": "A",
+    "status": "FINISHED",
+    "gf": 0,
+    "ga": 3,
+    "gd": -3,
+    "result": "L",
+    "points": 0,
+    "xg": 0.55,
+    "xga": 2.76,
+    "table_position": 3,
+    "difficulty": 4,
+    "pl_game_number": 14,
+    "cum_points": 25,
+    "cum_gf": 21,
+    "cum_ga": 15,
+    "cum_gd": 6,
+    "cum_xg": 24.27,
+    "cum_xga": 18.02,
+    "rolling_5_ppg": 2.0,
+    "rolling_5_pct": 0.667
+  },
+  "next_match": {
+    "id": "CL-6",
+    "competition": "UEFA Champions League",
+    "competition_code": "CL",
+    "matchday": 6,
+    "date": "2026-12-09",
+    "utc_date": "2026-12-09T20:00:00Z",
+    "opponent": "Porto",
+    "venue": "Home",
+    "home_away": "H",
     "status": "SCHEDULED",
     "gf": null,
     "ga": null,
@@ -110,7 +110,7 @@
     {
       "label": "Goal differential",
       "value": "+6",
-      "sub": "6th in PL · xGD +8.4",
+      "sub": "6th in PL · xGD +6.3",
       "tone": "primary"
     },
     {
@@ -129,13 +129,13 @@
   "attacking_kpis": [
     {
       "label": "Expected goals (xG)",
-      "value": "23.7",
-      "sub": "1.69 xG per match"
+      "value": "24.3",
+      "sub": "1.74 xG per match"
     },
     {
       "label": "Finishing over xG",
-      "value": "-2.7",
-      "sub": "21 actual vs 23.7 xG"
+      "value": "-3.3",
+      "sub": "21 actual vs 24.3 xG"
     },
     {
       "label": "Goals / match",
@@ -155,19 +155,19 @@
     {
       "label": "Anfield / Away pts",
       "value": "11 / 14",
-      "sub": "7 home · 6 away matches"
+      "sub": "7 home · 7 away matches"
     }
   ],
   "defending_kpis": [
     {
       "label": "Expected goals against",
-      "value": "15.3",
-      "sub": "1.09 xGA per match"
+      "value": "18.0",
+      "sub": "1.29 xGA per match"
     },
     {
       "label": "Goals prevented",
-      "value": "+0.3",
-      "sub": "15 conceded vs 15.3 xGA"
+      "value": "+3.0",
+      "sub": "15 conceded vs 18.0 xGA"
     },
     {
       "label": "Goals against / match",

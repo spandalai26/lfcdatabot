@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T06:09:19Z",
+  "updated_at": "2026-12-07T14:37:35Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -43,6 +43,24 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-07",
+      "display_date": "Dec 7",
+      "headline": "What does Bezos investment mean for Liverpool?",
+      "url": "https://www.bbc.co.uk/sport/football/videos/ck4gnxrxz34qo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-07",
+      "display_date": "Dec 7",
+      "headline": "Bezos consortium wins approval to buy Liverpool stake",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmy0e1yrx3n5o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-05",
       "display_date": "Dec 5",
       "headline": "Lethargic Liverpool struggle to maintain Iraola intensity",
@@ -69,20 +87,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-05",
-      "display_date": "Dec 5",
-      "headline": "From Anfield to Harvard: Origi on Liverpool and life after football",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cjy5x9rw9k59o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-04",
-      "display_date": "Dec 4",
-      "headline": "'No conclusive image' the ball was out - Iraola",
-      "url": "https://www.bbc.co.uk/sport/football/videos/c8kgkx5g1y7do?at_medium=RSS&at_campaign=rss"
+      "source": "The Guardian",
+      "date": "2026-12-07",
+      "display_date": "Dec 7",
+      "headline": "Premier League: 10 talking points from the weekend’s action",
+      "url": "https://www.theguardian.com/football/2026/dec/07/premier-league-10-talking-points-from-the-weekends-action"
     },
     {
       "kind": "news",
@@ -101,15 +110,6 @@
       "display_date": "Dec 5",
       "headline": "Chelsea 3-0 Liverpool: Premier League – as it happened",
       "url": "https://www.theguardian.com/football/live/2026/dec/05/chelsea-v-liverpool-premier-league-live-score-updates"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-05",
-      "display_date": "Dec 5",
-      "headline": "Chelsea make Liverpool pay after Barcola sees red in dominant victory",
-      "url": "https://www.theguardian.com/football/2026/dec/05/chelsea-liverpool-premier-league-match-report"
     },
     {
       "kind": "move",
