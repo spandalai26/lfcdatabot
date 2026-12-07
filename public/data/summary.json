@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-06T22:37:02Z",
-  "updated_display": "December 6, 2026 at 22:37 UTC",
-  "dateline_date": "December 6",
+  "updated_at": "2026-12-07T06:09:19Z",
+  "updated_display": "December 7, 2026 at 06:09 UTC",
+  "dateline_date": "December 7",
   "season": "2026-27",
   "phase": {
     "phase": "regular_season",
     "label": "Regular season",
     "pl_matches_played": 13,
     "cl_active": true,
-    "detected_at": "2026-12-06T22:37:02Z"
+    "detected_at": "2026-12-07T06:09:19Z"
   },
   "trend": "up",
   "headline": "How are Liverpool doing?",
@@ -18,7 +18,7 @@
   "position_ordinal": "3rd",
   "ppg": 1.79,
   "win_pct": 50,
-  "lead_text": "LIVERPOOL (December 6) — Liverpool sit 3rd in the Premier League with 25 points (7-4-3, 1.79 PPG) through 14 matches, compared with 22 points at this stage in 2025-26. In their most recent outing (Premier League), Liverpool defeated Sunderland 2-1 at Anfield. In the Champions League, Liverpool sit 5th (4W-0D-1L, 12 pts). In the Carabao Cup, Liverpool are 2W-0L (Active — Quarterfinals vs Bournemouth).",
+  "lead_text": "LIVERPOOL (December 7) — Liverpool sit 3rd in the Premier League with 25 points (7-4-3, 1.79 PPG) through 14 matches, compared with 22 points at this stage in 2025-26. In their most recent outing (Premier League), Liverpool defeated Sunderland 2-1 at Anfield. In the Champions League, Liverpool sit 5th (4W-0D-1L, 12 pts). In the Carabao Cup, Liverpool are 2W-0L (Active — Quarterfinals vs Bournemouth).",
   "last_match": {
     "id": "PL-13",
     "competition": "Premier League",
