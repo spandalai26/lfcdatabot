@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T14:37:35Z",
+  "updated_at": "2026-12-07T18:38:42Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -90,6 +90,15 @@
       "source": "The Guardian",
       "date": "2026-12-07",
       "display_date": "Dec 7",
+      "headline": "Consortium including Amazon founder Jeff Bezos approved to buy 38% stake in Liverpool",
+      "url": "https://www.theguardian.com/football/2026/dec/07/liverpool-premier-league-amazon-stake-jeff-bezos-amit-bhatia"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-12-07",
+      "display_date": "Dec 7",
       "headline": "Premier League: 10 talking points from the weekend’s action",
       "url": "https://www.theguardian.com/football/2026/dec/07/premier-league-10-talking-points-from-the-weekends-action"
     },
@@ -101,15 +110,6 @@
       "display_date": "Dec 5",
       "headline": "Xabi Alonso’s Chelsea show true colours at last with Emegha at their beating heart | Jonathan WIlson",
       "url": "https://www.theguardian.com/football/2026/dec/05/xabi-alonso-chelsea-emmanuel-emegha-liverpool"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-05",
-      "display_date": "Dec 5",
-      "headline": "Chelsea 3-0 Liverpool: Premier League – as it happened",
-      "url": "https://www.theguardian.com/football/live/2026/dec/05/chelsea-v-liverpool-premier-league-live-score-updates"
     },
     {
       "kind": "move",
