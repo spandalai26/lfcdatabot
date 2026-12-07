@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-07T18:38:39Z",
+  "updated_at": "2026-12-07T22:37:39Z",
   "last_10": [
     {
       "id": "PL-14",
@@ -452,6 +452,30 @@
       "difficulty": 3
     },
     {
+      "id": "FAC-401939112",
+      "competition": "FA Cup",
+      "competition_code": "FAC",
+      "round": "Third Round",
+      "matchday": 1,
+      "date": "2027-01-09",
+      "utc_date": "2027-01-09T15:00Z",
+      "opponent": "Nottm Forest",
+      "venue": "Away",
+      "home_away": "A",
+      "status": "SCHEDULED",
+      "status_detail": "1/9 - 10:00 AM EST",
+      "note": "",
+      "gf": null,
+      "ga": null,
+      "gd": null,
+      "result": null,
+      "points": null,
+      "xg": null,
+      "xga": null,
+      "table_position": null,
+      "difficulty": 3
+    },
+    {
       "id": "PL-21",
       "competition": "Premier League",
       "competition_code": "PL",
@@ -471,27 +495,6 @@
       "xga": null,
       "table_position": null,
       "difficulty": 2
-    },
-    {
-      "id": "CL-7",
-      "competition": "UEFA Champions League",
-      "competition_code": "CL",
-      "matchday": 7,
-      "date": "2027-01-19",
-      "utc_date": "2027-01-19T20:00:00Z",
-      "opponent": "Inter",
-      "venue": "Away",
-      "home_away": "A",
-      "status": "SCHEDULED",
-      "gf": null,
-      "ga": null,
-      "gd": null,
-      "result": null,
-      "points": null,
-      "xg": null,
-      "xga": null,
-      "table_position": null,
-      "difficulty": 4
     }
   ]
 }
