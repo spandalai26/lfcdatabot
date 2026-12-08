@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T14:37:45Z",
+  "updated_at": "2026-12-08T18:37:19Z",
   "availability": [
     {
       "kind": "status",
@@ -30,11 +30,11 @@
       "badge": "Squad",
       "source": "Squad Report",
       "date": "2026-12-08",
-      "display_date": "Injured",
+      "display_date": "Doubtful",
       "player": "Cody Gakpo",
       "position": "MID",
-      "status": "Injured",
-      "headline": "Cody Gakpo (MID): Calf injury - Expected back 12 Dec",
+      "status": "Doubtful",
+      "headline": "Cody Gakpo (MID): Calf injury - 50% chance of playing",
       "url": "#/moves"
     },
     {
@@ -173,6 +173,15 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-08",
+      "display_date": "Dec 8",
+      "headline": "'We need to always remember Jota'",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cq5y1xr3pp7wo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-07",
       "display_date": "Dec 7",
       "headline": "What does Bezos investment mean for Liverpool?",
@@ -204,15 +213,6 @@
       "display_date": "Dec 5",
       "headline": "'Liverpool's worst performance of the season'",
       "url": "https://www.bbc.co.uk/sport/football/videos/ckvg25vw98z6o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-05",
-      "display_date": "Dec 5",
-      "headline": "Arrest after brick hits police at football match",
-      "url": "https://www.bbc.co.uk/news/articles/cwx2e4yk5ed4o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
