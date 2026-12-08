@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T18:37:19Z",
+  "updated_at": "2026-12-08T22:37:28Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -88,6 +88,15 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-12-08",
+      "display_date": "Dec 8",
+      "headline": "‘We need to always remember Diogo’: Alisson’s Jota pledge before Anfield tribute",
+      "url": "https://www.theguardian.com/football/2026/dec/08/we-need-to-always-remember-diogo-alissons-jota-pledge-before-anfield-tribute"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-12-07",
       "display_date": "Dec 7",
       "headline": "Consortium including Amazon founder Jeff Bezos approved to buy 38% stake in Liverpool",
@@ -101,15 +110,6 @@
       "display_date": "Dec 7",
       "headline": "Premier League: 10 talking points from the weekend’s action",
       "url": "https://www.theguardian.com/football/2026/dec/07/premier-league-10-talking-points-from-the-weekends-action"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-05",
-      "display_date": "Dec 5",
-      "headline": "Xabi Alonso’s Chelsea show true colours at last with Emegha at their beating heart | Jonathan WIlson",
-      "url": "https://www.theguardian.com/football/2026/dec/05/xabi-alonso-chelsea-emmanuel-emegha-liverpool"
     },
     {
       "kind": "move",
