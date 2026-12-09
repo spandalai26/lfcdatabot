@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T14:40:07Z",
+  "updated_at": "2026-12-09T18:38:42Z",
   "availability": [
     {
       "kind": "status",
@@ -227,6 +227,15 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-12-09",
+      "display_date": "Dec 9",
+      "headline": "Liverpool v Porto: Champions League – live",
+      "url": "https://www.theguardian.com/football/live/2026/dec/09/liverpool-v-porto-champions-league-live"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-12-08",
       "display_date": "Dec 8",
       "headline": "‘We need to always remember Diogo’: Alisson’s Jota pledge before Anfield tribute",
@@ -249,15 +258,6 @@
       "display_date": "Dec 7",
       "headline": "Premier League: 10 talking points from the weekend’s action",
       "url": "https://www.theguardian.com/football/2026/dec/07/premier-league-10-talking-points-from-the-weekends-action"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-05",
-      "display_date": "Dec 5",
-      "headline": "Xabi Alonso’s Chelsea show true colours at last with Emegha at their beating heart | Jonathan WIlson",
-      "url": "https://www.theguardian.com/football/2026/dec/05/xabi-alonso-chelsea-emmanuel-emegha-liverpool"
     }
   ]
 }
