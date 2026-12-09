@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T06:08:16Z",
+  "updated_at": "2026-12-09T14:40:07Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -43,6 +43,24 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-09",
+      "display_date": "Dec 9",
+      "headline": "Widow of Diogo Jota pays tribute at Anfield",
+      "url": "https://www.bbc.co.uk/news/articles/cme87pwy2py7o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-09",
+      "display_date": "Dec 9",
+      "headline": "Statue plan to honour seaside town's England star",
+      "url": "https://www.bbc.co.uk/news/articles/crkgvpx91k5eo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-08",
       "display_date": "Dec 8",
       "headline": "'We need to always remember Jota'",
@@ -69,20 +87,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-05",
-      "display_date": "Dec 5",
-      "headline": "Lethargic Liverpool struggle to maintain Iraola intensity",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cqx2w4jwkvv1o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-05",
-      "display_date": "Dec 5",
-      "headline": "'Liverpool's worst performance of the season'",
-      "url": "https://www.bbc.co.uk/sport/football/videos/ckvg25vw98z6o?at_medium=RSS&at_campaign=rss"
+      "source": "The Guardian",
+      "date": "2026-12-09",
+      "display_date": "Dec 9",
+      "headline": "‘We could get drunk on the plane’: forty years on from Liverpool v Celtic in the Dubai Super Cup",
+      "url": "https://www.theguardian.com/football/2026/dec/09/liverpool-celtic-dubai-super-cup-1986"
     },
     {
       "kind": "news",
@@ -101,15 +110,6 @@
       "display_date": "Dec 7",
       "headline": "Consortium including Amazon founder Jeff Bezos approved to buy 38% stake in Liverpool",
       "url": "https://www.theguardian.com/football/2026/dec/07/liverpool-premier-league-amazon-stake-jeff-bezos-amit-bhatia"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-07",
-      "display_date": "Dec 7",
-      "headline": "Premier League: 10 talking points from the weekend’s action",
-      "url": "https://www.theguardian.com/football/2026/dec/07/premier-league-10-talking-points-from-the-weekends-action"
     },
     {
       "kind": "move",
