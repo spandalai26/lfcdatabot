@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T18:38:42Z",
+  "updated_at": "2026-12-09T22:39:25Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -32,12 +32,21 @@
       "badge": "Squad",
       "source": "Squad Report",
       "date": "2026-12-09",
-      "display_date": "Doubtful",
-      "player": "Cody Gakpo",
+      "display_date": "Injured",
+      "player": "Ryan Gravenberch",
       "position": "MID",
-      "status": "Doubtful",
-      "headline": "Cody Gakpo (MID): Calf injury - 50% chance of playing",
+      "status": "Injured",
+      "headline": "Ryan Gravenberch (MID): Foot injury - Unknown return date",
       "url": "#/moves"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-09",
+      "display_date": "Dec 9",
+      "headline": "Two late goals help Porto stun Liverpool at Anfield",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cv7025n3lx3jo?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
@@ -78,15 +87,6 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-07",
-      "display_date": "Dec 7",
-      "headline": "Bezos consortium wins approval to buy Liverpool stake",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmy0e1yrx3n5o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
       "source": "The Guardian",
       "date": "2026-12-09",
       "display_date": "Dec 9",
@@ -99,17 +99,17 @@
       "source": "The Guardian",
       "date": "2026-12-09",
       "display_date": "Dec 9",
-      "headline": "Liverpool v Porto: Champions League – live",
+      "headline": "Liverpool 1-2 Porto: Champions League – as it happened",
       "url": "https://www.theguardian.com/football/live/2026/dec/09/liverpool-v-porto-champions-league-live"
     },
     {
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
-      "date": "2026-12-08",
-      "display_date": "Dec 8",
-      "headline": "‘We need to always remember Diogo’: Alisson’s Jota pledge before Anfield tribute",
-      "url": "https://www.theguardian.com/football/2026/dec/08/we-need-to-always-remember-diogo-alissons-jota-pledge-before-anfield-tribute"
+      "date": "2026-12-09",
+      "display_date": "Dec 9",
+      "headline": "Sainz stuns Liverpool as Porto earn late Champions League win on night for Jota",
+      "url": "https://www.theguardian.com/football/2026/dec/09/liverpool-porto-champions-league-match-report"
     },
     {
       "kind": "move",

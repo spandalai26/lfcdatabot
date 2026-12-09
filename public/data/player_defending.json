@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-09T18:38:40Z",
+  "updated_at": "2026-12-09T22:39:22Z",
   "source": "Official FPL API (Opta xG/xA) + ESPN Roster",
   "players": [
     {
@@ -271,9 +271,9 @@
       "bps": 41,
       "yellow_cards": 1,
       "red_cards": 0,
-      "status": "d",
-      "status_label": "Doubtful",
-      "news": "Illness - 75% chance of playing",
+      "status": "a",
+      "status_label": "Available",
+      "news": "",
       "xgi_series": []
     },
     {

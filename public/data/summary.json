@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T18:38:42Z",
-  "updated_display": "December 9, 2026 at 18:38 UTC",
+  "updated_at": "2026-12-09T22:39:25Z",
+  "updated_display": "December 9, 2026 at 22:39 UTC",
   "dateline_date": "December 9",
   "season": "2026-27",
   "phase": {
@@ -8,7 +8,7 @@
     "label": "Regular season",
     "pl_matches_played": 14,
     "cl_active": true,
-    "detected_at": "2026-12-09T18:38:42Z"
+    "detected_at": "2026-12-09T22:39:25Z"
   },
   "trend": "down",
   "headline": "How are Liverpool doing?",
@@ -18,38 +18,8 @@
   "position_ordinal": "3rd",
   "ppg": 1.79,
   "win_pct": 50,
-  "lead_text": "LIVERPOOL (December 9) — Liverpool sit 3rd in the Premier League with 25 points (7-4-3, 1.79 PPG) through 14 matches, compared with 22 points at this stage in 2025-26. In their most recent outing (Premier League), Liverpool fell to Chelsea 0-3 away. In the Champions League, Liverpool sit 5th (4W-0D-1L, 12 pts). In the Carabao Cup, Liverpool are 2W-0L (Active — Quarterfinals vs Bournemouth).",
+  "lead_text": "LIVERPOOL (December 9) — Liverpool sit 3rd in the Premier League with 25 points (7-4-3, 1.79 PPG) through 14 matches, compared with 22 points at this stage in 2025-26. In their most recent outing (UEFA Champions League), Liverpool fell to Porto 1-2 at Anfield. In the Champions League, Liverpool sit 7th (4W-0D-2L, 12 pts). In the Carabao Cup, Liverpool are 2W-0L (Active — Quarterfinals vs Bournemouth).",
   "last_match": {
-    "id": "PL-14",
-    "competition": "Premier League",
-    "competition_code": "PL",
-    "matchday": 14,
-    "date": "2026-12-05",
-    "utc_date": "2026-12-05T12:30:00Z",
-    "opponent": "Chelsea",
-    "venue": "Away",
-    "home_away": "A",
-    "status": "FINISHED",
-    "gf": 0,
-    "ga": 3,
-    "gd": -3,
-    "result": "L",
-    "points": 0,
-    "xg": 0.55,
-    "xga": 2.76,
-    "table_position": 3,
-    "difficulty": 4,
-    "pl_game_number": 14,
-    "cum_points": 25,
-    "cum_gf": 21,
-    "cum_ga": 15,
-    "cum_gd": 6,
-    "cum_xg": 24.27,
-    "cum_xga": 18.02,
-    "rolling_5_ppg": 2.0,
-    "rolling_5_pct": 0.667
-  },
-  "next_match": {
     "id": "CL-6",
     "competition": "UEFA Champions League",
     "competition_code": "CL",
@@ -57,6 +27,27 @@
     "date": "2026-12-09",
     "utc_date": "2026-12-09T20:00:00Z",
     "opponent": "Porto",
+    "venue": "Home",
+    "home_away": "H",
+    "status": "FINISHED",
+    "gf": 1,
+    "ga": 2,
+    "gd": -1,
+    "result": "L",
+    "points": 0,
+    "xg": null,
+    "xga": null,
+    "table_position": null,
+    "difficulty": 4
+  },
+  "next_match": {
+    "id": "PL-15",
+    "competition": "Premier League",
+    "competition_code": "PL",
+    "matchday": 15,
+    "date": "2026-12-12",
+    "utc_date": "2026-12-12T15:00:00Z",
+    "opponent": "Leeds",
     "venue": "Home",
     "home_away": "H",
     "status": "SCHEDULED",
@@ -68,7 +59,7 @@
     "xg": null,
     "xga": null,
     "table_position": null,
-    "difficulty": 4
+    "difficulty": 3
   },
   "performance_kpis": [
     {
@@ -181,8 +172,8 @@
     },
     {
       "label": "Champions League",
-      "value": "5th (12 pts)",
-      "sub": "4-0-1 · GD +7"
+      "value": "7th (12 pts)",
+      "sub": "4-0-2 · GD +6"
     },
     {
       "label": "Rolling 5-match PPG",
