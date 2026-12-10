@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T14:40:49Z",
+  "updated_at": "2026-12-10T18:44:10Z",
   "availability": [
     {
       "kind": "status",
@@ -163,6 +163,15 @@
       "source": "BBC Sport",
       "date": "2026-12-10",
       "display_date": "Dec 10",
+      "headline": "Fans say roadworks caused 'chaos' outside Anfield",
+      "url": "https://www.bbc.co.uk/news/articles/ckreglnyy8p2o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-10",
+      "display_date": "Dec 10",
       "headline": "Liverpool fan on 'flat' performance in Porto defeat",
       "url": "https://www.bbc.co.uk/sport/football/videos/cqvg2j1vmjm8o?at_medium=RSS&at_campaign=rss"
     },
@@ -192,15 +201,6 @@
       "display_date": "Dec 9",
       "headline": "Statue plan to honour seaside town's England star",
       "url": "https://www.bbc.co.uk/news/articles/crkgvpx91k5eo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-08",
-      "display_date": "Dec 8",
-      "headline": "'We need to always remember Jota'",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cq5y1xr3pp7wo?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
