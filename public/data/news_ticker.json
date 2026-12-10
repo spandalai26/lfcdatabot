@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T22:39:25Z",
+  "updated_at": "2026-12-10T06:08:45Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -7,7 +7,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "display_date": "Suspended",
       "player": "Alexis Mac Allister",
       "position": "MID",
@@ -19,7 +19,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "display_date": "Suspended",
       "player": "Bradley Barcola",
       "position": "MID",
@@ -31,7 +31,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "display_date": "Injured",
       "player": "Ryan Gravenberch",
       "position": "MID",
@@ -43,10 +43,10 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
-      "date": "2026-12-09",
-      "display_date": "Dec 9",
-      "headline": "Two late goals help Porto stun Liverpool at Anfield",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cv7025n3lx3jo?at_medium=RSS&at_campaign=rss"
+      "date": "2026-12-10",
+      "display_date": "Dec 10",
+      "headline": "How Liverpool's comeback kings were dethroned",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c9m2jp2zg5y3o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
