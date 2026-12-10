@@ -1,8 +1,20 @@
 {
-  "updated_at": "2026-12-10T06:08:45Z",
+  "updated_at": "2026-12-10T14:40:49Z",
   "rss_live": true,
   "count": 14,
   "items": [
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-12-10",
+      "display_date": "Doubtful",
+      "player": "Virgil van Dijk",
+      "position": "DEF",
+      "status": "Doubtful",
+      "headline": "Virgil van Dijk (DEF): Knee injury - 75% chance of playing",
+      "url": "#/moves"
+    },
     {
       "kind": "status",
       "badge": "Squad",
@@ -28,16 +40,13 @@
       "url": "#/moves"
     },
     {
-      "kind": "status",
-      "badge": "Squad",
-      "source": "Squad Report",
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-10",
-      "display_date": "Injured",
-      "player": "Ryan Gravenberch",
-      "position": "MID",
-      "status": "Injured",
-      "headline": "Ryan Gravenberch (MID): Foot injury - Unknown return date",
-      "url": "#/moves"
+      "display_date": "Dec 10",
+      "headline": "Liverpool fan on 'flat' performance in Porto defeat",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cqvg2j1vmjm8o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
@@ -78,20 +87,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-07",
-      "display_date": "Dec 7",
-      "headline": "What does Bezos investment mean for Liverpool?",
-      "url": "https://www.bbc.co.uk/sport/football/videos/ck4gnxrxz34qo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
       "source": "The Guardian",
-      "date": "2026-12-09",
-      "display_date": "Dec 9",
-      "headline": "‘We could get drunk on the plane’: forty years on from Liverpool v Celtic in the Dubai Super Cup",
-      "url": "https://www.theguardian.com/football/2026/dec/09/liverpool-celtic-dubai-super-cup-1986"
+      "date": "2026-12-10",
+      "display_date": "Dec 10",
+      "headline": "Five forgotten Premier League players who should make a move in January",
+      "url": "https://www.theguardian.com/football/who-scored-blog/2026/dec/10/forgotten-premier-league-players-move-january-transfer-window"
     },
     {
       "kind": "news",
