@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T14:40:26Z",
+  "updated_at": "2026-12-11T18:42:09Z",
   "availability": [
     {
       "kind": "status",
@@ -163,6 +163,15 @@
       "source": "BBC Sport",
       "date": "2026-12-11",
       "display_date": "Dec 11",
+      "headline": "Mansfield-Spurs and Forest-Liverpool to air on BBC",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c65y1z198y09o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-11",
+      "display_date": "Dec 11",
       "headline": "Resurgent Wirtz named Premier League player of month",
       "url": "https://www.bbc.co.uk/sport/football/articles/cq4gny1mlnr8o?at_medium=RSS&at_campaign=rss"
     },
@@ -196,11 +205,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-10",
-      "display_date": "Dec 10",
-      "headline": "How Liverpool's comeback kings were dethroned",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c9m2jp2zg5y3o?at_medium=RSS&at_campaign=rss"
+      "source": "The Guardian",
+      "date": "2026-12-11",
+      "display_date": "Dec 11",
+      "headline": "Premier League news: standards are ‘monster we created’, says Arteta; Alonso’s talks with Palmer and Rogers",
+      "url": "https://www.theguardian.com/football/2026/dec/11/premier-league-news-standards-are-monster-we-created-says-arteta-alonsos-talks-with-palmer-and-rogers"
     },
     {
       "kind": "news",
@@ -237,15 +246,6 @@
       "display_date": "Dec 9",
       "headline": "Sainz stuns Liverpool as Porto earn late Champions League win on night for Jota",
       "url": "https://www.theguardian.com/football/2026/dec/09/liverpool-porto-champions-league-match-report"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-09",
-      "display_date": "Dec 9",
-      "headline": "‘We could get drunk on the plane’: forty years on from Liverpool v Celtic in the Dubai Super Cup",
-      "url": "https://www.theguardian.com/football/2026/dec/09/liverpool-celtic-dubai-super-cup-1986"
     }
   ]
 }
