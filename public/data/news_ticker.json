@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T22:38:36Z",
+  "updated_at": "2026-12-11T06:08:08Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -7,7 +7,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "display_date": "Doubtful",
       "player": "Virgil van Dijk",
       "position": "DEF",
@@ -19,7 +19,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "display_date": "Suspended",
       "player": "Alexis Mac Allister",
       "position": "MID",
@@ -31,7 +31,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "display_date": "Suspended",
       "player": "Bradley Barcola",
       "position": "MID",
@@ -88,6 +88,15 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-12-11",
+      "display_date": "Dec 11",
+      "headline": "Premier League: 10 things to look out for this weekend",
+      "url": "https://www.theguardian.com/football/2026/dec/11/premier-league-10-things-to-look-out-for-this-weekend"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-12-10",
       "display_date": "Dec 10",
       "headline": "Five forgotten Premier League players who should make a move in January",
@@ -101,15 +110,6 @@
       "display_date": "Dec 9",
       "headline": "Liverpool 1-2 Porto: Champions League – as it happened",
       "url": "https://www.theguardian.com/football/live/2026/dec/09/liverpool-v-porto-champions-league-live"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-09",
-      "display_date": "Dec 9",
-      "headline": "Sainz stuns Liverpool as Porto earn late Champions League win on night for Jota",
-      "url": "https://www.theguardian.com/football/2026/dec/09/liverpool-porto-champions-league-match-report"
     },
     {
       "kind": "move",
