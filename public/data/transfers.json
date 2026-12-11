@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T06:08:08Z",
+  "updated_at": "2026-12-11T14:40:26Z",
   "availability": [
     {
       "kind": "status",
@@ -10,7 +10,7 @@
       "player": "Virgil van Dijk",
       "position": "DEF",
       "status": "Doubtful",
-      "headline": "Virgil van Dijk (DEF): Knee injury - 75% chance of playing",
+      "headline": "Virgil van Dijk (DEF): Knee injury - 50% chance of playing",
       "url": "#/moves"
     },
     {
@@ -58,7 +58,7 @@
       "player": "Conor Bradley",
       "position": "DEF",
       "status": "Injured",
-      "headline": "Conor Bradley (DEF): Knee injury - Expected back 12 Dec",
+      "headline": "Conor Bradley (DEF): Knee injury - Unknown return date",
       "url": "#/moves"
     },
     {
@@ -94,7 +94,7 @@
       "player": "Giovanni Leoni",
       "position": "DEF",
       "status": "Injured",
-      "headline": "Giovanni Leoni (DEF): Knee injury - Expected back 12 Dec",
+      "headline": "Giovanni Leoni (DEF): Knee injury - Unknown return date",
       "url": "#/moves"
     }
   ],
@@ -161,6 +161,24 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-11",
+      "display_date": "Dec 11",
+      "headline": "Resurgent Wirtz named Premier League player of month",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cq4gny1mlnr8o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-11",
+      "display_date": "Dec 11",
+      "headline": "Premier League sides are falling short in the Champions League",
+      "url": "https://www.bbc.co.uk/sport/videos/ck8dv2z1ng4qo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-10",
       "display_date": "Dec 10",
       "headline": "Fans say roadworks caused 'chaos' outside Anfield",
@@ -183,24 +201,6 @@
       "display_date": "Dec 10",
       "headline": "How Liverpool's comeback kings were dethroned",
       "url": "https://www.bbc.co.uk/sport/football/articles/c9m2jp2zg5y3o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-09",
-      "display_date": "Dec 9",
-      "headline": "Widow of Diogo Jota pays tribute at Anfield",
-      "url": "https://www.bbc.co.uk/news/articles/cme87pwy2py7o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-09",
-      "display_date": "Dec 9",
-      "headline": "Statue plan to honour seaside town's England star",
-      "url": "https://www.bbc.co.uk/news/articles/crkgvpx91k5eo?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
