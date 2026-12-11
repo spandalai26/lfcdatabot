@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-11T18:42:06Z",
+  "updated_at": "2026-12-11T22:37:13Z",
   "last_10": [
     {
       "id": "CL-6",
@@ -428,12 +428,12 @@
       "round": "Third Round",
       "matchday": 1,
       "date": "2027-01-09",
-      "utc_date": "2027-01-09T15:00Z",
+      "utc_date": "2027-01-09T17:15Z",
       "opponent": "Nottm Forest",
       "venue": "Away",
       "home_away": "A",
       "status": "SCHEDULED",
-      "status_detail": "1/9 - 10:00 AM EST",
+      "status_detail": "1/9 - 12:15 PM EST",
       "note": "",
       "gf": null,
       "ga": null,
