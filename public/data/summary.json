@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12T14:37:58Z",
-  "updated_display": "December 12, 2026 at 14:37 UTC",
+  "updated_at": "2026-12-12T18:41:15Z",
+  "updated_display": "December 12, 2026 at 18:41 UTC",
   "dateline_date": "December 12",
   "season": "2026-27",
   "phase": {
@@ -8,17 +8,17 @@
     "label": "Regular season",
     "pl_matches_played": 14,
     "cl_active": true,
-    "detected_at": "2026-12-12T14:37:58Z"
+    "detected_at": "2026-12-12T18:41:15Z"
   },
   "trend": "down",
   "headline": "How are Liverpool doing?",
-  "record_str": "7-4-3",
-  "points": 25,
+  "record_str": "7-5-3",
+  "points": 26,
   "position": 3,
   "position_ordinal": "3rd",
-  "ppg": 1.79,
-  "win_pct": 50,
-  "lead_text": "LIVERPOOL (December 12) — Liverpool sit 3rd in the Premier League with 25 points (7-4-3, 1.79 PPG) through 14 matches, compared with 22 points at this stage in 2025-26. In their most recent outing (UEFA Champions League), Liverpool fell to Porto 1-2 at Anfield. In the Champions League, Liverpool sit 7th (4W-0D-2L, 12 pts). In the Carabao Cup, Liverpool are 2W-0L (Active — Quarterfinals vs Bournemouth).",
+  "ppg": 1.73,
+  "win_pct": 47,
+  "lead_text": "LIVERPOOL (December 12) — Liverpool sit 3rd in the Premier League with 26 points (7-5-3, 1.73 PPG) through 15 matches, compared with 23 points at this stage in 2025-26. In their most recent outing (UEFA Champions League), Liverpool fell to Porto 1-2 at Anfield. In the Champions League, Liverpool sit 7th (4W-0D-2L, 12 pts). In the Carabao Cup, Liverpool are 2W-0L (Active — Quarterfinals vs Bournemouth).",
   "last_match": {
     "id": "CL-6",
     "competition": "UEFA Champions League",
@@ -64,8 +64,8 @@
   "performance_kpis": [
     {
       "label": "Points",
-      "value": "25",
-      "sub": "22 pts at MD14 in 2025-26",
+      "value": "26",
+      "sub": "23 pts at MD15 in 2025-26",
       "tone": "primary"
     },
     {
@@ -76,26 +76,26 @@
     },
     {
       "label": "Record (W-D-L)",
-      "value": "7-4-3",
-      "sub": "50% win rate · 1.79 PPG",
+      "value": "7-5-3",
+      "sub": "47% win rate · 1.73 PPG",
       "tone": "primary"
     },
     {
       "label": "Points back",
-      "value": "-6",
+      "value": "-5",
       "sub": "Arsenal lead",
       "tone": "alert"
     },
     {
       "label": "Goals scored",
       "value": "21",
-      "sub": "6th in PL · 1.50/match",
+      "sub": "6th in PL · 1.40/match",
       "tone": "primary"
     },
     {
       "label": "Goals conceded",
       "value": "15",
-      "sub": "7th best defense · 1.07/match",
+      "sub": "7th best defense · 1.00/match",
       "tone": "neutral"
     },
     {
@@ -107,13 +107,13 @@
     {
       "label": "Clean sheets",
       "value": "5",
-      "sub": "36% of PL matches",
+      "sub": "33% of PL matches",
       "tone": "teal"
     },
     {
       "label": "Projected points",
-      "value": "64",
-      "sub": "Title odds: 1.9% · Top 4: 26.1%",
+      "value": "63",
+      "sub": "Title odds: 1.0% · Top 4: 22.9%",
       "tone": "primary"
     }
   ],
@@ -121,7 +121,7 @@
     {
       "label": "Expected goals (xG)",
       "value": "24.3",
-      "sub": "1.74 xG per match"
+      "sub": "1.62 xG per match"
     },
     {
       "label": "Finishing over xG",
@@ -130,18 +130,18 @@
     },
     {
       "label": "Goals / match",
-      "value": "1.50",
+      "value": "1.40",
       "sub": "6th in Premier League"
     },
     {
       "label": "Top scorer (PL)",
       "value": "Isak (7)",
-      "sub": "7.5 xG · 0.59/90"
+      "sub": "7.7 xG · 0.55/90"
     },
     {
       "label": "Top creator (PL)",
       "value": "Wirtz (7)",
-      "sub": "2.8 xA · 0.22/90"
+      "sub": "3.7 xA · 0.27/90"
     },
     {
       "label": "Anfield / Away pts",
@@ -153,7 +153,7 @@
     {
       "label": "Expected goals against",
       "value": "18.0",
-      "sub": "1.29 xGA per match"
+      "sub": "1.20 xGA per match"
     },
     {
       "label": "Goals prevented",
@@ -162,13 +162,13 @@
     },
     {
       "label": "Goals against / match",
-      "value": "1.07",
+      "value": "1.00",
       "sub": "7th stingiest in PL"
     },
     {
       "label": "Clean sheet rate",
-      "value": "36%",
-      "sub": "5 shutouts in 14 matches"
+      "value": "33%",
+      "sub": "5 shutouts in 15 matches"
     },
     {
       "label": "Champions League",
@@ -178,7 +178,7 @@
     {
       "label": "Rolling 5-match PPG",
       "value": "2.00",
-      "sub": "Recent form: LWDWW"
+      "sub": "Recent form: DLWDW"
     }
   ]
 }

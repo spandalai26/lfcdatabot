@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T14:37:58Z",
+  "updated_at": "2026-12-12T18:41:15Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -20,11 +20,11 @@
       "badge": "Squad",
       "source": "Squad Report",
       "date": "2026-12-12",
-      "display_date": "Suspended",
-      "player": "Alexis Mac Allister",
+      "display_date": "Injured",
+      "player": "Ryan Gravenberch",
       "position": "MID",
-      "status": "Suspended",
-      "headline": "Alexis Mac Allister (MID): Suspended until 19 Dec",
+      "status": "Injured",
+      "headline": "Ryan Gravenberch (MID): Foot injury - Unknown return date",
       "url": "#/moves"
     },
     {
@@ -32,11 +32,11 @@
       "badge": "Squad",
       "source": "Squad Report",
       "date": "2026-12-12",
-      "display_date": "Suspended",
-      "player": "Bradley Barcola",
-      "position": "MID",
-      "status": "Suspended",
-      "headline": "Bradley Barcola (MID): Suspended until 19 Dec",
+      "display_date": "Injured",
+      "player": "Conor Bradley",
+      "position": "DEF",
+      "status": "Injured",
+      "headline": "Conor Bradley (DEF): Knee injury - Unknown return date",
       "url": "#/moves"
     },
     {
@@ -88,6 +88,15 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-12-12",
+      "display_date": "Dec 12",
+      "headline": "Liverpool and Leeds go toe-to-toe but miss late chances to land winning blow",
+      "url": "https://www.theguardian.com/football/2026/dec/12/liverpool-leeds-premier-league-match-report"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-12-11",
       "display_date": "Dec 11",
       "headline": "Premier League news: standards are ‘monster we created’, says Arteta; display at Chelsea was ‘red flag’, says Iraola",
@@ -101,15 +110,6 @@
       "display_date": "Dec 11",
       "headline": "Premier League: 10 things to look out for this weekend",
       "url": "https://www.theguardian.com/football/2026/dec/11/premier-league-10-things-to-look-out-for-this-weekend"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-10",
-      "display_date": "Dec 10",
-      "headline": "Five forgotten Premier League players who should make a move in January",
-      "url": "https://www.theguardian.com/football/who-scored-blog/2026/dec/10/forgotten-premier-league-players-move-january-transfer-window"
     },
     {
       "kind": "move",
