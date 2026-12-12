@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T18:41:15Z",
+  "updated_at": "2026-12-12T22:37:53Z",
   "availability": [
     {
       "kind": "status",
@@ -139,6 +139,24 @@
       "source": "BBC Sport",
       "date": "2026-12-12",
       "display_date": "Dec 12",
+      "headline": "Wirtz a ‘shining light’ despite Liverpool's home form",
+      "url": "https://www.bbc.co.uk/sport/videos/cmreg413lpr3o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-12",
+      "display_date": "Dec 12",
+      "headline": "Liverpool's goalscoring problems prove costly for Iraola",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cx5y102nv08ro?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-12",
+      "display_date": "Dec 12",
       "headline": "Busy schedule exposes Liverpool squad - will they act in January?",
       "url": "https://www.bbc.co.uk/sport/football/articles/c3ewvqjdznvyo?at_medium=RSS&at_campaign=rss"
     },
@@ -159,24 +177,6 @@
       "display_date": "Dec 11",
       "headline": "Resurgent Wirtz named Premier League player of month",
       "url": "https://www.bbc.co.uk/sport/football/articles/cq4gny1mlnr8o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-11",
-      "display_date": "Dec 11",
-      "headline": "Premier League sides are falling short in the Champions League",
-      "url": "https://www.bbc.co.uk/sport/videos/ck8dv2z1ng4qo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-10",
-      "display_date": "Dec 10",
-      "headline": "Fans say roadworks caused 'chaos' outside Anfield",
-      "url": "https://www.bbc.co.uk/news/articles/ckreglnyy8p2o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",

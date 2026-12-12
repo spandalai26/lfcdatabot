@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-12T18:41:13Z",
+  "updated_at": "2026-12-12T22:37:51Z",
   "source": "Official FPL API (Opta xG/xA) + ESPN Roster",
   "benchmark_xgi": 0.42,
   "players": [
@@ -129,10 +129,10 @@
       "name": "Florian Wirtz",
       "position": "MID",
       "minutes": 1231,
-      "latest_xgi": 0.65,
+      "latest_xgi": 0.66,
       "season_xgi_90": 0.51,
       "trend": "up",
-      "delta": 0.28,
+      "delta": 0.29,
       "values": [
         {
           "match": 1,
@@ -180,7 +180,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.65
+          "xgi": 0.66
         }
       ]
     },
@@ -477,10 +477,10 @@
       "name": "Ronald Araujo",
       "position": "DEF",
       "minutes": 1019,
-      "latest_xgi": 0.08,
+      "latest_xgi": 0.11,
       "season_xgi_90": 0.15,
       "trend": "up",
-      "delta": 0.02,
+      "delta": 0.05,
       "values": [
         {
           "match": 1,
@@ -528,7 +528,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.08
+          "xgi": 0.11
         }
       ]
     },
