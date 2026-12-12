@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T06:07:24Z",
+  "updated_at": "2026-12-12T14:37:58Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -43,6 +43,15 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-12",
+      "display_date": "Dec 12",
+      "headline": "Busy schedule exposes Liverpool squad - will they act in January?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c3ewvqjdznvyo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-11",
       "display_date": "Dec 11",
       "headline": "Mansfield-Spurs and Forest-Liverpool to air on BBC",
@@ -74,15 +83,6 @@
       "display_date": "Dec 10",
       "headline": "Fans say roadworks caused 'chaos' outside Anfield",
       "url": "https://www.bbc.co.uk/news/articles/ckreglnyy8p2o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-10",
-      "display_date": "Dec 10",
-      "headline": "Liverpool fan on 'flat' performance in Porto defeat",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cqvg2j1vmjm8o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
