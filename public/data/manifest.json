@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-13T14:38:02Z",
+  "generated_at": "2026-12-13T18:41:02Z",
   "season": "2026-27",
   "phase": {
     "phase": "regular_season",
     "label": "Regular season",
     "pl_matches_played": 14,
     "cl_active": true,
-    "detected_at": "2026-12-13T14:38:02Z"
+    "detected_at": "2026-12-13T18:41:02Z"
   },
   "sources": {
     "premier_league": "Football-Data.org v4",
@@ -20,105 +20,105 @@
       "filename": "summary.json",
       "description": "Hero summary, dateline, and KPI cards",
       "bytes": 4409,
-      "hash": "3dada793ec"
+      "hash": "0a4e7f1316"
     },
     "pl_standings": {
       "path": "./data/pl_standings.json",
       "filename": "pl_standings.json",
       "description": "Premier League 20-club standings",
-      "bytes": 5859,
-      "hash": "90d8f1a139"
+      "bytes": 5857,
+      "hash": "71b2cff2d2"
     },
     "cl_standings": {
       "path": "./data/cl_standings.json",
       "filename": "cl_standings.json",
       "description": "Champions League standings",
       "bytes": 10439,
-      "hash": "047ce8f98f"
+      "hash": "db3d695955"
     },
     "domestic_cups": {
       "path": "./data/domestic_cups.json",
       "filename": "domestic_cups.json",
       "description": "Carabao Cup (EFL Cup) & FA Cup rounds and results",
       "bytes": 4330,
-      "hash": "65fbd2f564"
+      "hash": "729748dd39"
     },
     "matches": {
       "path": "./data/matches.json",
       "filename": "matches.json",
       "description": "Match-by-match PL, CL & Cup results, GD, xG, cumulative stats",
       "bytes": 27764,
-      "hash": "c85846a65a"
+      "hash": "c85f4f81b2"
     },
     "historical_seasons": {
       "path": "./data/historical_seasons.json",
       "filename": "historical_seasons.json",
       "description": "Premier League era (1995-96 to 2024-25) trajectories",
       "bytes": 386437,
-      "hash": "a65a40dfbc"
+      "hash": "837d894f74"
     },
     "player_attacking": {
       "path": "./data/player_attacking.json",
       "filename": "player_attacking.json",
       "description": "Top attackers Goals, Assists, xG, xA, per-90",
       "bytes": 9234,
-      "hash": "819a604d9a"
+      "hash": "3567066592"
     },
     "player_defending": {
       "path": "./data/player_defending.json",
       "filename": "player_defending.json",
       "description": "Defenders & goalkeepers CS, xGC, Saves, BPS",
       "bytes": 7081,
-      "hash": "ee73044fb9"
+      "hash": "23800ec597"
     },
     "player_form_xgi": {
       "path": "./data/player_form_xgi.json",
       "filename": "player_form_xgi.json",
       "description": "Rolling match-by-match xGI sparklines",
       "bytes": 12272,
-      "hash": "faeda4d56e"
+      "hash": "f93cf6cc93"
     },
     "squad": {
       "path": "./data/squad.json",
       "filename": "squad.json",
       "description": "Full Liverpool FC squad & availability status",
       "bytes": 27061,
-      "hash": "6303e18672"
+      "hash": "f7560728dd"
     },
     "schedule": {
       "path": "./data/schedule.json",
       "filename": "schedule.json",
       "description": "Last 10 results & Next 10 fixtures across PL & CL",
       "bytes": 11382,
-      "hash": "503450099d"
+      "hash": "ac343c8599"
     },
     "attendance": {
       "path": "./data/attendance.json",
       "filename": "attendance.json",
       "description": "Premier League home attendance & capacity comparison",
       "bytes": 4094,
-      "hash": "88d936d4e3"
+      "hash": "65ff71618c"
     },
     "projection": {
       "path": "./data/projection.json",
       "filename": "projection.json",
       "description": "Monte Carlo season points & title/top-4 odds",
-      "bytes": 2350,
-      "hash": "8d62db9b1b"
+      "bytes": 2349,
+      "hash": "e7d60387c8"
     },
     "news_ticker": {
       "path": "./data/news_ticker.json",
       "filename": "news_ticker.json",
       "description": "Latest RSS news & squad updates for marquee",
       "bytes": 4805,
-      "hash": "6056f2070c"
+      "hash": "af66580308"
     },
     "transfers": {
       "path": "./data/transfers.json",
       "filename": "transfers.json",
       "description": "Club signings, contracts, availability & LFC news",
-      "bytes": 7457,
-      "hash": "7d28c850a6"
+      "bytes": 7810,
+      "hash": "180321319a"
     }
   }
 }

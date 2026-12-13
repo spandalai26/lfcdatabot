@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T14:38:02Z",
+  "updated_at": "2026-12-13T18:41:02Z",
   "availability": [
     {
       "kind": "status",
@@ -222,6 +222,15 @@
       "display_date": "Dec 9",
       "headline": "Liverpool 1-2 Porto: Champions League – as it happened",
       "url": "https://www.theguardian.com/football/live/2026/dec/09/liverpool-v-porto-champions-league-live"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "ESPN FC",
+      "date": "2026-12-13",
+      "display_date": "Dec 13",
+      "headline": "Liverpool's Olsson makes WSL history with lightning fast four-goal salvo",
+      "url": "https://www.espn.com/soccer/story/_/id/50770472/liverpool-beata-olsson-wsl-history-birmingham-city"
     }
   ]
 }
