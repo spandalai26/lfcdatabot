@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-12T22:37:51Z",
+  "updated_at": "2026-12-13T06:07:35Z",
   "source": "Official FPL API (Opta xG/xA) + ESPN Roster",
   "count": 33,
   "players": [
@@ -1237,8 +1237,8 @@
       "name": "Talla Ndiaye",
       "web_name": "Ndiaye",
       "position": "DEF",
-      "shirt_number": null,
-      "nationality": "",
+      "shirt_number": 75,
+      "nationality": "Senegal",
       "minutes": 0,
       "goals": 0,
       "assists": 0,
