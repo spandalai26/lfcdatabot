@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T06:07:38Z",
+  "updated_at": "2026-12-13T14:38:02Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -43,15 +43,6 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
-      "date": "2026-12-13",
-      "display_date": "Dec 13",
-      "headline": "Should Liverpool be concerned about a lack of goals at home?",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cmzx9eq01kv4o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
       "date": "2026-12-12",
       "display_date": "Dec 12",
       "headline": "Wirtz a ‘shining light’ despite Liverpool's home form",
@@ -83,6 +74,15 @@
       "display_date": "Dec 11",
       "headline": "Mansfield-Spurs and Forest-Liverpool to air on BBC",
       "url": "https://www.bbc.co.uk/sport/football/articles/c65y1z198y09o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-11",
+      "display_date": "Dec 11",
+      "headline": "Resurgent Wirtz named Premier League player of month",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cq4gny1mlnr8o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
