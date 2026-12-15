@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T14:40:38Z",
+  "updated_at": "2026-12-15T18:44:48Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -45,6 +45,24 @@
       "source": "BBC Sport",
       "date": "2026-12-15",
       "display_date": "Dec 15",
+      "headline": "Players need 'one month of holiday, one month of pre-season'",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cmkg5k408zyno?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-15",
+      "display_date": "Dec 15",
+      "headline": "Why Liverpool and Iraola must restore Anfield fear factor",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c3702l1rr5k0o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-15",
+      "display_date": "Dec 15",
       "headline": "The Irishman thriving in Norway after leaving Liverpool",
       "url": "https://www.bbc.co.uk/sport/football/articles/cm0l321z6lj7o?at_medium=RSS&at_campaign=rss"
     },
@@ -69,20 +87,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-12",
-      "display_date": "Dec 12",
-      "headline": "Busy schedule exposes Liverpool squad - will they act in January?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c3ewvqjdznvyo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-11",
-      "display_date": "Dec 11",
-      "headline": "Mansfield-Spurs and Forest-Liverpool to air on BBC",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c65y1z198y09o?at_medium=RSS&at_campaign=rss"
+      "source": "The Guardian",
+      "date": "2026-12-15",
+      "display_date": "Dec 15",
+      "headline": "Ekitiké’s Liverpool return delayed as Iraola rules out January stopgap signing",
+      "url": "https://www.theguardian.com/football/2026/dec/15/hugo-ekitike-achilles-injury-rehab-liverpool-andoni-iraola"
     },
     {
       "kind": "news",
@@ -101,15 +110,6 @@
       "display_date": "Dec 12",
       "headline": "Liverpool and Leeds go toe-to-toe but miss late chances to land winning blow",
       "url": "https://www.theguardian.com/football/2026/dec/12/liverpool-leeds-premier-league-match-report"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-11",
-      "display_date": "Dec 11",
-      "headline": "Premier League news: standards are ‘monster we created’, says Arteta; display at Chelsea was ‘red flag’, says Iraola",
-      "url": "https://www.theguardian.com/football/2026/dec/11/premier-league-news-standards-are-monster-we-created-says-arteta-alonsos-talks-with-palmer-and-rogers"
     },
     {
       "kind": "move",
