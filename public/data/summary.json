@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-15T06:08:32Z",
-  "updated_display": "December 15, 2026 at 06:08 UTC",
+  "updated_at": "2026-12-15T14:40:38Z",
+  "updated_display": "December 15, 2026 at 14:40 UTC",
   "dateline_date": "December 15",
   "season": "2026-27",
   "phase": {
     "phase": "regular_season",
     "label": "Regular season",
-    "pl_matches_played": 14,
+    "pl_matches_played": 15,
     "cl_active": true,
-    "detected_at": "2026-12-15T06:08:32Z"
+    "detected_at": "2026-12-15T14:40:38Z"
   },
-  "trend": "down",
+  "trend": "up",
   "headline": "How are Liverpool doing?",
   "record_str": "7-5-3",
   "points": 26,
@@ -18,29 +18,8 @@
   "position_ordinal": "4th",
   "ppg": 1.73,
   "win_pct": 47,
-  "lead_text": "LIVERPOOL (December 15) — Liverpool sit 4th in the Premier League with 26 points (7-5-3, 1.73 PPG) through 15 matches, compared with 23 points at this stage in 2025-26. In their most recent outing (UEFA Champions League), Liverpool fell to Porto 1-2 at Anfield. In the Champions League, Liverpool sit 7th (4W-0D-2L, 12 pts). In the Carabao Cup, Liverpool are 2W-0L (Active — Quarterfinals vs Bournemouth).",
+  "lead_text": "LIVERPOOL (December 15) — Liverpool sit 4th in the Premier League with 26 points (7-5-3, 1.73 PPG) through 15 matches, compared with 23 points at this stage in 2025-26. In their most recent outing (Premier League), Liverpool drew with Leeds 0-0 at Anfield. In the Champions League, Liverpool sit 7th (4W-0D-2L, 12 pts). In the Carabao Cup, Liverpool are 2W-0L (Active — Quarterfinals vs Bournemouth).",
   "last_match": {
-    "id": "CL-6",
-    "competition": "UEFA Champions League",
-    "competition_code": "CL",
-    "matchday": 6,
-    "date": "2026-12-09",
-    "utc_date": "2026-12-09T20:00:00Z",
-    "opponent": "Porto",
-    "venue": "Home",
-    "home_away": "H",
-    "status": "FINISHED",
-    "gf": 1,
-    "ga": 2,
-    "gd": -1,
-    "result": "L",
-    "points": 0,
-    "xg": null,
-    "xga": null,
-    "table_position": null,
-    "difficulty": 4
-  },
-  "next_match": {
     "id": "PL-15",
     "competition": "Premier League",
     "competition_code": "PL",
@@ -50,7 +29,40 @@
     "opponent": "Leeds",
     "venue": "Home",
     "home_away": "H",
+    "status": "FINISHED",
+    "gf": 0,
+    "ga": 0,
+    "gd": 0,
+    "result": "D",
+    "points": 1,
+    "xg": 2.13,
+    "xga": 1.16,
+    "table_position": 4,
+    "difficulty": 3,
+    "pl_game_number": 15,
+    "cum_points": 26,
+    "cum_gf": 21,
+    "cum_ga": 15,
+    "cum_gd": 6,
+    "cum_xg": 26.4,
+    "cum_xga": 19.18,
+    "rolling_5_ppg": 1.6,
+    "rolling_5_pct": 0.533
+  },
+  "next_match": {
+    "id": "EFL-401932187",
+    "competition": "Carabao Cup",
+    "competition_code": "EFL",
+    "round": "Quarterfinals",
+    "matchday": 1,
+    "date": "2026-12-16",
+    "utc_date": "2026-12-16T20:00Z",
+    "opponent": "Bournemouth",
+    "venue": "Home",
+    "home_away": "H",
     "status": "SCHEDULED",
+    "status_detail": "12/16 - 3:00 PM EST",
+    "note": "",
     "gf": null,
     "ga": null,
     "gd": null,
@@ -101,13 +113,13 @@
     {
       "label": "Goal differential",
       "value": "+6",
-      "sub": "7th in PL · xGD +6.3",
+      "sub": "7th in PL · xGD +7.2",
       "tone": "primary"
     },
     {
       "label": "Clean sheets",
-      "value": "5",
-      "sub": "33% of PL matches",
+      "value": "6",
+      "sub": "40% of PL matches",
       "tone": "teal"
     },
     {
@@ -120,13 +132,13 @@
   "attacking_kpis": [
     {
       "label": "Expected goals (xG)",
-      "value": "24.3",
-      "sub": "1.62 xG per match"
+      "value": "26.4",
+      "sub": "1.76 xG per match"
     },
     {
       "label": "Finishing over xG",
-      "value": "-3.3",
-      "sub": "21 actual vs 24.3 xG"
+      "value": "-5.4",
+      "sub": "21 actual vs 26.4 xG"
     },
     {
       "label": "Goals / match",
@@ -145,20 +157,20 @@
     },
     {
       "label": "Anfield / Away pts",
-      "value": "11 / 14",
-      "sub": "7 home · 7 away matches"
+      "value": "12 / 14",
+      "sub": "8 home · 7 away matches"
     }
   ],
   "defending_kpis": [
     {
       "label": "Expected goals against",
-      "value": "18.0",
-      "sub": "1.20 xGA per match"
+      "value": "19.2",
+      "sub": "1.28 xGA per match"
     },
     {
       "label": "Goals prevented",
-      "value": "+3.0",
-      "sub": "15 conceded vs 18.0 xGA"
+      "value": "+4.2",
+      "sub": "15 conceded vs 19.2 xGA"
     },
     {
       "label": "Goals against / match",
@@ -167,8 +179,8 @@
     },
     {
       "label": "Clean sheet rate",
-      "value": "33%",
-      "sub": "5 shutouts in 15 matches"
+      "value": "40%",
+      "sub": "6 shutouts in 15 matches"
     },
     {
       "label": "Champions League",
@@ -177,7 +189,7 @@
     },
     {
       "label": "Rolling 5-match PPG",
-      "value": "2.00",
+      "value": "1.60",
       "sub": "Recent form: DLWDW"
     }
   ]

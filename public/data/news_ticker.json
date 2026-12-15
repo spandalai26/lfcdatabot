@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T06:08:32Z",
+  "updated_at": "2026-12-15T14:40:38Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -43,6 +43,15 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-15",
+      "display_date": "Dec 15",
+      "headline": "The Irishman thriving in Norway after leaving Liverpool",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm0l321z6lj7o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-12",
       "display_date": "Dec 12",
       "headline": "Wirtz a ‘shining light’ despite Liverpool's home form",
@@ -74,15 +83,6 @@
       "display_date": "Dec 11",
       "headline": "Mansfield-Spurs and Forest-Liverpool to air on BBC",
       "url": "https://www.bbc.co.uk/sport/football/articles/c65y1z198y09o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-11",
-      "display_date": "Dec 11",
-      "headline": "Resurgent Wirtz named Premier League player of month",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cq4gny1mlnr8o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
