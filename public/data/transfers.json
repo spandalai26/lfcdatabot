@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T14:37:49Z",
+  "updated_at": "2026-12-16T18:37:15Z",
   "availability": [
     {
       "kind": "status",
@@ -151,6 +151,24 @@
       "source": "BBC Sport",
       "date": "2026-12-16",
       "display_date": "Dec 16",
+      "headline": "Liverpool FC issues warning to fans after data breach",
+      "url": "https://www.bbc.co.uk/news/articles/cmde188x87kko?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-16",
+      "display_date": "Dec 16",
+      "headline": "Arsenal won title despite most injuries in Europe",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cqn4e9kmmd7ro?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-16",
+      "display_date": "Dec 16",
       "headline": "When is the EFL Cup semi-final draw?",
       "url": "https://www.bbc.co.uk/sport/football/articles/c1kx39230dzo?at_medium=RSS&at_campaign=rss"
     },
@@ -175,20 +193,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-15",
-      "display_date": "Dec 15",
-      "headline": "Why Liverpool and Iraola must restore Anfield fear factor",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c3702l1rr5k0o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-15",
-      "display_date": "Dec 15",
-      "headline": "The Irishman thriving in Norway after leaving Liverpool",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm0l321z6lj7o?at_medium=RSS&at_campaign=rss"
+      "source": "The Guardian",
+      "date": "2026-12-16",
+      "display_date": "Dec 16",
+      "headline": "Do Liverpool have a big enough squad to compete on all fronts?",
+      "url": "https://www.theguardian.com/football/2026/dec/16/liverpool-squad-andoni-iraola-premier-league-europe-cups-opta"
     },
     {
       "kind": "news",
@@ -196,8 +205,8 @@
       "source": "The Guardian",
       "date": "2026-12-16",
       "display_date": "Dec 16",
-      "headline": "Do Liverpool have a big enough squad to compete on all fronts?",
-      "url": "https://www.theguardian.com/football/2026/dec/16/liverpool-squad-andoni-iraola-premier-league-europe-cups-opta"
+      "headline": "Liverpool v Bournemouth: Carabao Cup quarter-final – live",
+      "url": "https://www.theguardian.com/football/live/2026/dec/16/liverpool-v-bournemouth-carabao-cup-quarter-final-live"
     },
     {
       "kind": "news",
@@ -229,11 +238,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-11",
-      "display_date": "Dec 11",
-      "headline": "Premier League news: standards are ‘monster we created’, says Arteta; display at Chelsea was ‘red flag’, says Iraola",
-      "url": "https://www.theguardian.com/football/2026/dec/11/premier-league-news-standards-are-monster-we-created-says-arteta-alonsos-talks-with-palmer-and-rogers"
+      "source": "ESPN FC",
+      "date": "2026-12-16",
+      "display_date": "Dec 16",
+      "headline": "Transfer rumors, news: Liverpool to rival Man United for Barcelona's Balde",
+      "url": "https://www.espn.com/soccer/story/_/id/50796709/transfer-rumors-news-liverpool-man-united-barcelona-balde"
     }
   ]
 }
