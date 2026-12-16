@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T06:06:06Z",
+  "updated_at": "2026-12-16T14:37:49Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -43,6 +43,24 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-16",
+      "display_date": "Dec 16",
+      "headline": "When is the EFL Cup semi-final draw?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c1kx39230dzo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-16",
+      "display_date": "Dec 16",
+      "headline": "Van Dijk challenge on Welbeck should have been penalty - panel",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmvg2643w43do?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-15",
       "display_date": "Dec 15",
       "headline": "Players need 'one month of holiday, one month of pre-season'",
@@ -69,20 +87,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-12",
-      "display_date": "Dec 12",
-      "headline": "Wirtz a ‘shining light’ despite Liverpool's home form",
-      "url": "https://www.bbc.co.uk/sport/videos/cmreg413lpr3o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-12",
-      "display_date": "Dec 12",
-      "headline": "Liverpool's goalscoring problems prove costly for Iraola",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cx5y102nv08ro?at_medium=RSS&at_campaign=rss"
+      "source": "The Guardian",
+      "date": "2026-12-16",
+      "display_date": "Dec 16",
+      "headline": "Do Liverpool have a big enough squad to compete on all fronts?",
+      "url": "https://www.theguardian.com/football/2026/dec/16/liverpool-squad-andoni-iraola-premier-league-europe-cups-opta"
     },
     {
       "kind": "news",
@@ -101,15 +110,6 @@
       "display_date": "Dec 14",
       "headline": "Premier League: 10 talking points from the weekend’s action",
       "url": "https://www.theguardian.com/football/2026/dec/14/premier-league-10-talking-points-from-the-weekends-action"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-12",
-      "display_date": "Dec 12",
-      "headline": "Liverpool and Leeds go toe-to-toe but miss late chances to land winning blow",
-      "url": "https://www.theguardian.com/football/2026/dec/12/liverpool-leeds-premier-league-match-report"
     },
     {
       "kind": "move",
