@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T22:36:27Z",
+  "updated_at": "2026-12-17T06:06:12Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -7,7 +7,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "display_date": "Doubtful",
       "player": "Virgil van Dijk",
       "position": "DEF",
@@ -19,7 +19,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "display_date": "Injured",
       "player": "Ryan Gravenberch",
       "position": "MID",
@@ -31,13 +31,22 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "display_date": "Injured",
       "player": "Conor Bradley",
       "position": "DEF",
       "status": "Injured",
       "headline": "Conor Bradley (DEF): Knee injury - Unknown return date",
       "url": "#/moves"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-16",
+      "display_date": "Dec 16",
+      "headline": "'Special' Nyoni impresses as youngsters bring excitement back to Anfield",
+      "url": "https://www.bbc.co.uk/sport/football/articles/ckp800ld82mpo?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
@@ -74,15 +83,6 @@
       "display_date": "Dec 16",
       "headline": "Van Dijk challenge on Welbeck should have been penalty - panel",
       "url": "https://www.bbc.co.uk/sport/football/articles/cmvg2643w43do?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-15",
-      "display_date": "Dec 15",
-      "headline": "Players need 'one month of holiday, one month of pre-season'",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cmkg5k408zyno?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
