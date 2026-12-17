@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T06:06:12Z",
+  "updated_at": "2026-12-17T14:37:04Z",
   "availability": [
     {
       "kind": "status",
@@ -149,6 +149,33 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-17",
+      "display_date": "Dec 17",
+      "headline": "A Merseyside derby in South America?",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cr0qjjlw74lwo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-17",
+      "display_date": "Dec 17",
+      "headline": "Liverpool fan wants more from Anfield crowd",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cmy49xp21wk7o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-17",
+      "display_date": "Dec 17",
+      "headline": "Liverpool fan calls Nyoni league's 'best young prospect'",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cj7522dy0571o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-16",
       "display_date": "Dec 16",
       "headline": "'Special' Nyoni impresses as youngsters bring excitement back to Anfield",
@@ -162,42 +189,6 @@
       "display_date": "Dec 16",
       "headline": "Liverpool FC issues warning to fans after data breach",
       "url": "https://www.bbc.co.uk/news/articles/cmde188x87kko?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-16",
-      "display_date": "Dec 16",
-      "headline": "Arsenal won title despite most injuries in Europe",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cqn4e9kmmd7ro?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-16",
-      "display_date": "Dec 16",
-      "headline": "When is the EFL Cup semi-final draw?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c1kx39230dzo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-16",
-      "display_date": "Dec 16",
-      "headline": "Van Dijk challenge on Welbeck should have been penalty - panel",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmvg2643w43do?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-16",
-      "display_date": "Dec 16",
-      "headline": "Do Liverpool have a big enough squad to compete on all fronts?",
-      "url": "https://www.theguardian.com/football/2026/dec/16/liverpool-squad-andoni-iraola-premier-league-europe-cups-opta"
     },
     {
       "kind": "news",
@@ -216,6 +207,15 @@
       "display_date": "Dec 16",
       "headline": "Muñoz at the double as Liverpool sweep aside Bournemouth to reach Carabao Cup semis",
       "url": "https://www.theguardian.com/football/2026/dec/16/liverpool-bournemouth-carabao-cup-quarter-final-match-report"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-12-16",
+      "display_date": "Dec 16",
+      "headline": "Do Liverpool have a big enough squad to compete on all fronts?",
+      "url": "https://www.theguardian.com/football/2026/dec/16/liverpool-squad-andoni-iraola-premier-league-europe-cups-opta"
     },
     {
       "kind": "news",
