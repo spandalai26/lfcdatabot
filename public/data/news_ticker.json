@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T14:37:04Z",
+  "updated_at": "2026-12-17T18:37:19Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -45,7 +45,16 @@
       "source": "BBC Sport",
       "date": "2026-12-17",
       "display_date": "Dec 17",
-      "headline": "A Merseyside derby in South America?",
+      "headline": "When is the EFL Cup semi-final draw?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c1kx39230dzo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-17",
+      "display_date": "Dec 17",
+      "headline": "Could we see Liverpool play Everton next year... in South America?",
       "url": "https://www.bbc.co.uk/sport/football/videos/cr0qjjlw74lwo?at_medium=RSS&at_campaign=rss"
     },
     {
@@ -74,15 +83,6 @@
       "display_date": "Dec 16",
       "headline": "'Special' Nyoni impresses as youngsters bring excitement back to Anfield",
       "url": "https://www.bbc.co.uk/sport/football/articles/ckp800ld82mpo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-16",
-      "display_date": "Dec 16",
-      "headline": "Liverpool FC issues warning to fans after data breach",
-      "url": "https://www.bbc.co.uk/news/articles/cmde188x87kko?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
