@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T18:37:19Z",
+  "updated_at": "2026-12-17T22:36:05Z",
   "availability": [
     {
       "kind": "status",
@@ -151,6 +151,15 @@
       "source": "BBC Sport",
       "date": "2026-12-17",
       "display_date": "Dec 17",
+      "headline": "Man City to face Everton, Liverpool land Palace in EFL Cup semis",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cklyeeld5eg3o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-17",
+      "display_date": "Dec 17",
       "headline": "When is the EFL Cup semi-final draw?",
       "url": "https://www.bbc.co.uk/sport/football/articles/c1kx39230dzo?at_medium=RSS&at_campaign=rss"
     },
@@ -180,15 +189,6 @@
       "display_date": "Dec 17",
       "headline": "Liverpool fan calls Nyoni league's 'best young prospect'",
       "url": "https://www.bbc.co.uk/sport/football/videos/cj7522dy0571o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-16",
-      "display_date": "Dec 16",
-      "headline": "'Special' Nyoni impresses as youngsters bring excitement back to Anfield",
-      "url": "https://www.bbc.co.uk/sport/football/articles/ckp800ld82mpo?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
