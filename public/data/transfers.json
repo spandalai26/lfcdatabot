@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T14:36:57Z",
+  "updated_at": "2026-12-18T18:37:00Z",
   "availability": [
     {
       "kind": "status",
@@ -10,7 +10,7 @@
       "player": "Virgil van Dijk",
       "position": "DEF",
       "status": "Doubtful",
-      "headline": "Virgil van Dijk (DEF): Knee injury - 50% chance of playing",
+      "headline": "Virgil van Dijk (DEF): Knee injury - 25% chance of playing",
       "url": "#/moves"
     },
     {
@@ -151,6 +151,24 @@
       "source": "BBC Sport",
       "date": "2026-12-18",
       "display_date": "Dec 18",
+      "headline": "Nyoni - the teenage midfielder who saved Liverpool a fortune",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm70221j90ypo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-18",
+      "display_date": "Dec 18",
+      "headline": "Liverpool star pays community centre surprise Christmas visit",
+      "url": "https://www.bbc.co.uk/news/articles/cmj4r4x5x8yyo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-18",
+      "display_date": "Dec 18",
       "headline": "Araujo opens up on Barca struggles, sleeping tablets and Reds move",
       "url": "https://www.bbc.co.uk/sport/football/articles/cmewvvdgnk5ko?at_medium=RSS&at_campaign=rss"
     },
@@ -175,20 +193,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-17",
-      "display_date": "Dec 17",
-      "headline": "Could we see Liverpool play Everton next year... in South America?",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cr0qjjlw74lwo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-17",
-      "display_date": "Dec 17",
-      "headline": "Liverpool fan wants more from Anfield crowd",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cmy49xp21wk7o?at_medium=RSS&at_campaign=rss"
+      "source": "The Guardian",
+      "date": "2026-12-18",
+      "display_date": "Dec 18",
+      "headline": "Trey Nyoni revels in ‘perfect goal’ as part of rapid rise at Liverpool",
+      "url": "https://www.theguardian.com/football/2026/dec/18/trey-nyoni-rapid-liverpool-rise-puts-pressure-dominik-szoboszlai-ryan-gravenberch"
     },
     {
       "kind": "news",
@@ -225,15 +234,6 @@
       "display_date": "Dec 16",
       "headline": "Do Liverpool have a big enough squad to compete on all fronts?",
       "url": "https://www.theguardian.com/football/2026/dec/16/liverpool-squad-andoni-iraola-premier-league-europe-cups-opta"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-15",
-      "display_date": "Dec 15",
-      "headline": "Ekitiké’s Liverpool return delayed as Iraola rules out January stopgap signing",
-      "url": "https://www.theguardian.com/football/2026/dec/15/hugo-ekitike-achilles-injury-rehab-liverpool-andoni-iraola"
     }
   ]
 }
