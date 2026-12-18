@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T06:06:29Z",
+  "updated_at": "2026-12-18T14:36:57Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -43,6 +43,15 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-18",
+      "display_date": "Dec 18",
+      "headline": "Araujo opens up on Barca struggles, sleeping tablets and Reds move",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmewvvdgnk5ko?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-17",
       "display_date": "Dec 17",
       "headline": "Man City to face Everton, Liverpool land Palace in EFL Cup semis",
@@ -74,15 +83,6 @@
       "display_date": "Dec 17",
       "headline": "Liverpool fan wants more from Anfield crowd",
       "url": "https://www.bbc.co.uk/sport/football/videos/cmy49xp21wk7o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-17",
-      "display_date": "Dec 17",
-      "headline": "Liverpool fan calls Nyoni league's 'best young prospect'",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cj7522dy0571o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
