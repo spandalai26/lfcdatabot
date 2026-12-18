@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-17T22:36:01Z",
+  "updated_at": "2026-12-18T06:06:26Z",
   "last_10": [
     {
       "id": "EFL-401932187",
@@ -401,6 +401,30 @@
       "difficulty": 3
     },
     {
+      "id": "EFL-401945378",
+      "competition": "Carabao Cup",
+      "competition_code": "EFL",
+      "round": "Semifinals",
+      "matchday": 1,
+      "date": "2027-01-12",
+      "utc_date": "2027-01-12T20:00Z",
+      "opponent": "C Palace",
+      "venue": "Home",
+      "home_away": "H",
+      "status": "SCHEDULED",
+      "status_detail": "TBD",
+      "note": "1st Leg",
+      "gf": null,
+      "ga": null,
+      "gd": null,
+      "result": null,
+      "points": null,
+      "xg": null,
+      "xga": null,
+      "table_position": null,
+      "difficulty": 3
+    },
+    {
       "id": "PL-21",
       "competition": "Premier League",
       "competition_code": "PL",
@@ -462,27 +486,6 @@
       "xga": null,
       "table_position": null,
       "difficulty": 3
-    },
-    {
-      "id": "CL-8",
-      "competition": "UEFA Champions League",
-      "competition_code": "CL",
-      "matchday": 8,
-      "date": "2027-01-27",
-      "utc_date": "2027-01-27T20:00:00Z",
-      "opponent": "RC Lens",
-      "venue": "Home",
-      "home_away": "H",
-      "status": "SCHEDULED",
-      "gf": null,
-      "ga": null,
-      "gd": null,
-      "result": null,
-      "points": null,
-      "xg": null,
-      "xga": null,
-      "table_position": null,
-      "difficulty": 4
     }
   ]
 }

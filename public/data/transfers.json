@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-17T22:36:05Z",
+  "updated_at": "2026-12-18T06:06:29Z",
   "availability": [
     {
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "display_date": "Doubtful",
       "player": "Virgil van Dijk",
       "position": "DEF",
@@ -17,7 +17,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "display_date": "Injured",
       "player": "Ryan Gravenberch",
       "position": "MID",
@@ -29,7 +29,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "display_date": "Injured",
       "player": "Conor Bradley",
       "position": "DEF",
@@ -41,7 +41,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "display_date": "Injured",
       "player": "Hugo Ekitiké",
       "position": "FWD",
@@ -53,7 +53,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "display_date": "Injured",
       "player": "Endo Wataru",
       "position": "MID",
@@ -65,7 +65,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "display_date": "Injured",
       "player": "Vitezslav Jaros",
       "position": "GKP",
@@ -77,7 +77,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "display_date": "Injured",
       "player": "Giovanni Leoni",
       "position": "DEF",
@@ -194,6 +194,15 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-12-18",
+      "display_date": "Dec 18",
+      "headline": "Premier League: 10 things to look out for this weekend",
+      "url": "https://www.theguardian.com/football/2026/dec/18/premier-league-10-things-to-look-out-for-this-weekend"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-12-16",
       "display_date": "Dec 16",
       "headline": "Liverpool 4-2 Bournemouth: Carabao Cup quarter-final – as it happened",
@@ -225,15 +234,6 @@
       "display_date": "Dec 15",
       "headline": "Ekitiké’s Liverpool return delayed as Iraola rules out January stopgap signing",
       "url": "https://www.theguardian.com/football/2026/dec/15/hugo-ekitike-achilles-injury-rehab-liverpool-andoni-iraola"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-14",
-      "display_date": "Dec 14",
-      "headline": "Premier League: 10 talking points from the weekend’s action",
-      "url": "https://www.theguardian.com/football/2026/dec/14/premier-league-10-talking-points-from-the-weekends-action"
     }
   ]
 }
