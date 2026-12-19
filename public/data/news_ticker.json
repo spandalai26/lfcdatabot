@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T14:36:06Z",
+  "updated_at": "2026-12-19T18:36:44Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -88,6 +88,15 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-12-19",
+      "display_date": "Dec 19",
+      "headline": "Liverpool v Tottenham: Premier League – live",
+      "url": "https://www.theguardian.com/football/live/2026/dec/19/liverpool-v-tottenham-premier-league-live"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-12-18",
       "display_date": "Dec 18",
       "headline": "Trey Nyoni revels in ‘perfect goal’ as part of rapid rise at Liverpool",
@@ -101,15 +110,6 @@
       "display_date": "Dec 18",
       "headline": "Premier League: 10 things to look out for this weekend",
       "url": "https://www.theguardian.com/football/2026/dec/18/premier-league-10-things-to-look-out-for-this-weekend"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-16",
-      "display_date": "Dec 16",
-      "headline": "Liverpool 4-2 Bournemouth: Carabao Cup quarter-final – as it happened",
-      "url": "https://www.theguardian.com/football/live/2026/dec/16/liverpool-v-bournemouth-carabao-cup-quarter-final-live"
     },
     {
       "kind": "move",
