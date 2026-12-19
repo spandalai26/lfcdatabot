@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-19T18:36:42Z",
+  "updated_at": "2026-12-19T22:35:47Z",
   "source": "Official FPL API (Opta xG/xA) + ESPN Roster",
   "benchmark_xgi": 0.42,
   "players": [
@@ -8,11 +8,11 @@
       "web_name": "Isak",
       "name": "Alexander Isak",
       "position": "FWD",
-      "minutes": 1200,
-      "latest_xgi": 0.24,
-      "season_xgi_90": 0.66,
+      "minutes": 1229,
+      "latest_xgi": 0.27,
+      "season_xgi_90": 0.65,
       "trend": "down",
-      "delta": -0.05,
+      "delta": -0.02,
       "values": [
         {
           "match": 1,
@@ -60,7 +60,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.24
+          "xgi": 0.27
         }
       ]
     },
@@ -68,59 +68,59 @@
       "web_name": "Ngumoha",
       "name": "Rio Ngumoha",
       "position": "MID",
-      "minutes": 433,
-      "latest_xgi": 0.2,
+      "minutes": 435,
+      "latest_xgi": 0.01,
       "season_xgi_90": 0.62,
       "trend": "down",
-      "delta": -0.03,
+      "delta": -0.19,
       "values": [
         {
           "match": 1,
-          "xgi": 0.04
+          "xgi": 0.07
         },
         {
           "match": 2,
-          "xgi": 0.07
-        },
-        {
-          "match": 3,
           "xgi": 0.05
         },
         {
-          "match": 4,
+          "match": 3,
           "xgi": 0.07
         },
         {
-          "match": 5,
+          "match": 4,
           "xgi": 0.03
         },
         {
-          "match": 6,
+          "match": 5,
           "xgi": 0.09
         },
         {
-          "match": 7,
+          "match": 6,
           "xgi": 0.07
         },
         {
-          "match": 8,
+          "match": 7,
           "xgi": 0.65
         },
         {
-          "match": 9,
+          "match": 8,
           "xgi": 0.64
         },
         {
-          "match": 10,
+          "match": 9,
           "xgi": 0.82
         },
         {
-          "match": 11,
+          "match": 10,
           "xgi": 0.23
         },
         {
-          "match": 12,
+          "match": 11,
           "xgi": 0.2
+        },
+        {
+          "match": 12,
+          "xgi": 0.01
         }
       ]
     },
@@ -128,11 +128,11 @@
       "web_name": "Wirtz",
       "name": "Florian Wirtz",
       "position": "MID",
-      "minutes": 1278,
-      "latest_xgi": 0.58,
-      "season_xgi_90": 0.51,
+      "minutes": 1321,
+      "latest_xgi": 0.63,
+      "season_xgi_90": 0.5,
       "trend": "down",
-      "delta": -0.08,
+      "delta": -0.03,
       "values": [
         {
           "match": 1,
@@ -180,7 +180,59 @@
         },
         {
           "match": 12,
-          "xgi": 0.58
+          "xgi": 0.63
+        }
+      ]
+    },
+    {
+      "web_name": "Gakpo",
+      "name": "Cody Gakpo",
+      "position": "MID",
+      "minutes": 778,
+      "latest_xgi": 0.41,
+      "season_xgi_90": 0.5,
+      "trend": "up",
+      "delta": 0.21,
+      "values": [
+        {
+          "match": 1,
+          "xgi": 0.45
+        },
+        {
+          "match": 2,
+          "xgi": 0.55
+        },
+        {
+          "match": 3,
+          "xgi": 0.52
+        },
+        {
+          "match": 4,
+          "xgi": 0.4
+        },
+        {
+          "match": 5,
+          "xgi": 0.42
+        },
+        {
+          "match": 6,
+          "xgi": 0.46
+        },
+        {
+          "match": 7,
+          "xgi": 0.48
+        },
+        {
+          "match": 8,
+          "xgi": 0.27
+        },
+        {
+          "match": 9,
+          "xgi": 0.2
+        },
+        {
+          "match": 10,
+          "xgi": 0.41
         }
       ]
     },
@@ -188,11 +240,11 @@
       "web_name": "Barcola",
       "name": "Bradley Barcola",
       "position": "MID",
-      "minutes": 856,
-      "latest_xgi": 0.24,
-      "season_xgi_90": 0.47,
-      "trend": "down",
-      "delta": -0.05,
+      "minutes": 897,
+      "latest_xgi": 0.34,
+      "season_xgi_90": 0.48,
+      "trend": "up",
+      "delta": 0.05,
       "values": [
         {
           "match": 1,
@@ -240,59 +292,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.24
-        }
-      ]
-    },
-    {
-      "web_name": "Gakpo",
-      "name": "Cody Gakpo",
-      "position": "MID",
-      "minutes": 738,
-      "latest_xgi": 0.33,
-      "season_xgi_90": 0.47,
-      "trend": "up",
-      "delta": 0.13,
-      "values": [
-        {
-          "match": 1,
-          "xgi": 0.45
-        },
-        {
-          "match": 2,
-          "xgi": 0.55
-        },
-        {
-          "match": 3,
-          "xgi": 0.52
-        },
-        {
-          "match": 4,
-          "xgi": 0.4
-        },
-        {
-          "match": 5,
-          "xgi": 0.42
-        },
-        {
-          "match": 6,
-          "xgi": 0.46
-        },
-        {
-          "match": 7,
-          "xgi": 0.48
-        },
-        {
-          "match": 8,
-          "xgi": 0.27
-        },
-        {
-          "match": 9,
-          "xgi": 0.2
-        },
-        {
-          "match": 10,
-          "xgi": 0.33
+          "xgi": 0.34
         }
       ]
     },
@@ -300,9 +300,9 @@
       "web_name": "Szoboszlai",
       "name": "Dominik Szoboszlai",
       "position": "MID",
-      "minutes": 1068,
+      "minutes": 1098,
       "latest_xgi": 0.36,
-      "season_xgi_90": 0.46,
+      "season_xgi_90": 0.45,
       "trend": "down",
       "delta": -0.14,
       "values": [
@@ -360,31 +360,31 @@
       "web_name": "Munoz",
       "name": "Victor Munoz",
       "position": "MID",
-      "minutes": 718,
-      "latest_xgi": 0.28,
+      "minutes": 731,
+      "latest_xgi": 0.17,
       "season_xgi_90": 0.33,
-      "trend": "up",
-      "delta": 0.1,
+      "trend": "down",
+      "delta": -0.11,
       "values": [
         {
           "match": 1,
-          "xgi": 0.22
-        },
-        {
-          "match": 2,
           "xgi": 0.21
         },
         {
-          "match": 3,
+          "match": 2,
           "xgi": 0.06
         },
         {
-          "match": 4,
+          "match": 3,
           "xgi": 0.07
         },
         {
-          "match": 5,
+          "match": 4,
           "xgi": 0.11
+        },
+        {
+          "match": 5,
+          "xgi": 0.1
         },
         {
           "match": 6,
@@ -392,7 +392,7 @@
         },
         {
           "match": 7,
-          "xgi": 0.1
+          "xgi": 0.23
         },
         {
           "match": 8,
@@ -400,19 +400,19 @@
         },
         {
           "match": 9,
-          "xgi": 0.23
-        },
-        {
-          "match": 10,
           "xgi": 0.33
         },
         {
-          "match": 11,
+          "match": 10,
           "xgi": 0.18
         },
         {
-          "match": 12,
+          "match": 11,
           "xgi": 0.28
+        },
+        {
+          "match": 12,
+          "xgi": 0.17
         }
       ]
     },
@@ -420,11 +420,11 @@
       "web_name": "Mac Allister",
       "name": "Alexis Mac Allister",
       "position": "MID",
-      "minutes": 1054,
-      "latest_xgi": 0.13,
+      "minutes": 1097,
+      "latest_xgi": 0.17,
       "season_xgi_90": 0.25,
-      "trend": "down",
-      "delta": -0.04,
+      "trend": "up",
+      "delta": 0.0,
       "values": [
         {
           "match": 1,
@@ -472,7 +472,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.13
+          "xgi": 0.17
         }
       ]
     },
@@ -480,9 +480,9 @@
       "web_name": "Araujo",
       "name": "Ronald Araujo",
       "position": "DEF",
-      "minutes": 1066,
+      "minutes": 1109,
       "latest_xgi": 0.08,
-      "season_xgi_90": 0.15,
+      "season_xgi_90": 0.14,
       "trend": "down",
       "delta": -0.03,
       "values": [
@@ -540,11 +540,11 @@
       "web_name": "Nyoni",
       "name": "Trey Nyoni",
       "position": "MID",
-      "minutes": 497,
-      "latest_xgi": 0.03,
+      "minutes": 540,
+      "latest_xgi": 0.04,
       "season_xgi_90": 0.13,
       "trend": "down",
-      "delta": -0.06,
+      "delta": -0.05,
       "values": [
         {
           "match": 1,
@@ -592,7 +592,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.03
+          "xgi": 0.04
         }
       ]
     },
@@ -600,11 +600,11 @@
       "web_name": "Jacquet",
       "name": "Jeremy Jacquet",
       "position": "DEF",
-      "minutes": 1359,
-      "latest_xgi": 0.06,
+      "minutes": 1402,
+      "latest_xgi": 0.08,
       "season_xgi_90": 0.09,
       "trend": "down",
-      "delta": -0.11,
+      "delta": -0.09,
       "values": [
         {
           "match": 1,
@@ -652,7 +652,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.06
+          "xgi": 0.08
         }
       ]
     },

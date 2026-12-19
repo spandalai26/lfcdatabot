@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-19T18:36:42Z",
+  "updated_at": "2026-12-19T22:35:47Z",
   "source": "Football-Data.org v4",
   "live": true,
   "standings": [
@@ -38,6 +38,22 @@
     },
     {
       "position": 3,
+      "team": "Liverpool",
+      "is_lfc": true,
+      "played": 16,
+      "won": 8,
+      "drawn": 5,
+      "lost": 3,
+      "gf": 23,
+      "ga": 16,
+      "gd": 7,
+      "points": 29,
+      "ppg": 1.81,
+      "form": "WDLWD",
+      "zone": "ucl"
+    },
+    {
+      "position": 4,
       "team": "Brighton",
       "is_lfc": false,
       "played": 15,
@@ -53,7 +69,7 @@
       "zone": "ucl"
     },
     {
-      "position": 4,
+      "position": 5,
       "team": "Leeds",
       "is_lfc": false,
       "played": 16,
@@ -66,22 +82,6 @@
       "points": 27,
       "ppg": 1.69,
       "form": "WDWLW",
-      "zone": "ucl"
-    },
-    {
-      "position": 5,
-      "team": "Liverpool",
-      "is_lfc": true,
-      "played": 15,
-      "won": 7,
-      "drawn": 5,
-      "lost": 3,
-      "gf": 21,
-      "ga": 15,
-      "gd": 6,
-      "points": 26,
-      "ppg": 1.73,
-      "form": "DLWDW",
       "zone": "uel"
     },
     {
@@ -184,16 +184,16 @@
       "position": 12,
       "team": "Spurs",
       "is_lfc": false,
-      "played": 15,
+      "played": 16,
       "won": 5,
       "drawn": 5,
-      "lost": 5,
-      "gf": 16,
-      "ga": 15,
-      "gd": 1,
+      "lost": 6,
+      "gf": 17,
+      "ga": 17,
+      "gd": 0,
       "points": 20,
-      "ppg": 1.33,
-      "form": "LDDWW",
+      "ppg": 1.25,
+      "form": "LLDDW",
       "zone": "mid"
     },
     {
