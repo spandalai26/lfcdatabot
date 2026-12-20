@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-20T14:36:54Z",
-  "updated_display": "December 20, 2026 at 14:36 UTC",
+  "updated_at": "2026-12-20T18:37:48Z",
+  "updated_display": "December 20, 2026 at 18:37 UTC",
   "dateline_date": "December 20",
   "season": "2026-27",
   "phase": {
@@ -8,17 +8,17 @@
     "label": "Regular season",
     "pl_matches_played": 15,
     "cl_active": true,
-    "detected_at": "2026-12-20T14:36:54Z"
+    "detected_at": "2026-12-20T18:37:48Z"
   },
   "trend": "up",
   "headline": "How are Liverpool doing?",
   "record_str": "8-5-3",
   "points": 29,
-  "position": 3,
-  "position_ordinal": "3rd",
+  "position": 4,
+  "position_ordinal": "4th",
   "ppg": 1.81,
   "win_pct": 50,
-  "lead_text": "LIVERPOOL (December 20) — Liverpool sit 3rd in the Premier League with 29 points (8-5-3, 1.81 PPG) through 16 matches, compared with 26 points at this stage in 2025-26. In their most recent outing (Carabao Cup), Liverpool defeated Bournemouth 4-2 at Anfield. In the Champions League, Liverpool sit 7th (4W-0D-2L, 12 pts). In the Carabao Cup, Liverpool are 3W-0L (Active — Semifinals vs C Palace).",
+  "lead_text": "LIVERPOOL (December 20) — Liverpool sit 4th in the Premier League with 29 points (8-5-3, 1.81 PPG) through 16 matches, compared with 26 points at this stage in 2025-26. In their most recent outing (Carabao Cup), Liverpool defeated Bournemouth 4-2 at Anfield. In the Champions League, Liverpool sit 7th (4W-0D-2L, 12 pts). In the Carabao Cup, Liverpool are 3W-0L (Active — Semifinals vs C Palace).",
   "last_match": {
     "id": "EFL-401932187",
     "competition": "Carabao Cup",
@@ -73,8 +73,8 @@
     },
     {
       "label": "Premier League rank",
-      "value": "3rd",
-      "sub": "Behind Arsenal (34 pts)",
+      "value": "4th",
+      "sub": "Behind Arsenal (37 pts)",
       "tone": "primary"
     },
     {
@@ -85,7 +85,7 @@
     },
     {
       "label": "Points back",
-      "value": "-5",
+      "value": "-8",
       "sub": "Arsenal lead",
       "tone": "alert"
     },
@@ -116,7 +116,7 @@
     {
       "label": "Projected points",
       "value": "65",
-      "sub": "Title odds: 1.3% · Top 4: 32.2%",
+      "sub": "Title odds: 1.4% · Top 4: 33.2%",
       "tone": "primary"
     }
   ],
