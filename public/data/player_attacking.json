@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-19T22:35:47Z",
+  "updated_at": "2026-12-20T06:05:31Z",
   "source": "Official FPL API (Opta xG/xA) + ESPN Roster",
   "players": [
     {
@@ -14,10 +14,10 @@
       "goals": 3,
       "assists": 8,
       "goal_involvements": 11,
-      "xg": 3.51,
-      "xa": 3.85,
-      "xgi": 7.36,
-      "xg_diff": -0.51,
+      "xg": 3.52,
+      "xa": 3.87,
+      "xgi": 7.39,
+      "xg_diff": -0.52,
       "g_per_90": 0.2,
       "a_per_90": 0.55,
       "xg_per_90": 0.24,
@@ -28,7 +28,7 @@
       "xgc_per_90": 1.23,
       "saves": 0,
       "bonus": 12,
-      "bps": 419,
+      "bps": 417,
       "yellow_cards": 1,
       "red_cards": 0,
       "status": "a",
@@ -50,7 +50,7 @@
         0.8,
         0.37,
         0.66,
-        0.63
+        0.64
       ]
     },
     {
@@ -64,10 +64,10 @@
       "goals": 7,
       "assists": 1,
       "goal_involvements": 8,
-      "xg": 8.18,
+      "xg": 8.21,
       "xa": 0.65,
-      "xgi": 8.83,
-      "xg_diff": -1.18,
+      "xgi": 8.86,
+      "xg_diff": -1.21,
       "g_per_90": 0.51,
       "a_per_90": 0.07,
       "xg_per_90": 0.6,
@@ -99,7 +99,7 @@
         0.95,
         0.54,
         0.29,
-        0.27
+        0.28
       ]
     },
     {
@@ -160,21 +160,21 @@
       "goals": 3,
       "assists": 3,
       "goal_involvements": 6,
-      "xg": 1.97,
-      "xa": 2.37,
-      "xgi": 4.34,
-      "xg_diff": 1.03,
+      "xg": 1.98,
+      "xa": 2.52,
+      "xgi": 4.5,
+      "xg_diff": 1.02,
       "g_per_90": 0.35,
       "a_per_90": 0.35,
       "xg_per_90": 0.23,
-      "xa_per_90": 0.27,
-      "xgi_per_90": 0.5,
+      "xa_per_90": 0.29,
+      "xgi_per_90": 0.52,
       "clean_sheets": 5,
       "xgc": 11.17,
       "xgc_per_90": 1.29,
       "saves": 0,
       "bonus": 8,
-      "bps": 206,
+      "bps": 207,
       "yellow_cards": 0,
       "red_cards": 0,
       "status": "a",
@@ -190,7 +190,7 @@
         0.48,
         0.27,
         0.2,
-        0.41
+        0.47
       ]
     },
     {
@@ -214,8 +214,8 @@
       "xa_per_90": 0.08,
       "xgi_per_90": 0.33,
       "clean_sheets": 2,
-      "xgc": 13.53,
-      "xgc_per_90": 1.67,
+      "xgc": 13.52,
+      "xgc_per_90": 1.66,
       "saves": 0,
       "bonus": 2,
       "bps": 181,
@@ -254,8 +254,8 @@
       "assists": 1,
       "goal_involvements": 4,
       "xg": 2.98,
-      "xa": 2.51,
-      "xgi": 5.49,
+      "xa": 2.53,
+      "xgi": 5.51,
       "xg_diff": 0.02,
       "g_per_90": 0.25,
       "a_per_90": 0.08,
@@ -267,7 +267,7 @@
       "xgc_per_90": 1.17,
       "saves": 0,
       "bonus": 6,
-      "bps": 288,
+      "bps": 289,
       "yellow_cards": 1,
       "red_cards": 0,
       "status": "a",
@@ -287,7 +287,7 @@
         0.42,
         0.37,
         0.5,
-        0.36
+        0.37
       ]
     },
     {
@@ -302,14 +302,14 @@
       "assists": 1,
       "goal_involvements": 2,
       "xg": 1.63,
-      "xa": 1.47,
-      "xgi": 3.1,
+      "xa": 1.75,
+      "xgi": 3.38,
       "xg_diff": -0.63,
       "g_per_90": 0.08,
       "a_per_90": 0.08,
       "xg_per_90": 0.13,
-      "xa_per_90": 0.12,
-      "xgi_per_90": 0.25,
+      "xa_per_90": 0.14,
+      "xgi_per_90": 0.28,
       "clean_sheets": 4,
       "xgc": 15.5,
       "xgc_per_90": 1.27,
@@ -336,7 +336,7 @@
         0.27,
         0.23,
         0.17,
-        0.17
+        0.27
       ]
     },
     {
@@ -360,7 +360,7 @@
       "xa_per_90": 0.4,
       "xgi_per_90": 0.62,
       "clean_sheets": 1,
-      "xgc": 5.46,
+      "xgc": 5.45,
       "xgc_per_90": 1.13,
       "saves": 0,
       "bonus": 2,

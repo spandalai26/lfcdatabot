@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T22:35:50Z",
+  "updated_at": "2026-12-20T06:05:34Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -7,7 +7,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "display_date": "Doubtful",
       "player": "Virgil van Dijk",
       "position": "DEF",
@@ -19,7 +19,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "display_date": "Suspended",
       "player": "Ronald Araujo",
       "position": "DEF",
@@ -31,13 +31,31 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "display_date": "Injured",
       "player": "Ryan Gravenberch",
       "position": "MID",
       "status": "Injured",
       "headline": "Ryan Gravenberch (MID): Foot injury - Unknown return date",
       "url": "#/moves"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-20",
+      "display_date": "Dec 20",
+      "headline": "Spurs should have been given a penalty in Liverpool defeat - Hart",
+      "url": "https://www.bbc.co.uk/sport/football/videos/c68j4jn3m7jjo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-20",
+      "display_date": "Dec 20",
+      "headline": "'There's enough in it for me' - Hart on Spurs' penalty shout",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cwj0506z0l0ro?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
@@ -65,24 +83,6 @@
       "display_date": "Dec 19",
       "headline": "Gakpo stars while Solanke flops - player ratings for Liverpool v Spurs",
       "url": "https://www.bbc.co.uk/sport/football/articles/crkgvg1k3qdyo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-18",
-      "display_date": "Dec 18",
-      "headline": "Nyoni - the teenage midfielder who saved Liverpool a fortune",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm70221j90ypo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-18",
-      "display_date": "Dec 18",
-      "headline": "Liverpool star pays community centre surprise Christmas visit",
-      "url": "https://www.bbc.co.uk/news/articles/cmj4r4x5x8yyo?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",

@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-19T22:35:47Z",
+  "updated_at": "2026-12-20T06:05:31Z",
   "source": "Official FPL API (Opta xG/xA) + ESPN Roster",
   "benchmark_xgi": 0.42,
   "players": [
@@ -9,10 +9,10 @@
       "name": "Alexander Isak",
       "position": "FWD",
       "minutes": 1229,
-      "latest_xgi": 0.27,
+      "latest_xgi": 0.28,
       "season_xgi_90": 0.65,
       "trend": "down",
-      "delta": -0.02,
+      "delta": -0.01,
       "values": [
         {
           "match": 1,
@@ -60,7 +60,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.27
+          "xgi": 0.28
         }
       ]
     },
@@ -125,14 +125,66 @@
       ]
     },
     {
+      "web_name": "Gakpo",
+      "name": "Cody Gakpo",
+      "position": "MID",
+      "minutes": 778,
+      "latest_xgi": 0.47,
+      "season_xgi_90": 0.52,
+      "trend": "up",
+      "delta": 0.27,
+      "values": [
+        {
+          "match": 1,
+          "xgi": 0.45
+        },
+        {
+          "match": 2,
+          "xgi": 0.55
+        },
+        {
+          "match": 3,
+          "xgi": 0.52
+        },
+        {
+          "match": 4,
+          "xgi": 0.4
+        },
+        {
+          "match": 5,
+          "xgi": 0.42
+        },
+        {
+          "match": 6,
+          "xgi": 0.46
+        },
+        {
+          "match": 7,
+          "xgi": 0.48
+        },
+        {
+          "match": 8,
+          "xgi": 0.27
+        },
+        {
+          "match": 9,
+          "xgi": 0.2
+        },
+        {
+          "match": 10,
+          "xgi": 0.47
+        }
+      ]
+    },
+    {
       "web_name": "Wirtz",
       "name": "Florian Wirtz",
       "position": "MID",
       "minutes": 1321,
-      "latest_xgi": 0.63,
+      "latest_xgi": 0.64,
       "season_xgi_90": 0.5,
       "trend": "down",
-      "delta": -0.03,
+      "delta": -0.02,
       "values": [
         {
           "match": 1,
@@ -180,59 +232,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.63
-        }
-      ]
-    },
-    {
-      "web_name": "Gakpo",
-      "name": "Cody Gakpo",
-      "position": "MID",
-      "minutes": 778,
-      "latest_xgi": 0.41,
-      "season_xgi_90": 0.5,
-      "trend": "up",
-      "delta": 0.21,
-      "values": [
-        {
-          "match": 1,
-          "xgi": 0.45
-        },
-        {
-          "match": 2,
-          "xgi": 0.55
-        },
-        {
-          "match": 3,
-          "xgi": 0.52
-        },
-        {
-          "match": 4,
-          "xgi": 0.4
-        },
-        {
-          "match": 5,
-          "xgi": 0.42
-        },
-        {
-          "match": 6,
-          "xgi": 0.46
-        },
-        {
-          "match": 7,
-          "xgi": 0.48
-        },
-        {
-          "match": 8,
-          "xgi": 0.27
-        },
-        {
-          "match": 9,
-          "xgi": 0.2
-        },
-        {
-          "match": 10,
-          "xgi": 0.41
+          "xgi": 0.64
         }
       ]
     },
@@ -301,10 +301,10 @@
       "name": "Dominik Szoboszlai",
       "position": "MID",
       "minutes": 1098,
-      "latest_xgi": 0.36,
+      "latest_xgi": 0.37,
       "season_xgi_90": 0.45,
       "trend": "down",
-      "delta": -0.14,
+      "delta": -0.13,
       "values": [
         {
           "match": 1,
@@ -352,7 +352,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.36
+          "xgi": 0.37
         }
       ]
     },
@@ -421,10 +421,10 @@
       "name": "Alexis Mac Allister",
       "position": "MID",
       "minutes": 1097,
-      "latest_xgi": 0.17,
-      "season_xgi_90": 0.25,
+      "latest_xgi": 0.27,
+      "season_xgi_90": 0.28,
       "trend": "up",
-      "delta": 0.0,
+      "delta": 0.1,
       "values": [
         {
           "match": 1,
@@ -472,7 +472,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.17
+          "xgi": 0.27
         }
       ]
     },
@@ -541,10 +541,10 @@
       "name": "Trey Nyoni",
       "position": "MID",
       "minutes": 540,
-      "latest_xgi": 0.04,
+      "latest_xgi": 0.05,
       "season_xgi_90": 0.13,
       "trend": "down",
-      "delta": -0.05,
+      "delta": -0.04,
       "values": [
         {
           "match": 1,
@@ -592,7 +592,7 @@
         },
         {
           "match": 12,
-          "xgi": 0.04
+          "xgi": 0.05
         }
       ]
     },
