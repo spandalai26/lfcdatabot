@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T22:39:32Z",
+  "updated_at": "2026-12-21T06:08:32Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -7,7 +7,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "display_date": "Doubtful",
       "player": "Virgil van Dijk",
       "position": "DEF",
@@ -19,7 +19,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "display_date": "Suspended",
       "player": "Ronald Araujo",
       "position": "DEF",
@@ -31,7 +31,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "display_date": "Injured",
       "player": "Ryan Gravenberch",
       "position": "MID",
@@ -88,6 +88,15 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-12-21",
+      "display_date": "Dec 21",
+      "headline": "Premier League: 10 talking points from the weekend’s action",
+      "url": "https://www.theguardian.com/football/2026/dec/21/premier-league-10-talking-points-from-the-weekend-action"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-12-19",
       "display_date": "Dec 19",
       "headline": "Unhappy De Zerbi says Spurs denied ‘clear penalty’ in defeat at Liverpool",
@@ -101,15 +110,6 @@
       "display_date": "Dec 19",
       "headline": "Liverpool 2-1 Tottenham: Premier League – as it happened",
       "url": "https://www.theguardian.com/football/live/2026/dec/19/liverpool-v-tottenham-premier-league-live"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-19",
-      "display_date": "Dec 19",
-      "headline": "Gakpo double punishes Tottenham as Liverpool stay in touch at the top",
-      "url": "https://www.theguardian.com/football/2026/dec/19/liverpool-tottenham-premier-league-match-report"
     },
     {
       "kind": "move",
