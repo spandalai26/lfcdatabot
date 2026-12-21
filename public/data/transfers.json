@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T06:08:32Z",
+  "updated_at": "2026-12-21T14:37:52Z",
   "availability": [
     {
       "kind": "status",
@@ -161,6 +161,15 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-21",
+      "display_date": "Dec 21",
+      "headline": "I block critics on social media - Kerkez",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6177gn1ppw9o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-20",
       "display_date": "Dec 20",
       "headline": "Spurs should have been given a penalty in Liverpool defeat - Hart",
@@ -192,15 +201,6 @@
       "display_date": "Dec 19",
       "headline": "\"Three points was all I wanted for Christmas\" says Liverpool fan",
       "url": "https://www.bbc.co.uk/sport/football/videos/ck0jxjl1ejq2o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-19",
-      "display_date": "Dec 19",
-      "headline": "Gakpo stars while Solanke flops - player ratings for Liverpool v Spurs",
-      "url": "https://www.bbc.co.uk/sport/football/articles/crkgvg1k3qdyo?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
