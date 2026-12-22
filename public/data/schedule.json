@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-22T14:36:35Z",
+  "updated_at": "2026-12-22T18:36:50Z",
   "last_10": [
     {
       "id": "PL-16",
@@ -394,13 +394,13 @@
       "competition_code": "EFL",
       "round": "Semifinals",
       "matchday": 1,
-      "date": "2027-01-12",
-      "utc_date": "2027-01-12T20:00Z",
+      "date": "2027-01-13",
+      "utc_date": "2027-01-13T20:00Z",
       "opponent": "C Palace",
       "venue": "Home",
       "home_away": "H",
       "status": "SCHEDULED",
-      "status_detail": "TBD",
+      "status_detail": "1/13 - 3:00 PM EST",
       "note": "1st Leg",
       "gf": null,
       "ga": null,
