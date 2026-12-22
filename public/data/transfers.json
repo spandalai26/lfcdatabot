@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T18:36:53Z",
+  "updated_at": "2026-12-22T22:37:12Z",
   "availability": [
     {
       "kind": "status",
@@ -206,6 +206,15 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-12-22",
+      "display_date": "Dec 22",
+      "headline": "‘I prefer to lose than be dishonest’: De Zerbi claims Spurs will not play-act for penalties",
+      "url": "https://www.theguardian.com/football/2026/dec/22/roberto-de-zerbi-spurs-not-play-act-penalties"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-12-21",
       "display_date": "Dec 21",
       "headline": "Premier League: 10 talking points from the weekend’s action",
@@ -241,11 +250,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-18",
-      "display_date": "Dec 18",
-      "headline": "Trey Nyoni revels in ‘perfect goal’ as part of rapid rise at Liverpool",
-      "url": "https://www.theguardian.com/football/2026/dec/18/trey-nyoni-rapid-liverpool-rise-puts-pressure-dominik-szoboszlai-ryan-gravenberch"
+      "source": "ESPN FC",
+      "date": "2026-12-22",
+      "display_date": "Dec 22",
+      "headline": "Man United can get out of this; Juventus dent Roma hopes; Liverpool show progress",
+      "url": "https://www.espn.com/soccer/story/_/id/50847289/man-united-relegation-premier-league-arsenal"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T18:36:53Z",
+  "updated_at": "2026-12-22T22:37:12Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -88,6 +88,15 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-12-22",
+      "display_date": "Dec 22",
+      "headline": "‘I prefer to lose than be dishonest’: De Zerbi claims Spurs will not play-act for penalties",
+      "url": "https://www.theguardian.com/football/2026/dec/22/roberto-de-zerbi-spurs-not-play-act-penalties"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-12-21",
       "display_date": "Dec 21",
       "headline": "Premier League: 10 talking points from the weekend’s action",
@@ -101,15 +110,6 @@
       "display_date": "Dec 19",
       "headline": "Unhappy De Zerbi says Spurs denied ‘clear penalty’ in defeat at Liverpool",
       "url": "https://www.theguardian.com/football/2026/dec/19/unhappy-de-zerbi-says-spurs-denied-clear-penalty-in-defeat-at-liverpool"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-19",
-      "display_date": "Dec 19",
-      "headline": "Liverpool 2-1 Tottenham: Premier League – as it happened",
-      "url": "https://www.theguardian.com/football/live/2026/dec/19/liverpool-v-tottenham-premier-league-live"
     },
     {
       "kind": "move",
