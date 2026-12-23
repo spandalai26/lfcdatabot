@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T06:06:40Z",
+  "updated_at": "2026-12-23T14:37:17Z",
   "availability": [
     {
       "kind": "status",
@@ -246,15 +246,6 @@
       "display_date": "Dec 19",
       "headline": "Gakpo double punishes Tottenham as Liverpool stay in touch at the top",
       "url": "https://www.theguardian.com/football/2026/dec/19/liverpool-tottenham-premier-league-match-report"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "ESPN FC",
-      "date": "2026-12-22",
-      "display_date": "Dec 22",
-      "headline": "Man United can get out of this; Juventus dent Roma hopes; Liverpool show progress",
-      "url": "https://www.espn.com/soccer/story/_/id/50847289/man-united-relegation-premier-league-arsenal"
     }
   ]
 }
