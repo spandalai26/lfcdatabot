@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T14:37:17Z",
+  "updated_at": "2026-12-23T18:36:42Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -43,6 +43,15 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-23",
+      "display_date": "Dec 23",
+      "headline": "Ekitike, Bradley recovery 'slower than expected' - Iraola",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cqm22yl2gp78o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-21",
       "display_date": "Dec 21",
       "headline": "I block critics on social media - Kerkez",
@@ -78,11 +87,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-19",
-      "display_date": "Dec 19",
-      "headline": "\"Three points was all I wanted for Christmas\" says Liverpool fan",
-      "url": "https://www.bbc.co.uk/sport/football/videos/ck0jxjl1ejq2o?at_medium=RSS&at_campaign=rss"
+      "source": "The Guardian",
+      "date": "2026-12-23",
+      "display_date": "Dec 23",
+      "headline": "Premier League news: Arteta wary of rushing Saka; Iraola admits ‘not easy’ without Van Dijk",
+      "url": "https://www.theguardian.com/football/2026/dec/23/premier-league-news-mikel-arteta-arsenal-bukayo-saka-injury-return-date-sunderland-liverpool"
     },
     {
       "kind": "news",
@@ -101,15 +110,6 @@
       "display_date": "Dec 21",
       "headline": "Premier League: 10 talking points from the weekend’s action",
       "url": "https://www.theguardian.com/football/2026/dec/21/premier-league-10-talking-points-from-the-weekend-action"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-19",
-      "display_date": "Dec 19",
-      "headline": "Unhappy De Zerbi says Spurs denied ‘clear penalty’ in defeat at Liverpool",
-      "url": "https://www.theguardian.com/football/2026/dec/19/unhappy-de-zerbi-says-spurs-denied-clear-penalty-in-defeat-at-liverpool"
     },
     {
       "kind": "move",
