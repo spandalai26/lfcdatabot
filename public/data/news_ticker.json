@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T18:36:42Z",
+  "updated_at": "2026-12-23T22:36:30Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -90,6 +90,15 @@
       "source": "The Guardian",
       "date": "2026-12-23",
       "display_date": "Dec 23",
+      "headline": "Cody Gakpo divides opinion but he is a very effective player for Liverpool",
+      "url": "https://www.theguardian.com/football/2026/dec/23/cody-gakpo-liverpool-spurs-forward-player"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-12-23",
+      "display_date": "Dec 23",
       "headline": "Premier League news: Arteta wary of rushing Saka; Iraola admits ‘not easy’ without Van Dijk",
       "url": "https://www.theguardian.com/football/2026/dec/23/premier-league-news-mikel-arteta-arsenal-bukayo-saka-injury-return-date-sunderland-liverpool"
     },
@@ -101,15 +110,6 @@
       "display_date": "Dec 22",
       "headline": "‘I prefer to lose than be dishonest’: De Zerbi claims Spurs will not play-act for penalties",
       "url": "https://www.theguardian.com/football/2026/dec/22/roberto-de-zerbi-spurs-not-play-act-penalties"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-21",
-      "display_date": "Dec 21",
-      "headline": "Premier League: 10 talking points from the weekend’s action",
-      "url": "https://www.theguardian.com/football/2026/dec/21/premier-league-10-talking-points-from-the-weekend-action"
     },
     {
       "kind": "move",

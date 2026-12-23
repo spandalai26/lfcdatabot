@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T18:36:42Z",
+  "updated_at": "2026-12-23T22:36:30Z",
   "availability": [
     {
       "kind": "status",
@@ -208,6 +208,15 @@
       "source": "The Guardian",
       "date": "2026-12-23",
       "display_date": "Dec 23",
+      "headline": "Cody Gakpo divides opinion but he is a very effective player for Liverpool",
+      "url": "https://www.theguardian.com/football/2026/dec/23/cody-gakpo-liverpool-spurs-forward-player"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-12-23",
+      "display_date": "Dec 23",
       "headline": "Premier League news: Arteta wary of rushing Saka; Iraola admits ‘not easy’ without Van Dijk",
       "url": "https://www.theguardian.com/football/2026/dec/23/premier-league-news-mikel-arteta-arsenal-bukayo-saka-injury-return-date-sunderland-liverpool"
     },
@@ -237,15 +246,6 @@
       "display_date": "Dec 19",
       "headline": "Unhappy De Zerbi says Spurs denied ‘clear penalty’ in defeat at Liverpool",
       "url": "https://www.theguardian.com/football/2026/dec/19/unhappy-de-zerbi-says-spurs-denied-clear-penalty-in-defeat-at-liverpool"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-19",
-      "display_date": "Dec 19",
-      "headline": "Liverpool 2-1 Tottenham: Premier League – as it happened",
-      "url": "https://www.theguardian.com/football/live/2026/dec/19/liverpool-v-tottenham-premier-league-live"
     }
   ]
 }
