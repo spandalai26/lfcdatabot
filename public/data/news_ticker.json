@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T06:06:58Z",
+  "updated_at": "2026-12-24T14:37:14Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -43,6 +43,24 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-24",
+      "display_date": "Dec 24",
+      "headline": "Sutton's predictions v Everything Everything drummer Michael Spearman",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cme33101z2pzo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-24",
+      "display_date": "Dec 24",
+      "headline": "Liverpool favour Fajardo as new technical director",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmwyyxrj9g3wo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-23",
       "display_date": "Dec 23",
       "headline": "Ekitike, Bradley recovery 'slower than expected' - Iraola",
@@ -69,28 +87,10 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-20",
-      "display_date": "Dec 20",
-      "headline": "'There's enough in it for me' - Hart on Spurs' penalty shout",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cwj0506z0l0ro?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-19",
-      "display_date": "Dec 19",
-      "headline": "Two-goal Gakpo offers Liverpool timely reminder of quality",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cr5y1yz7g0k3o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
       "source": "The Guardian",
       "date": "2026-12-23",
       "display_date": "Dec 23",
-      "headline": "Cody Gakpo divides opinion but he is a very effective player for Liverpool",
+      "headline": "Cody Gakpo divides opinion but he is an effective player for Liverpool",
       "url": "https://www.theguardian.com/football/2026/dec/23/cody-gakpo-liverpool-spurs-forward-player"
     },
     {
