@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T06:06:38Z",
+  "updated_at": "2026-12-25T14:36:44Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -43,6 +43,15 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-25",
+      "display_date": "Dec 25",
+      "headline": "66 goals in 10 games - the most remarkable day in English football history?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm4gny51z92yo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-24",
       "display_date": "Dec 24",
       "headline": "Sutton's predictions v Everything Everything drummer Michael Spearman",
@@ -78,11 +87,20 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-20",
-      "display_date": "Dec 20",
-      "headline": "Spurs should have been given a penalty in Liverpool defeat - Hart",
-      "url": "https://www.bbc.co.uk/sport/football/videos/c68j4jn3m7jjo?at_medium=RSS&at_campaign=rss"
+      "source": "The Guardian",
+      "date": "2026-12-25",
+      "display_date": "Dec 25",
+      "headline": "‘No doubt’: Iraola insists Szoboszlai still has a place in Liverpool’s midfield",
+      "url": "https://www.theguardian.com/football/2026/dec/25/dominik-szoboszlai-liverpool-andoni-iraola-position-tactics-midfield"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-12-25",
+      "display_date": "Dec 25",
+      "headline": "‘That’s why we’re everyone’s second team’: Premier League fans assess the season so far",
+      "url": "https://www.theguardian.com/football/2026/dec/25/thats-why-were-everyones-second-team-premier-league-fans-assess-the-season-so-far"
     },
     {
       "kind": "news",
@@ -92,24 +110,6 @@
       "display_date": "Dec 23",
       "headline": "Premier League news: Iraola dismisses Ngumoha Bayern links; Arteta wary of rushing Saka",
       "url": "https://www.theguardian.com/football/2026/dec/23/premier-league-news-mikel-arteta-arsenal-bukayo-saka-injury-return-date-sunderland-liverpool"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-23",
-      "display_date": "Dec 23",
-      "headline": "Cody Gakpo divides opinion but he is an effective player for Liverpool",
-      "url": "https://www.theguardian.com/football/2026/dec/23/cody-gakpo-liverpool-spurs-forward-player"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-22",
-      "display_date": "Dec 22",
-      "headline": "‘I prefer to lose than be dishonest’: De Zerbi claims Spurs will not play-act for penalties",
-      "url": "https://www.theguardian.com/football/2026/dec/22/roberto-de-zerbi-spurs-not-play-act-penalties"
     },
     {
       "kind": "move",
