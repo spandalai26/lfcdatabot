@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26T14:36:15Z",
-  "updated_display": "December 26, 2026 at 14:36 UTC",
+  "updated_at": "2026-12-26T18:37:01Z",
+  "updated_display": "December 26, 2026 at 18:37 UTC",
   "dateline_date": "December 26",
   "season": "2026-27",
   "phase": {
@@ -8,7 +8,7 @@
     "label": "Regular season",
     "pl_matches_played": 16,
     "cl_active": true,
-    "detected_at": "2026-12-26T14:36:15Z"
+    "detected_at": "2026-12-26T18:37:01Z"
   },
   "trend": "up",
   "headline": "How are Liverpool doing?",
@@ -122,7 +122,7 @@
     {
       "label": "Projected points",
       "value": "66",
-      "sub": "Title odds: 1.4% · Top 4: 37.5%",
+      "sub": "Title odds: 1.0% · Top 4: 36.9%",
       "tone": "primary"
     }
   ],
@@ -145,7 +145,7 @@
     {
       "label": "Top scorer (PL)",
       "value": "Isak (7)",
-      "sub": "8.2 xG · 0.51/90"
+      "sub": "9.4 xG · 0.49/90"
     },
     {
       "label": "Top creator (PL)",
