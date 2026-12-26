@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26T18:37:01Z",
-  "updated_display": "December 26, 2026 at 18:37 UTC",
+  "updated_at": "2026-12-26T22:36:18Z",
+  "updated_display": "December 26, 2026 at 22:36 UTC",
   "dateline_date": "December 26",
   "season": "2026-27",
   "phase": {
@@ -8,17 +8,17 @@
     "label": "Regular season",
     "pl_matches_played": 16,
     "cl_active": true,
-    "detected_at": "2026-12-26T18:37:01Z"
+    "detected_at": "2026-12-26T22:36:18Z"
   },
   "trend": "up",
   "headline": "How are Liverpool doing?",
-  "record_str": "8-5-3",
-  "points": 29,
+  "record_str": "8-6-3",
+  "points": 30,
   "position": 4,
   "position_ordinal": "4th",
-  "ppg": 1.81,
-  "win_pct": 50,
-  "lead_text": "LIVERPOOL (December 26) — Liverpool sit 4th in the Premier League with 29 points (8-5-3, 1.81 PPG) through 16 matches, compared with 26 points at this stage in 2025-26. In their most recent outing (Premier League), Liverpool defeated Spurs 2-1 at Anfield. In the Champions League, Liverpool sit 7th (4W-0D-2L, 12 pts). In the Carabao Cup, Liverpool are 3W-0L (Active — Semifinals vs C Palace).",
+  "ppg": 1.76,
+  "win_pct": 47,
+  "lead_text": "LIVERPOOL (December 26) — Liverpool sit 4th in the Premier League with 30 points (8-6-3, 1.76 PPG) through 17 matches, compared with 29 points at this stage in 2025-26. In their most recent outing (Premier League), Liverpool defeated Spurs 2-1 at Anfield. In the Champions League, Liverpool sit 7th (4W-0D-2L, 12 pts). In the Carabao Cup, Liverpool are 3W-0L (Active — Semifinals vs C Palace).",
   "last_match": {
     "id": "PL-16",
     "competition": "Premier League",
@@ -73,8 +73,8 @@
   "performance_kpis": [
     {
       "label": "Points",
-      "value": "29",
-      "sub": "26 pts at MD16 in 2025-26",
+      "value": "30",
+      "sub": "29 pts at MD17 in 2025-26",
       "tone": "primary"
     },
     {
@@ -85,25 +85,25 @@
     },
     {
       "label": "Record (W-D-L)",
-      "value": "8-5-3",
-      "sub": "50% win rate · 1.81 PPG",
+      "value": "8-6-3",
+      "sub": "47% win rate · 1.76 PPG",
       "tone": "primary"
     },
     {
       "label": "Points back",
-      "value": "-8",
+      "value": "-7",
       "sub": "Arsenal lead",
       "tone": "alert"
     },
     {
       "label": "Goals scored",
-      "value": "23",
-      "sub": "8th in PL · 1.44/match",
+      "value": "24",
+      "sub": "8th in PL · 1.41/match",
       "tone": "primary"
     },
     {
       "label": "Goals conceded",
-      "value": "16",
+      "value": "17",
       "sub": "4th best defense · 1.00/match",
       "tone": "teal"
     },
@@ -116,13 +116,13 @@
     {
       "label": "Clean sheets",
       "value": "6",
-      "sub": "38% of PL matches",
+      "sub": "35% of PL matches",
       "tone": "teal"
     },
     {
       "label": "Projected points",
-      "value": "66",
-      "sub": "Title odds: 1.0% · Top 4: 36.9%",
+      "value": "65",
+      "sub": "Title odds: 0.5% · Top 4: 32.3%",
       "tone": "primary"
     }
   ],
@@ -130,27 +130,27 @@
     {
       "label": "Expected goals (xG)",
       "value": "28.0",
-      "sub": "1.75 xG per match"
+      "sub": "1.65 xG per match"
     },
     {
       "label": "Finishing over xG",
-      "value": "-5.0",
-      "sub": "23 actual vs 28.0 xG"
+      "value": "-4.0",
+      "sub": "24 actual vs 28.0 xG"
     },
     {
       "label": "Goals / match",
-      "value": "1.44",
+      "value": "1.41",
       "sub": "8th in Premier League"
     },
     {
       "label": "Top scorer (PL)",
       "value": "Isak (7)",
-      "sub": "9.4 xG · 0.49/90"
+      "sub": "9.5 xG · 0.48/90"
     },
     {
       "label": "Top creator (PL)",
       "value": "Wirtz (8)",
-      "sub": "3.9 xA · 0.26/90"
+      "sub": "4.0 xA · 0.27/90"
     },
     {
       "label": "Anfield / Away pts",
@@ -162,12 +162,12 @@
     {
       "label": "Expected goals against",
       "value": "20.5",
-      "sub": "1.28 xGA per match"
+      "sub": "1.21 xGA per match"
     },
     {
       "label": "Goals prevented",
-      "value": "+4.5",
-      "sub": "16 conceded vs 20.5 xGA"
+      "value": "+3.5",
+      "sub": "17 conceded vs 20.5 xGA"
     },
     {
       "label": "Goals against / match",
@@ -176,8 +176,8 @@
     },
     {
       "label": "Clean sheet rate",
-      "value": "38%",
-      "sub": "6 shutouts in 16 matches"
+      "value": "35%",
+      "sub": "6 shutouts in 17 matches"
     },
     {
       "label": "Champions League",
@@ -187,7 +187,7 @@
     {
       "label": "Rolling 5-match PPG",
       "value": "1.60",
-      "sub": "Recent form: WDLWD"
+      "sub": "Recent form: DWDLW"
     }
   ]
 }

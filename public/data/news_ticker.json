@@ -1,8 +1,20 @@
 {
-  "updated_at": "2026-12-26T18:37:01Z",
+  "updated_at": "2026-12-26T22:36:18Z",
   "rss_live": true,
   "count": 14,
   "items": [
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-12-26",
+      "display_date": "Suspended",
+      "player": "Milos Kerkez",
+      "position": "DEF",
+      "status": "Suspended",
+      "headline": "Milos Kerkez (DEF): Suspended until 2 Jan",
+      "url": "#/moves"
+    },
     {
       "kind": "status",
       "badge": "Squad",
@@ -20,24 +32,39 @@
       "badge": "Squad",
       "source": "Squad Report",
       "date": "2026-12-26",
-      "display_date": "Suspended",
-      "player": "Ronald Araujo",
-      "position": "DEF",
-      "status": "Suspended",
-      "headline": "Ronald Araujo (DEF): Suspended until 30 Dec",
-      "url": "#/moves"
-    },
-    {
-      "kind": "status",
-      "badge": "Squad",
-      "source": "Squad Report",
-      "date": "2026-12-26",
       "display_date": "Doubtful",
       "player": "Bradley Barcola",
       "position": "MID",
       "status": "Doubtful",
       "headline": "Bradley Barcola (MID): Unspecified injury - 75% chance of playing",
       "url": "#/moves"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-26",
+      "display_date": "Dec 26",
+      "headline": "I was fouled and didn't ask for treatment - Gomez",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cqr77vdypyx1o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-26",
+      "display_date": "Dec 26",
+      "headline": "Referee made 'lot of mistakes in a row' - Liverpool angry at Hull goal",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cxj00r620qvjo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-26",
+      "display_date": "Dec 26",
+      "headline": "Ngumoha shines but Isak poor - player ratings for Hull v Liverpool",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cm7886yxy2qpo?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
@@ -60,29 +87,11 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-24",
-      "display_date": "Dec 24",
-      "headline": "Sutton's predictions v Everything Everything drummer Michael Spearman",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cme33101z2pzo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-24",
-      "display_date": "Dec 24",
-      "headline": "Liverpool favour Fajardo as new technical director",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cmwyyxrj9g3wo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-23",
-      "display_date": "Dec 23",
-      "headline": "Ekitike, Bradley recovery 'slower than expected' - Iraola",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cqm22yl2gp78o?at_medium=RSS&at_campaign=rss"
+      "source": "The Guardian",
+      "date": "2026-12-26",
+      "display_date": "Dec 26",
+      "headline": "Hull City 1-1 Liverpool: Premier League – as it happened",
+      "url": "https://www.theguardian.com/football/live/2026/dec/26/hull-city-v-liverpool-premier-league-live"
     },
     {
       "kind": "news",
@@ -90,8 +99,8 @@
       "source": "The Guardian",
       "date": "2026-12-26",
       "display_date": "Dec 26",
-      "headline": "Hull City v Liverpool: Premier League – live",
-      "url": "https://www.theguardian.com/football/live/2026/dec/26/hull-city-v-liverpool-premier-league-live"
+      "headline": "Liverpool’s Iraola left fuming as Egan earns Hull point with controversial goal",
+      "url": "https://www.theguardian.com/football/2026/dec/26/hull-liverpool-premier-league-match-report"
     },
     {
       "kind": "news",
@@ -101,15 +110,6 @@
       "display_date": "Dec 25",
       "headline": "‘No doubt’: Iraola insists Szoboszlai still has a place in Liverpool’s midfield",
       "url": "https://www.theguardian.com/football/2026/dec/25/dominik-szoboszlai-liverpool-andoni-iraola-position-tactics-midfield"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-25",
-      "display_date": "Dec 25",
-      "headline": "‘That’s why we’re everyone’s second team’: Premier League fans assess the season so far",
-      "url": "https://www.theguardian.com/football/2026/dec/25/thats-why-were-everyones-second-team-premier-league-fans-assess-the-season-so-far"
     },
     {
       "kind": "move",
