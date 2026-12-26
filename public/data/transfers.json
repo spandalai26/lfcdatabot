@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T06:06:03Z",
+  "updated_at": "2026-12-26T14:36:15Z",
   "availability": [
     {
       "kind": "status",
@@ -161,6 +161,15 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-26",
+      "display_date": "Dec 26",
+      "headline": "The reasons behind Liverpool's curious running stats",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cx8ddj6vj82no?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-25",
       "display_date": "Dec 25",
       "headline": "66 goals in 10 games - the most remarkable day in English football history?",
@@ -192,15 +201,6 @@
       "display_date": "Dec 23",
       "headline": "Ekitike, Bradley recovery 'slower than expected' - Iraola",
       "url": "https://www.bbc.co.uk/sport/football/articles/cqm22yl2gp78o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-21",
-      "display_date": "Dec 21",
-      "headline": "I block critics on social media - Kerkez",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6177gn1ppw9o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
