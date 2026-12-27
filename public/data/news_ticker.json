@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T22:36:18Z",
+  "updated_at": "2026-12-27T06:05:50Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -7,7 +7,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "display_date": "Suspended",
       "player": "Milos Kerkez",
       "position": "DEF",
@@ -19,7 +19,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "display_date": "Doubtful",
       "player": "Virgil van Dijk",
       "position": "DEF",
@@ -31,13 +31,31 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "display_date": "Doubtful",
       "player": "Bradley Barcola",
       "position": "MID",
       "status": "Doubtful",
       "headline": "Bradley Barcola (MID): Unspecified injury - 75% chance of playing",
       "url": "#/moves"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-27",
+      "display_date": "Dec 27",
+      "headline": "Is the injury time out law flawed?",
+      "url": "https://www.bbc.co.uk/sport/football/videos/c5rmmng3m09lo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-26",
+      "display_date": "Dec 26",
+      "headline": "Gomez incident leaves Liverpool fan frustrated and confused",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cj2005vl6n1do?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
@@ -65,24 +83,6 @@
       "display_date": "Dec 26",
       "headline": "Ngumoha shines but Isak poor - player ratings for Hull v Liverpool",
       "url": "https://www.bbc.co.uk/sport/football/articles/cm7886yxy2qpo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-26",
-      "display_date": "Dec 26",
-      "headline": "The reasons behind Liverpool's curious running stats",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cx8ddj6vj82no?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-25",
-      "display_date": "Dec 25",
-      "headline": "66 goals in 10 games - the most remarkable day in English football history?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm4gny51z92yo?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
