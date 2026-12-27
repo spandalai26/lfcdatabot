@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-27T14:36:10Z",
+  "updated_at": "2026-12-27T18:36:56Z",
   "source": "Football-Data.org v4",
   "live": true,
   "standings": [
@@ -118,6 +118,22 @@
     },
     {
       "position": 8,
+      "team": "Chelsea",
+      "is_lfc": false,
+      "played": 17,
+      "won": 8,
+      "drawn": 2,
+      "lost": 7,
+      "gf": 33,
+      "ga": 30,
+      "gd": 3,
+      "points": 26,
+      "ppg": 1.53,
+      "form": "WLDWW",
+      "zone": "mid"
+    },
+    {
+      "position": 9,
       "team": "Hull City",
       "is_lfc": false,
       "played": 17,
@@ -133,7 +149,7 @@
       "zone": "mid"
     },
     {
-      "position": 9,
+      "position": 10,
       "team": "Newcastle",
       "is_lfc": false,
       "played": 17,
@@ -146,22 +162,6 @@
       "points": 25,
       "ppg": 1.47,
       "form": "LWWLW",
-      "zone": "mid"
-    },
-    {
-      "position": 10,
-      "team": "Chelsea",
-      "is_lfc": false,
-      "played": 16,
-      "won": 7,
-      "drawn": 2,
-      "lost": 7,
-      "gf": 30,
-      "ga": 29,
-      "gd": 1,
-      "points": 23,
-      "ppg": 1.44,
-      "form": "LDWWL",
       "zone": "mid"
     },
     {
@@ -200,16 +200,16 @@
       "position": 13,
       "team": "Nott'm Forest",
       "is_lfc": false,
-      "played": 16,
+      "played": 17,
       "won": 4,
       "drawn": 6,
-      "lost": 6,
+      "lost": 7,
       "gf": 17,
-      "ga": 21,
-      "gd": -4,
+      "ga": 23,
+      "gd": -6,
       "points": 18,
-      "ppg": 1.12,
-      "form": "WDDDW",
+      "ppg": 1.06,
+      "form": "LWDDD",
       "zone": "mid"
     },
     {
@@ -248,20 +248,36 @@
       "position": 16,
       "team": "Coventry City",
       "is_lfc": false,
-      "played": 16,
+      "played": 17,
       "won": 5,
       "drawn": 1,
-      "lost": 10,
-      "gf": 17,
-      "ga": 34,
-      "gd": -17,
+      "lost": 11,
+      "gf": 18,
+      "ga": 37,
+      "gd": -19,
       "points": 16,
-      "ppg": 1.0,
-      "form": "DLLWL",
+      "ppg": 0.94,
+      "form": "LDLLW",
       "zone": "mid"
     },
     {
       "position": 17,
+      "team": "Man Utd",
+      "is_lfc": false,
+      "played": 17,
+      "won": 3,
+      "drawn": 5,
+      "lost": 9,
+      "gf": 23,
+      "ga": 35,
+      "gd": -12,
+      "points": 14,
+      "ppg": 0.82,
+      "form": "WLLWL",
+      "zone": "mid"
+    },
+    {
+      "position": 18,
       "team": "Fulham",
       "is_lfc": false,
       "played": 17,
@@ -274,10 +290,10 @@
       "points": 13,
       "ppg": 0.76,
       "form": "LLLDD",
-      "zone": "mid"
+      "zone": "relegation"
     },
     {
-      "position": 18,
+      "position": 19,
       "team": "Ipswich",
       "is_lfc": false,
       "played": 17,
@@ -293,7 +309,7 @@
       "zone": "relegation"
     },
     {
-      "position": 19,
+      "position": 20,
       "team": "Crystal Palace",
       "is_lfc": false,
       "played": 16,
@@ -306,22 +322,6 @@
       "points": 12,
       "ppg": 0.75,
       "form": "DWDLL",
-      "zone": "relegation"
-    },
-    {
-      "position": 20,
-      "team": "Man Utd",
-      "is_lfc": false,
-      "played": 16,
-      "won": 2,
-      "drawn": 5,
-      "lost": 9,
-      "gf": 21,
-      "ga": 35,
-      "gd": -14,
-      "points": 11,
-      "ppg": 0.69,
-      "form": "LLWLL",
       "zone": "relegation"
     }
   ]
