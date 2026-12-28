@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T14:37:13Z",
+  "updated_at": "2026-12-28T18:37:14Z",
   "availability": [
     {
       "kind": "status",
@@ -175,6 +175,24 @@
       "source": "BBC Sport",
       "date": "2026-12-28",
       "display_date": "Dec 28",
+      "headline": "Sutton's predictions v superstar DJ Paul Oakenfold",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6700jl72718o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-28",
+      "display_date": "Dec 28",
+      "headline": "Note to self: NEVER touch Szoboszlai's hair",
+      "url": "https://www.bbc.co.uk/sport/videos/cm788wp33l9lo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-28",
+      "display_date": "Dec 28",
       "headline": "McNulty's Premier League half-term report: How have teams fared so far?",
       "url": "https://www.bbc.co.uk/sport/football/articles/c64gg9rz24pxo?at_medium=RSS&at_campaign=rss"
     },
@@ -195,24 +213,6 @@
       "display_date": "Dec 26",
       "headline": "I was fouled and didn't ask for treatment - Gomez",
       "url": "https://www.bbc.co.uk/sport/football/videos/cqr77vdypyx1o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-26",
-      "display_date": "Dec 26",
-      "headline": "Referee made 'lot of mistakes in a row' - Liverpool angry at Hull goal",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cxj00r620qvjo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-26",
-      "display_date": "Dec 26",
-      "headline": "Ngumoha shines but Isak poor - player ratings for Hull v Liverpool",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cm7886yxy2qpo?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
