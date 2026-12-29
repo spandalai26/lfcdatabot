@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T22:16:23Z",
-  "updated_display": "December 29, 2026 at 22:16 UTC",
+  "updated_at": "2026-12-29T22:37:06Z",
+  "updated_display": "December 29, 2026 at 22:37 UTC",
   "dateline_date": "December 29",
   "season": "2026-27",
   "phase": {
@@ -8,7 +8,7 @@
     "label": "Regular season",
     "pl_matches_played": 17,
     "cl_active": true,
-    "detected_at": "2026-12-29T22:16:23Z"
+    "detected_at": "2026-12-29T22:37:06Z"
   },
   "trend": "up",
   "trend_basis": "5-match PL xGD: +2.21 (9.8 xG vs 7.5 xGA)",
@@ -126,7 +126,7 @@
     {
       "label": "Projected points",
       "value": "63",
-      "sub": "Title odds: 3.0% · Top 4: 41.6%",
+      "sub": "Title odds: 3.1% · Top 4: 42.0%",
       "tone": "primary"
     }
   ],
