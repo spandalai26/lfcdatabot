@@ -119,19 +119,43 @@ def _extract_remaining_pl_fixtures(
     fpl_raw: dict[str, Any],
     valid_teams: set[str],
 ) -> list[tuple[str, str]]:
-    """Extract all remaining unplayed (home_team, away_team) Premier League fixtures."""
+    """Extract all remaining unplayed (home_team, away_team) Premier League fixtures.
+
+    Excludes both `finished` and `finished_provisional` matches so recently completed
+    games are not re-simulated while FPL finalizes bonus/Opta stats.
+    """
     if not fpl_raw.get("live"):
         return []
     teams_by_id = {int(t["id"]): normalize_team_name(t["name"]) for t in fpl_raw.get("teams", [])}
     rem: list[tuple[str, str]] = []
     for fx in fpl_raw.get("fixtures") or []:
-        if fx.get("finished"):
+        if fx.get("finished") or fx.get("finished_provisional"):
             continue
         h = teams_by_id.get(int(fx.get("team_h") or 0), "")
         a = teams_by_id.get(int(fx.get("team_a") or 0), "")
         if h in valid_teams and a in valid_teams and h != a:
             rem.append((h, a))
     return rem
+
+
+def _verify_schedule_integrity(
+    standings: list[dict[str, Any]],
+    rem_fixtures: list[tuple[str, str]],
+    target_total: int,
+) -> list[str]:
+    """Verify played + remaining == target_total for EVERY club to prevent double-counting."""
+    rem_counts: Counter[str] = Counter()
+    for h, a in rem_fixtures:
+        rem_counts[h] += 1
+        rem_counts[a] += 1
+    mismatches = []
+    for r in standings:
+        team = r["team"]
+        played = int(r["played"])
+        rem = rem_counts[team]
+        if played + rem != target_total:
+            mismatches.append(f"{team}: {played}+{rem}!={target_total}")
+    return mismatches
 
 
 def _simulate_cl_league_phase(
@@ -249,6 +273,28 @@ def run() -> dict[str, Any]:
     rem_pl_fixtures = _extract_remaining_pl_fixtures(fpl_raw, valid_teams)
     uses_real_fixtures = bool(rem_pl_fixtures) and remaining > 0
 
+    existing_proj = read_json(PUBLIC_DATA_DIR / "projection.json", {}) or {}
+    schedule_verified = False
+
+    # Hard invariant: played + remaining MUST equal 38 for every club.
+    # If Football-Data.org and FPL are transiently out of sync mid-matchday, skip updating
+    # and preserve the last-good projection rather than double-counting any finished match.
+    if uses_real_fixtures:
+        mismatches = _verify_schedule_integrity(standings, rem_pl_fixtures, target_total=38)
+        if mismatches:
+            reason = f"Source sync mismatch ({', '.join(mismatches[:4])})"
+            print(f"[05_generate_projection] SKIPPED update — {reason}")
+            if existing_proj.get("contenders"):
+                existing_proj["stale"] = True
+                existing_proj["stale_since"] = existing_proj.get("stale_since") or existing_proj.get("updated_at")
+                existing_proj["stale_reason"] = reason
+                write_json(PUBLIC_DATA_DIR / "projection.json", existing_proj)
+                return existing_proj
+            return {}
+        schedule_verified = True
+    elif remaining == 0:
+        schedule_verified = True
+
     rng = random.Random(SEED)
     lfc_final_pts: list[int] = []
     lfc_final_gd: list[int] = []
@@ -345,6 +391,9 @@ def run() -> dict[str, Any]:
     payload = {
         "updated_at": utc_now_iso(),
         "season": pl_data.get("season", ""),
+        "stale": False,
+        "stale_since": None,
+        "stale_reason": None,
         "trials": TRIALS,
         "remaining_pl_matches": remaining,
         "projected_points": avg_pts,
@@ -362,6 +411,7 @@ def run() -> dict[str, Any]:
         "model_meta": {
             "uses_xg": uses_xg,
             "uses_real_fixtures": uses_real_fixtures,
+            "schedule_integrity_verified": schedule_verified,
             "prior_games": int(PL_PRIOR_GAMES),
             "xg_weight": 0.70 if uses_xg else 0.0,
             "cl_simulated": cl_sim["cl_simulated"],

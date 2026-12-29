@@ -216,7 +216,20 @@ def run() -> dict[str, Any]:
     fd_raw = read_json(RAW_DIR / "football_data_raw.json", {}) or {}
     espn_raw = read_json(RAW_DIR / "espn_raw.json", {}) or {}
 
-    live = bool(fpl_raw.get("live")) and bool(fpl_raw.get("lfc_players"))
+    live = bool(fpl_raw.get("live")) and not bool(fpl_raw.get("fetch_failed")) and bool(fpl_raw.get("lfc_players"))
+    if not live:
+        existing_squad = read_json(PUBLIC_DATA_DIR / "squad.json", {}) or {}
+        if existing_squad.get("players") and "seed" not in str(existing_squad.get("source", "")).lower():
+            stale_since = existing_squad.get("stale_since") or existing_squad.get("updated_at")
+            for fname in ("player_attacking.json", "player_defending.json", "player_form_xgi.json", "squad.json"):
+                fpath = PUBLIC_DATA_DIR / fname
+                ex = read_json(fpath)
+                if ex:
+                    ex["stale"] = True
+                    ex["stale_since"] = stale_since
+                    write_json(fpath, ex)
+            print(f"[04_build_player_stats] FPL unavailable — preserved last-good player stats (stale since {stale_since})")
+            return {"squad": len(existing_squad["players"]), "stale": True}
     season_year = (
         fpl_raw.get("season_year")
         if live and fpl_raw.get("season_year")

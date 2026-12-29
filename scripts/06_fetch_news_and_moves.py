@@ -1,4 +1,9 @@
-"""06_fetch_news_and_moves.py — Fetch LFC RSS news & combine with live squad availability and 2026-27 transfers.
+"""06_fetch_news_and_moves.py — Fetch live LFC RSS news, squad availability, and verified + auto-detected transfers.
+
+Key integrity rules:
+  1. NEVER invent fake RSS headlines if feeds fail — preserve last-good real headlines and set `rss_stale: true`.
+  2. Automatically detect BOTH mid-season departures (via FPL transfer news) AND mid-season arrivals
+     (by diffing live FPL/ESPN squad rosters against `data/archive/lfc_squad_baseline_<season>.json`).
 
 Outputs:
   - public/data/news_ticker.json
@@ -11,6 +16,7 @@ import html
 import re
 import unicodedata
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any
 
@@ -56,6 +62,8 @@ TRANSFER_KEYWORDS = (
     "exit",
     "leave",
 )
+
+POS_MAP = {1: "GKP", 2: "DEF", 3: "MID", 4: "FWD"}
 
 
 def _strip_tags(text: str) -> str:
@@ -107,18 +115,150 @@ def _parse_rss(xml_text: str, source_name: str, require_lfc_keyword: bool = Fals
     return items
 
 
-def _load_season_transfers(season_label: str, fpl_raw: dict[str, Any]) -> list[dict[str, Any]]:
-    """Load verified transfers for the active season and merge any live FPL departure/loan updates."""
+def _detect_auto_arrivals(
+    season_label: str,
+    fpl_raw: dict[str, Any],
+    espn_raw: dict[str, Any],
+    known_transfer_norms: set[str],
+) -> list[dict[str, Any]]:
+    """Detect mid-season (e.g. January window) squad arrivals by diffing live FPL/ESPN rosters against baseline."""
+    slug = season_label.replace("-", "_")
+    baseline_path = ARCHIVE_DIR / f"lfc_squad_baseline_{slug}.json"
+    arrivals_path = ARCHIVE_DIR / f"lfc_auto_arrivals_{slug}.json"
+
+    fpl_live = bool(fpl_raw.get("live")) and not bool(fpl_raw.get("fetch_failed"))
+    espn_live = bool(espn_raw.get("live"))
+
+    existing_arrivals_doc = read_json(arrivals_path, {}) or {}
+    arrivals: list[dict[str, Any]] = list(existing_arrivals_doc.get("arrivals") or [])
+
+    if not fpl_live and not espn_live:
+        return arrivals
+
+    # Build current active player registries from live FPL & ESPN feeds
+    cur_fpl_ids: set[int] = set()
+    cur_fpl_by_id: dict[int, dict[str, Any]] = {}
+    for p in fpl_raw.get("lfc_players") or []:
+        news_l = (p.get("news") or "").lower()
+        if p.get("status") == "u" and any(k in news_l for k in ("permanently", "on loan", "left the club")):
+            continue
+        pid = int(p.get("id") or 0)
+        if pid:
+            cur_fpl_ids.add(pid)
+            cur_fpl_by_id[pid] = p
+
+    cur_espn_norms: set[str] = set()
+    cur_espn_by_norm: dict[str, dict[str, Any]] = {}
+    for r in espn_raw.get("roster") or []:
+        nk = _norm_key(r.get("name") or "")
+        if nk:
+            cur_espn_norms.add(nk)
+            cur_espn_by_norm[nk] = r
+
+    baseline = read_json(baseline_path)
+    if not baseline:
+        # First-time snapshot (pre-window baseline) — record all currently rostered players
+        write_json(
+            baseline_path,
+            {
+                "season": season_label,
+                "snapshot_date": utc_now_iso()[:10],
+                "note": "Baseline Liverpool FC squad snapshot used to automatically detect mid-season arrivals.",
+                "fpl_ids": sorted(cur_fpl_ids),
+                "fpl_names": sorted({_norm_key(f"{p.get('first_name','')} {p.get('second_name','')}") for p in cur_fpl_by_id.values()}),
+                "espn_names": sorted(cur_espn_norms),
+            },
+        )
+        print(
+            f"[06_fetch_news_and_moves] Saved squad baseline ({len(cur_fpl_ids)} FPL IDs, "
+            f"{len(cur_espn_norms)} ESPN players) for automatic arrival detection"
+        )
+        return arrivals
+
+    base_fpl_ids = set(baseline.get("fpl_ids") or [])
+    base_names = set(baseline.get("fpl_names") or []) | set(baseline.get("espn_names") or [])
+    already_logged = {_norm_key(a.get("player", "")) for a in arrivals} | known_transfer_norms
+
+    now = datetime.now(timezone.utc)
+    today = now.strftime("%Y-%m-%d")
+    window_label = f"Winter {now.year}" if now.month in (1, 2) else f"In-Season {season_label}"
+    added_any = False
+
+    # 1. New FPL arrivals
+    for pid in sorted(cur_fpl_ids - base_fpl_ids):
+        p = cur_fpl_by_id[pid]
+        full_name = f"{p.get('first_name', '')} {p.get('second_name', '')}".strip()
+        nk = _norm_key(full_name)
+        if not nk or nk in base_names or nk in already_logged:
+            continue
+        pos = POS_MAP.get(int(p.get("element_type", 3)), "MID")
+        arrivals.append(
+            {
+                "date": today,
+                "window": window_label,
+                "type": "Signing / Added",
+                "player": full_name,
+                "club": "",
+                "detail": f"Added to Liverpool FC Premier League squad ({pos}) — auto-detected via Official FPL feed.",
+                "direction": "in",
+                "auto_detected": True,
+            }
+        )
+        already_logged.add(nk)
+        added_any = True
+
+    # 2. New ESPN roster arrivals (catches players registered before FPL adds them)
+    for nk in sorted(cur_espn_norms - base_names):
+        if nk in already_logged:
+            continue
+        r = cur_espn_by_norm[nk]
+        shirt = r.get("shirt_number")
+        shirt_txt = f" (#{shirt})" if shirt is not None else ""
+        arrivals.append(
+            {
+                "date": today,
+                "window": window_label,
+                "type": "Signing / Added",
+                "player": r["name"],
+                "club": "",
+                "detail": f"Added to Liverpool FC first-team roster{shirt_txt} — auto-detected via ESPN roster feed.",
+                "direction": "in",
+                "auto_detected": True,
+            }
+        )
+        already_logged.add(nk)
+        added_any = True
+
+    if added_any:
+        write_json(arrivals_path, {"season": season_label, "updated_at": utc_now_iso(), "arrivals": arrivals})
+        print(f"[06_fetch_news_and_moves] Auto-detected new squad arrival(s); total auto arrivals = {len(arrivals)}")
+
+    return arrivals
+
+
+def _load_season_transfers(
+    season_label: str,
+    fpl_raw: dict[str, Any],
+    espn_raw: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Load verified season transfers + auto-detected arrivals + live FPL departures/loans."""
     slug = season_label.replace("-", "_")
     archive_path = ARCHIVE_DIR / f"lfc_transfers_{slug}.json"
     archive = read_json(archive_path, {}) or {}
     transfers: list[dict[str, Any]] = list(archive.get("transfers") or [])
 
     known_players = {_norm_key(t.get("player", "")) for t in transfers}
-    # Also track last-name tokens to avoid duplicate entries (e.g., "Stefan Bajcetic Maquieira" vs "Stefan Bajcetic")
     known_lasts = {_norm_key(t.get("player", "")).split()[-1] for t in transfers if t.get("player")}
 
-    # Automatically ingest live departures / loans reported by the Official FPL API (crucial for January window)
+    # Merge auto-detected mid-season arrivals (January window & beyond)
+    auto_arrivals = _detect_auto_arrivals(season_label, fpl_raw, espn_raw, known_players)
+    for arr in auto_arrivals:
+        nk = _norm_key(arr.get("player", ""))
+        if nk and nk not in known_players:
+            transfers.append(arr)
+            known_players.add(nk)
+
+    # Automatically ingest live departures / loans reported by the Official FPL API
     for p in fpl_raw.get("lfc_players") or []:
         news = (p.get("news") or "").strip()
         news_l = news.lower()
@@ -153,6 +293,8 @@ def run(offline: bool = False) -> dict[str, Any]:
     season_label = pl_data.get("season") or format_season_label(get_season_start_year())
     squad_data = read_json(PUBLIC_DATA_DIR / "squad.json", {}) or {}
     fpl_raw = read_json(RAW_DIR / "fpl_raw.json", {}) or {}
+    espn_raw = read_json(RAW_DIR / "espn_raw.json", {}) or {}
+    existing_transfers = read_json(PUBLIC_DATA_DIR / "transfers.json", {}) or {}
     players = squad_data.get("players") or []
 
     # 1. Squad availability / injury updates from FPL status/news
@@ -174,9 +316,13 @@ def run(offline: bool = False) -> dict[str, Any]:
                 }
             )
 
-    # 2. Fetch live RSS headlines (with clean offline fallback)
+    # 2. Fetch live RSS headlines — NEVER fabricate fake headlines if RSS fails!
     rss_items: list[dict[str, Any]] = []
     rss_live = False
+    rss_stale = False
+    rss_stale_since = None
+    rss_updated_at = utc_now_iso()
+
     if not offline:
         for source_name, url in RSS_FEEDS:
             try:
@@ -189,30 +335,19 @@ def run(offline: bool = False) -> dict[str, Any]:
                 print(f"[06_fetch_news_and_moves] RSS skipped for {source_name}: {exc}")
 
     if not rss_items:
-        rss_items = [
-            {
-                "kind": "news",
-                "badge": "News",
-                "source": "BBC Sport",
-                "date": utc_now_iso()[:10],
-                "display_date": "Latest",
-                "headline": "Liverpool's pressing intensity and expected goals profile keep Reds in top-four contention",
-                "url": "https://www.bbc.co.uk/sport/football/teams/liverpool",
-                "is_transfer": False,
-            },
-            {
-                "kind": "news",
-                "badge": "News",
-                "source": "The Guardian",
-                "date": utc_now_iso()[:10],
-                "display_date": "Latest",
-                "headline": "Liverpool FC latest news, analysis and January transfer window updates",
-                "url": "https://www.theguardian.com/football/liverpool",
-                "is_transfer": True,
-            },
-        ]
+        prev_news = existing_transfers.get("news") or []
+        if prev_news:
+            rss_items = prev_news
+            rss_stale = True
+            rss_stale_since = existing_transfers.get("rss_stale_since") or existing_transfers.get("rss_updated_at") or existing_transfers.get("updated_at")
+            rss_updated_at = rss_stale_since or rss_updated_at
+            print(f"[06_fetch_news_and_moves] RSS unavailable — preserved {len(prev_news)} last-good headlines (stale since {rss_stale_since})")
+        else:
+            rss_stale = True
+            rss_stale_since = None
+            print("[06_fetch_news_and_moves] RSS unavailable and no cached headlines exist — publishing empty news list")
 
-    transfers = _load_season_transfers(season_label, fpl_raw)
+    transfers = _load_season_transfers(season_label, fpl_raw, espn_raw)
     transfer_news = [item for item in rss_items if item.get("is_transfer")][:6]
     transfer_ticker = [
         {
@@ -234,6 +369,8 @@ def run(offline: bool = False) -> dict[str, Any]:
         {
             "updated_at": utc_now_iso(),
             "rss_live": rss_live,
+            "rss_stale": rss_stale,
+            "rss_stale_since": rss_stale_since,
             "count": len(ticker_items),
             "items": ticker_items,
         },
@@ -243,6 +380,9 @@ def run(offline: bool = False) -> dict[str, Any]:
         {
             "season": season_label,
             "updated_at": utc_now_iso(),
+            "rss_updated_at": rss_updated_at,
+            "rss_stale": rss_stale,
+            "rss_stale_since": rss_stale_since,
             "availability": availability_moves,
             "transfers": transfers,
             "transfer_news": transfer_news,
@@ -250,10 +390,10 @@ def run(offline: bool = False) -> dict[str, Any]:
         },
     )
     print(
-        f"[06_fetch_news_and_moves] Ticker ready ({season_label}): {len(rss_items)} news (live={rss_live}), "
-        f"{len(availability_moves)} squad updates, {len(transfers)} club moves"
+        f"[06_fetch_news_and_moves] Ticker ready ({season_label}): {len(rss_items)} news "
+        f"(live={rss_live}, stale={rss_stale}), {len(availability_moves)} squad updates, {len(transfers)} club moves"
     )
-    return {"ticker_items": len(ticker_items), "rss_live": rss_live}
+    return {"ticker_items": len(ticker_items), "rss_live": rss_live, "rss_stale": rss_stale}
 
 
 if __name__ == "__main__":

@@ -104,10 +104,17 @@ export async function renderMoves(root) {
           }
 
           <div class="subsection-title" style="${transferNews.length ? '' : 'margin-top:0;'}">Latest Liverpool FC headlines</div>
+          ${
+            data.rss_stale
+              ? `<div class="info-box" style="margin:0 0 12px;padding:10px 14px;border-left:3px solid #d99b00;background:#fef9e7;font-size:0.84rem;color:#78350f;"><strong>News feed stale${data.rss_stale_since ? ` since ${escapeHtml(data.rss_stale_since.replace('T', ' ').replace('Z', ' UTC'))}` : ''}</strong> — RSS sources were unreachable on the latest refresh.</div>`
+              : ''
+          }
           <div class="move-list">
-            ${news
-              .map(
-                (n) => `
+            ${
+              news.length
+                ? news
+                    .map(
+                      (n) => `
               <div class="move-card">
                 <div class="move-meta">
                   <span class="ticker-badge news">${escapeHtml(n.source || 'RSS')}</span>
@@ -118,8 +125,10 @@ export async function renderMoves(root) {
                 </div>
               </div>
             `
-              )
-              .join('')}
+                    )
+                    .join('')
+                : '<div class="info-box">No live RSS headlines available right now.</div>'
+            }
           </div>
         </div>
       </div>

@@ -99,7 +99,9 @@ def _build_pl_standings_from_fpl(fpl_raw: dict[str, Any]) -> list[dict[str, Any]
     finished = [
         f
         for f in fixtures
-        if f.get("finished") and f.get("team_h_score") is not None and f.get("team_a_score") is not None
+        if (f.get("finished") or f.get("finished_provisional"))
+        and f.get("team_h_score") is not None
+        and f.get("team_a_score") is not None
     ]
     finished.sort(key=lambda f: (f.get("event") or 99, f.get("kickoff_time") or ""))
 
@@ -194,7 +196,24 @@ def _compute_lfc_positions_by_matchday(fpl_raw: dict[str, Any]) -> dict[int, int
 
 
 def _extract_fpl_match_xg(fpl_raw: dict[str, Any]) -> dict[int, tuple[float, float]]:
-    """Aggregate Liverpool match-level xG and xGA from player element-summary histories."""
+    """Return exact per-fixture Liverpool (xG, xGA) from full-squad FPL event/{gw}/live/ archive.
+
+    Falls back to element_summaries only if match_xg archive is absent.
+    """
+    lfc_id = fpl_raw.get("lfc_fpl_team_id")
+    match_xg = fpl_raw.get("match_xg") or {}
+    if match_xg and lfc_id:
+        out: dict[int, tuple[float, float]] = {}
+        for fid_s, rec in match_xg.items():
+            th = rec.get("team_h_id")
+            ta = rec.get("team_a_id")
+            if th == lfc_id:
+                out[int(fid_s)] = (round(float(rec.get("xg_h") or 0.0), 2), round(float(rec.get("xga_h") or 0.0), 2))
+            elif ta == lfc_id:
+                out[int(fid_s)] = (round(float(rec.get("xg_a") or 0.0), 2), round(float(rec.get("xga_a") or 0.0), 2))
+        if out:
+            return out
+
     summaries = fpl_raw.get("element_summaries", {})
     xg_by_fixture: dict[int, float] = defaultdict(float)
     xga_by_fixture: dict[int, list[float]] = defaultdict(list)
@@ -206,13 +225,13 @@ def _extract_fpl_match_xg(fpl_raw: dict[str, Any]) -> dict[int, tuple[float, flo
             xg_by_fixture[int(fid)] += float(h.get("expected_goals", 0) or 0)
             if int(h.get("minutes", 0)) >= 60:
                 xga_by_fixture[int(fid)].append(float(h.get("expected_goals_conceded", 0) or 0))
-    out: dict[int, tuple[float, float]] = {}
+    out_fb: dict[int, tuple[float, float]] = {}
     for fid in set(xg_by_fixture.keys()) | set(xga_by_fixture.keys()):
         xg_val = round(xg_by_fixture.get(fid, 0.0), 2)
         xga_vals = xga_by_fixture.get(fid, [])
         xga_val = round(max(xga_vals), 2) if xga_vals else 0.0
-        out[fid] = (xg_val, xga_val)
-    return out
+        out_fb[fid] = (xg_val, xga_val)
+    return out_fb
 
 
 def _extract_matches_from_fpl(fpl_raw: dict[str, Any]) -> list[dict[str, Any]]:
@@ -233,7 +252,7 @@ def _extract_matches_from_fpl(fpl_raw: dict[str, Any]) -> list[dict[str, Any]]:
         gw = int(fx.get("event") or 0)
         kickoff = fx.get("kickoff_time") or ""
         date_str = kickoff[:10] if kickoff else ""
-        finished = bool(fx.get("finished")) and fx.get("team_h_score") is not None
+        finished = bool(fx.get("finished") or fx.get("finished_provisional")) and fx.get("team_h_score") is not None
         fid = int(fx["id"])
 
         gf = int(fx["team_h_score"] if is_home else fx["team_a_score"]) if finished else None
@@ -487,50 +506,75 @@ def run() -> dict[str, Any]:
     fpl_raw = read_json(RAW_DIR / "fpl_raw.json", {}) or {}
     espn_raw = read_json(RAW_DIR / "espn_raw.json", {}) or {}
 
-    fd_live = bool(fd_raw.get("live"))
-    fpl_live = bool(fpl_raw.get("live"))
+    fd_live = bool(fd_raw.get("live")) and not bool(fd_raw.get("fetch_failed"))
+    fpl_live = bool(fpl_raw.get("live")) and not bool(fpl_raw.get("fetch_failed"))
     espn_live = bool(espn_raw.get("live"))
+
+    existing_pl = read_json(PUBLIC_DATA_DIR / "pl_standings.json", {}) or {}
+    existing_cl = read_json(PUBLIC_DATA_DIR / "cl_standings.json", {}) or {}
+    existing_matches = read_json(PUBLIC_DATA_DIR / "matches.json", {}) or {}
 
     # Prefer live API-detected season year over local clock
     season_year = (
         fd_raw.get("season_year")
-        if fd_live and fd_raw.get("season_year")
-        else (fpl_raw.get("season_year") if fpl_live and fpl_raw.get("season_year") else get_season_start_year())
+        if fd_raw.get("live") and fd_raw.get("season_year")
+        else (fpl_raw.get("season_year") if fpl_raw.get("live") and fpl_raw.get("season_year") else get_season_start_year())
     )
     season_label = format_season_label(int(season_year))
 
-    # 1. Premier League Standings
+    # 1. Premier League Standings (preserve last-good live snapshot on outage; never invent fake table)
+    pl_stale = False
+    pl_stale_since = None
     pl_standings = _parse_fd_standings(fd_raw.get("pl_standings"), is_cl=False) if fd_live else []
     pl_source = "Football-Data.org v4"
     if not pl_standings and fpl_live:
         pl_standings = _build_pl_standings_from_fpl(fpl_raw)
         pl_source = "Official FPL API"
     if not pl_standings:
-        pl_standings = get_fallback_pl_standings()
-        pl_source = "Curated seed (offline fallback)"
+        if existing_pl.get("live") and existing_pl.get("standings"):
+            pl_standings = existing_pl["standings"]
+            pl_source = existing_pl.get("source", "Last verified feed")
+            pl_stale = True
+            pl_stale_since = existing_pl.get("stale_since") or existing_pl.get("updated_at")
+            print(f"[03_build_standings_and_matches] PL feed unavailable — preserving last-good snapshot (stale since {pl_stale_since})")
+        else:
+            pl_standings = get_fallback_pl_standings()
+            pl_source = "Offline seed (no live data yet)"
+            pl_stale = True
 
-    # 2. Champions League Standings
+    # 2. Champions League Standings (preserve last-good live snapshot on outage; never overwrite with seed)
+    cl_stale = False
+    cl_stale_since = None
     cl_standings = _parse_fd_standings(fd_raw.get("cl_standings"), is_cl=True) if fd_live else []
     cl_source = "Football-Data.org v4"
     if not cl_standings:
-        cl_standings = get_fallback_cl_standings()
-        cl_source = "Curated seed (add FOOTBALL_DATA_API_KEY for live UCL)"
+        if existing_cl.get("live") and existing_cl.get("standings"):
+            cl_standings = existing_cl["standings"]
+            cl_source = existing_cl.get("source", "Football-Data.org v4")
+            cl_stale = True
+            cl_stale_since = existing_cl.get("stale_since") or existing_cl.get("updated_at")
+            print(f"[03_build_standings_and_matches] CL feed unavailable — preserving last-good snapshot (stale since {cl_stale_since})")
+        else:
+            cl_standings = get_fallback_cl_standings()
+            cl_source = "Offline seed (add FOOTBALL_DATA_API_KEY for live UCL)"
+            cl_stale = True
 
-    # 3. Matches (combine live PL from FPL with xG + live CL from Football-Data.org, or fallback)
+    # 3. Matches (combine live PL from FPL with full-squad xG + live CL from Football-Data.org)
     pl_matches = _extract_matches_from_fpl(fpl_raw) if fpl_live else []
     if not pl_matches and fd_live:
         pl_matches = _extract_matches_from_fd(fd_raw, {"PL"})
+    if not pl_matches and existing_matches.get("matches"):
+        pl_matches = [m for m in existing_matches["matches"] if m.get("competition_code") == "PL"]
 
     cl_matches = _extract_matches_from_fd(fd_raw, {"CL"}) if fd_live else []
+    if not cl_matches and existing_matches.get("matches"):
+        cl_matches = [m for m in existing_matches["matches"] if m.get("competition_code") == "CL"]
 
     if not pl_matches:
         fallback_all = get_fallback_matches(season_year)
         pl_matches = [m for m in fallback_all if m["competition_code"] == "PL"]
         if not cl_matches:
             cl_matches = [m for m in fallback_all if m["competition_code"] == "CL"]
-    elif not cl_matches:
-        fallback_all = get_fallback_matches(season_year)
-        cl_matches = [m for m in fallback_all if m["competition_code"] == "CL"]
 
     # Backfill missing Form strings (Football-Data.org sometimes omits 'form' on standings)
     if fpl_live:
@@ -545,6 +589,9 @@ def run() -> dict[str, Any]:
 
     carabao_matches = espn_raw.get("carabao_cup") or []
     fa_cup_matches = espn_raw.get("fa_cup") or []
+    if not espn_live and existing_matches.get("matches"):
+        carabao_matches = [m for m in existing_matches["matches"] if m.get("competition_code") == "EFL"]
+        fa_cup_matches = [m for m in existing_matches["matches"] if m.get("competition_code") == "FAC"]
     cup_matches = carabao_matches + fa_cup_matches
 
     all_matches = sorted(
@@ -559,8 +606,9 @@ def run() -> dict[str, Any]:
     domestic_cups_payload = {
         "season": season_label,
         "updated_at": utc_now_iso(),
-        "source": "ESPN Soccer API" if espn_live else "Offline fallback",
+        "source": "ESPN Soccer API" if espn_live else "Last verified ESPN snapshot",
         "live": espn_live,
+        "stale": not espn_live,
         "carabao_cup": _summarize_cup(
             "Carabao Cup (EFL Cup)",
             "EFL",
@@ -579,9 +627,11 @@ def run() -> dict[str, Any]:
         PUBLIC_DATA_DIR / "pl_standings.json",
         {
             "season": season_label,
-            "updated_at": utc_now_iso(),
+            "updated_at": pl_stale_since if pl_stale and pl_stale_since else utc_now_iso(),
             "source": pl_source,
-            "live": fd_live or fpl_live,
+            "live": (fd_live or fpl_live) or bool(existing_pl.get("live")),
+            "stale": pl_stale,
+            "stale_since": pl_stale_since,
             "standings": pl_standings,
         },
     )
@@ -589,9 +639,11 @@ def run() -> dict[str, Any]:
         PUBLIC_DATA_DIR / "cl_standings.json",
         {
             "season": season_label,
-            "updated_at": utc_now_iso(),
+            "updated_at": cl_stale_since if cl_stale and cl_stale_since else utc_now_iso(),
             "source": cl_source,
-            "live": fd_live,
+            "live": fd_live or bool(existing_cl.get("live")),
+            "stale": cl_stale,
+            "stale_since": cl_stale_since,
             "standings": cl_standings,
         },
     )

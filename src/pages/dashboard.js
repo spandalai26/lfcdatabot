@@ -75,8 +75,16 @@ function formatLeadHtml(summary) {
   return `<span class="dateline">${escapeHtml(dateline)}</span>${body}`;
 }
 
-function renderStandingsTable(rows, isCl = false) {
+function renderStaleBanner(isStale, staleSince, reason = '') {
+  if (!isStale) return '';
+  const sinceTxt = staleSince ? ` since ${escapeHtml(staleSince.replace('T', ' ').replace('Z', ' UTC'))}` : '';
+  const detailTxt = reason ? ` — ${escapeHtml(reason)}` : ' — showing last verified snapshot';
+  return `<div class="info-box" style="margin:0 0 12px;padding:10px 14px;border-left:3px solid #d99b00;background:#fef9e7;font-size:0.84rem;color:#78350f;"><strong>Stale data${sinceTxt}</strong>${detailTxt}.</div>`;
+}
+
+function renderStandingsTable(rows, isCl = false, meta = {}) {
   return `
+    ${renderStaleBanner(meta.stale, meta.stale_since)}
     <div class="table-wrap">
       <table class="data-table standings-table">
         <thead>
@@ -644,8 +652,8 @@ export async function renderDashboard(root) {
             <button class="tab-btn" data-standings-tab="cups" role="tab" aria-selected="false">Carabao &amp; FA Cup</button>
           </div>
         </div>
-        <div id="standings-panel-pl">${renderStandingsTable(plData.standings, false)}</div>
-        <div id="standings-panel-cl" hidden>${renderStandingsTable(clData.standings, true)}</div>
+        <div id="standings-panel-pl">${renderStandingsTable(plData.standings, false, plData)}</div>
+        <div id="standings-panel-cl" hidden>${renderStandingsTable(clData.standings, true, clData)}</div>
         <div id="standings-panel-cups" hidden>${renderDomesticCupsPanel(cupsData)}</div>
       </div>
     </section>
@@ -656,11 +664,12 @@ export async function renderDashboard(root) {
         <h2>Season projections and title odds</h2>
         <p>
           Poisson Monte Carlo simulation (${fmtNum(projection.trials)} seeded trials) using
-          ${projection.model_meta?.uses_xg ? 'Opta xG/xGA (70%) + goals (30%)' : 'goals'}, continuous Empirical-Bayes shrinkage (${projection.model_meta?.prior_games || 14}-match prior),
+          ${projection.model_meta?.uses_xg ? 'per-match Opta xG/xGA (70%) + goals (30%)' : 'goals'}, continuous Empirical-Bayes shrinkage (${projection.model_meta?.prior_games || 14}-match prior),
           and ${projection.model_meta?.uses_real_fixtures ? `the actual remaining ${projection.remaining_pl_matches} Premier League fixtures` : `remaining ${projection.remaining_pl_matches} Premier League matches`}.
           <a href="./data/projection.json" target="_blank" rel="noopener">Download JSON &rarr;</a>
         </p>
       </div>
+      ${renderStaleBanner(projection.stale, projection.stale_since, projection.stale_reason)}
       <div class="form-callouts" style="margin-top:0;margin-bottom:20px;">
         <div class="form-callout">
           <div class="form-callout-label">Premier League Title Odds</div>

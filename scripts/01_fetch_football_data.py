@@ -169,7 +169,16 @@ def run(offline: bool = False) -> dict[str, Any]:
         print(f"[01_fetch_football_data] Warning on cl_all_matches: {exc}")
 
     if payload.get("pl_standings") is None and not payload.get("matches"):
+        existing = read_json(out_path)
+        if existing and existing.get("live"):
+            existing["fetch_failed"] = True
+            existing["fetch_errors"] = payload.get("errors", [])
+            write_json(out_path, existing)
+            print("[01_fetch_football_data] Live fetch failed; preserving last-good cached Football-Data payload")
+            return existing
         payload["live"] = False
+    else:
+        payload["fetch_failed"] = False
 
     write_json(out_path, payload)
     avail = payload["throttle"].get("requests_available_minute")

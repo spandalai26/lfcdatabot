@@ -1,6 +1,8 @@
 {
-  "updated_at": "2026-12-29T22:37:06Z",
+  "updated_at": "2026-12-29T22:47:38Z",
   "rss_live": true,
+  "rss_stale": false,
+  "rss_stale_since": null,
   "count": 15,
   "items": [
     {
@@ -130,11 +132,20 @@
     },
     {
       "kind": "move",
-      "badge": "Loan In",
+      "badge": "Signing",
       "source": "Summer 2026",
-      "date": "2026-08-28",
-      "display_date": "08-28",
-      "headline": "Ronald Araújo — Arrived from Barcelona on a season-long loan with an option to buy.",
+      "date": "2026-08-31",
+      "display_date": "08-31",
+      "headline": "Lucca Brughmans — Signed from Genk on Deadline Day and loaned back to the Belgian club for 2026-27.",
+      "url": "#/moves"
+    },
+    {
+      "kind": "move",
+      "badge": "Loan Out",
+      "source": "Summer 2026",
+      "date": "2026-08-31",
+      "display_date": "08-31",
+      "headline": "Harvey Elliott — Joined Valencia on a season-long loan for the 2026-27 campaign.",
       "url": "#/moves"
     },
     {
@@ -144,15 +155,6 @@
       "date": "2026-08-26",
       "display_date": "08-26",
       "headline": "Calvin Ramsay — Has joined St Mirren on loan for the rest of the season",
-      "url": "#/moves"
-    },
-    {
-      "kind": "move",
-      "badge": "Loan Out",
-      "source": "Summer 2026",
-      "date": "2026-08-25",
-      "display_date": "08-25",
-      "headline": "Harvey Elliott — Joined Valencia on a season-long loan for the 2026-27 campaign.",
       "url": "#/moves"
     }
   ]
