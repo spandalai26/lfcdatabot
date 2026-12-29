@@ -78,13 +78,18 @@ def run() -> dict[str, Any]:
         gap_label = "Points back"
         gap_sub = f"Behind {leader['team']} ({leader['points']} pts)"
 
-    # Clean sheets & xG metrics from PL matches that have verified Opta xG (never count null as 0)
+    # Clean sheets & xG metrics strictly from PL matches that have verified Opta xG
+    # (so Finishing over xG and Goals prevented always compare apples-to-apples during FPL outages)
     clean_sheets = sum(1 for m in pl_played_matches if m.get("ga") == 0)
     xg_matches = [m for m in pl_played_matches if m.get("xg") is not None and m.get("xga") is not None]
-    xg_n = max(1, len(xg_matches))
+    xg_count = len(xg_matches)
+    xg_n = max(1, xg_count)
     total_xg = round(sum(float(m["xg"]) for m in xg_matches), 1)
     total_xga = round(sum(float(m["xga"]) for m in xg_matches), 1)
+    xg_gf = sum(int(m.get("gf") or 0) for m in xg_matches)
+    xg_ga = sum(int(m.get("ga") or 0) for m in xg_matches)
     xg_diff = round(total_xg - total_xga, 1)
+    xg_scope_suffix = f" ({xg_count} of {pl_n} matches)" if xg_count < pl_n else ""
     gf_per_game = round(lfc_pl["gf"] / pl_n, 2)
     ga_per_game = round(lfc_pl["ga"] / pl_n, 2)
     xg_per_game = round(total_xg / xg_n, 2)
@@ -258,8 +263,8 @@ def run() -> dict[str, Any]:
             },
         ],
         "attacking_kpis": [
-            {"label": "Expected goals (xG)", "value": f"{total_xg:.1f}", "sub": f"{xg_per_game:.2f} xG per match"},
-            {"label": "Finishing over xG", "value": f"{(lfc_pl['gf'] - total_xg):+.1f}", "sub": f"{lfc_pl['gf']} actual vs {total_xg:.1f} xG"},
+            {"label": "Expected goals (xG)", "value": f"{total_xg:.1f}", "sub": f"{xg_per_game:.2f} xG per match{xg_scope_suffix}"},
+            {"label": "Finishing over xG", "value": f"{(xg_gf - total_xg):+.1f}", "sub": f"{xg_gf} actual vs {total_xg:.1f} xG{xg_scope_suffix}"},
             {"label": "Goals / match", "value": f"{gf_per_game:.2f}", "sub": f"{_ordinal(gf_rank)} in Premier League"},
             {
                 "label": "Top scorer (PL)",
@@ -278,8 +283,8 @@ def run() -> dict[str, Any]:
             },
         ],
         "defending_kpis": [
-            {"label": "Expected goals against", "value": f"{total_xga:.1f}", "sub": f"{xga_per_game:.2f} xGA per match"},
-            {"label": "Goals prevented", "value": f"{(total_xga - lfc_pl['ga']):+.1f}", "sub": f"{lfc_pl['ga']} conceded vs {total_xga:.1f} xGA"},
+            {"label": "Expected goals against", "value": f"{total_xga:.1f}", "sub": f"{xga_per_game:.2f} xGA per match{xg_scope_suffix}"},
+            {"label": "Goals prevented", "value": f"{(total_xga - xg_ga):+.1f}", "sub": f"{xg_ga} conceded vs {total_xga:.1f} xGA{xg_scope_suffix}"},
             {"label": "Goals against / match", "value": f"{ga_per_game:.2f}", "sub": f"{_ordinal(ga_rank)} stingiest in PL"},
             {"label": "Clean sheet rate", "value": f"{clean_sheet_pct}%", "sub": f"{clean_sheets} shutouts in {pl_n} matches"},
             {

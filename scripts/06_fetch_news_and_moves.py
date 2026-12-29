@@ -71,7 +71,10 @@ def _norm_key(text: str) -> str:
 
 
 def _name_keys(text: str) -> set[str]:
-    """Return canonical multi-key set so FPL & ESPN spelling variants always deduplicate cleanly."""
+    """Return canonical full-first-name keys so FPL & ESPN spelling variants dedup without initial collisions.
+
+    Intentionally excludes first-initial + surname (e.g. 'j gomez') so 'Jordan Gomez' never collides with 'Joe Gomez'.
+    """
     nk = _norm_key(text)
     if not nk:
         return set()
@@ -79,9 +82,8 @@ def _name_keys(text: str) -> set[str]:
     keys = {nk}
     if len(parts) >= 2:
         keys.add(f"{parts[0]} {parts[-1]}")
+    if len(parts) >= 3:
         keys.add(f"{parts[0]} {parts[1]}")
-        keys.add(f"{parts[0][0]} {parts[-1]}")
-        keys.add(f"{parts[0][0]} {parts[1]}")
     return keys
 
 
@@ -128,14 +130,14 @@ def _detect_auto_arrivals(
     season_label: str,
     fpl_raw: dict[str, Any],
     espn_raw: dict[str, Any],
-    known_transfer_keys: set[str],
+    known_in_keys: set[str],
 ) -> list[dict[str, Any]]:
-    """Detect mid-season squad additions by diffing live FPL/ESPN rosters against baseline.
+    """Detect mid-season squad additions (`direction == 'in'`) by diffing live FPL/ESPN rosters against baseline.
 
+    - Matches on `fpl_id` FIRST before falling back to full-first-name keys (never first-initial + surname).
+    - Checks ONLY against prior `in` moves (so a player who left on loan can still be detected on return).
     - Returning loanees tracked in the baseline are labeled "Loan Return".
-    - All other unconfirmed additions (potential signings or promoted academy players) are
-      labeled neutrally as "Added to squad" until manually confirmed in lfc_transfers_<season>.json.
-    - Multi-key name matching prevents duplicate rows when FPL and ESPN spell a name differently.
+    - Other unconfirmed additions (potential signings or promoted academy players) are labeled "Added to squad".
     """
     slug = season_label.replace("-", "_")
     baseline_path = ARCHIVE_DIR / f"lfc_squad_baseline_{slug}.json"
@@ -207,31 +209,34 @@ def _detect_auto_arrivals(
         write_json(baseline_path, baseline)
 
     base_fpl_ids = set(baseline.get("fpl_ids") or [])
-    base_keys: set[str] = set()
+    base_active_keys: set[str] = set()
     for nm in (baseline.get("fpl_names") or []) + (baseline.get("espn_names") or []):
-        base_keys |= _name_keys(nm)
+        base_active_keys |= _name_keys(nm)
 
     loaned_base_ids = set(baseline.get("loaned_out_fpl_ids") or [])
     loaned_base_keys: set[str] = set()
     for nm in baseline.get("loaned_out_names") or []:
         loaned_base_keys |= _name_keys(nm)
 
-    seen_keys: set[str] = set(known_transfer_keys)
+    seen_in_ids: set[int] = {int(a["fpl_id"]) for a in arrivals if a.get("fpl_id") is not None}
+    seen_in_keys: set[str] = set(known_in_keys)
     for a in arrivals:
-        seen_keys |= _name_keys(a.get("player", ""))
+        seen_in_keys |= _name_keys(a.get("player", ""))
 
     now = datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
     window_label = f"Winter {now.year}" if now.month in (1, 2) else f"In-Season {season_label}"
     added_any = False
 
-    # 1. New active FPL players (skip if FPL itself failed)
+    # 1. New active FPL players — match by exact FPL player ID first!
     if fpl_live:
         for pid in sorted(cur_fpl_ids - base_fpl_ids):
+            if pid in seen_in_ids:
+                continue
             p = cur_fpl_by_id[pid]
             full_name = f"{p.get('first_name', '')} {p.get('second_name', '')}".strip()
             p_keys = _name_keys(full_name)
-            if not p_keys or (p_keys & base_keys) or (p_keys & seen_keys):
+            if not p_keys or (p_keys & base_active_keys) or (p_keys & seen_in_keys):
                 continue
             pos = POS_MAP.get(int(p.get("element_type", 3)), "MID")
             is_loan_return = (pid in loaned_base_ids) or bool(p_keys & loaned_base_keys)
@@ -241,6 +246,7 @@ def _detect_auto_arrivals(
                     "window": window_label,
                     "type": "Loan Return" if is_loan_return else "Added to squad",
                     "player": full_name,
+                    "fpl_id": pid,
                     "club": "",
                     "detail": (
                         f"Returned to Liverpool FC Premier League squad ({pos}) from loan — auto-detected via FPL."
@@ -251,15 +257,16 @@ def _detect_auto_arrivals(
                     "auto_detected": True,
                 }
             )
-            seen_keys |= p_keys
+            seen_in_ids.add(pid)
+            seen_in_keys |= p_keys
             added_any = True
 
-    # 2. New ESPN roster players (deduped against base_keys AND seen_keys from FPL pass above)
+    # 2. New ESPN roster players (deduped against active baseline keys AND seen_in_keys from FPL pass)
     if espn_live:
         for nk in sorted(cur_espn_norms):
             r = cur_espn_by_norm[nk]
             r_keys = _name_keys(r.get("name", ""))
-            if not r_keys or (r_keys & base_keys) or (r_keys & seen_keys):
+            if not r_keys or (r_keys & base_active_keys) or (r_keys & seen_in_keys):
                 continue
             shirt = r.get("shirt_number")
             shirt_txt = f" (#{shirt})" if shirt is not None else ""
@@ -280,7 +287,7 @@ def _detect_auto_arrivals(
                     "auto_detected": True,
                 }
             )
-            seen_keys |= r_keys
+            seen_in_keys |= r_keys
             added_any = True
 
     if added_any:
@@ -295,33 +302,44 @@ def _load_season_transfers(
     fpl_raw: dict[str, Any],
     espn_raw: dict[str, Any],
 ) -> list[dict[str, Any]]:
-    """Load verified season transfers + auto-detected additions + live FPL departures/loans."""
+    """Load verified season transfers + auto-detected additions (`in`) + live FPL departures (`out`) separately."""
     slug = season_label.replace("-", "_")
     archive_path = ARCHIVE_DIR / f"lfc_transfers_{slug}.json"
     archive = read_json(archive_path, {}) or {}
     transfers: list[dict[str, Any]] = list(archive.get("transfers") or [])
 
-    known_keys: set[str] = set()
+    # Track IN and OUT moves independently so a summer signing who leaves on loan in January
+    # (or a summer loan-out who returns in January) is never suppressed by their earlier move!
+    known_in_keys: set[str] = set()
+    known_out_keys: set[str] = set()
     for t in transfers:
-        known_keys |= _name_keys(t.get("player", ""))
+        keys = _name_keys(t.get("player", ""))
+        if t.get("direction") == "out":
+            known_out_keys |= keys
+        else:
+            known_in_keys |= keys
 
-    # Merge auto-detected mid-season additions (January window & beyond)
-    auto_arrivals = _detect_auto_arrivals(season_label, fpl_raw, espn_raw, known_keys)
+    # 1. Merge auto-detected mid-season arrivals / loan returns (`in` only)
+    auto_arrivals = _detect_auto_arrivals(season_label, fpl_raw, espn_raw, known_in_keys)
     for arr in auto_arrivals:
         ak = _name_keys(arr.get("player", ""))
-        if ak and not (ak & known_keys):
+        if ak and not (ak & known_in_keys):
             transfers.append(arr)
-            known_keys |= ak
+            known_in_keys |= ak
 
-    # Automatically ingest live departures / loans reported by the Official FPL API
+    # 2. Automatically ingest live departures / loans reported by FPL (`out` only, ID-deduped)
+    seen_out_ids: set[int] = set()
     for p in fpl_raw.get("lfc_players") or []:
         news = (p.get("news") or "").strip()
         news_l = news.lower()
         if not news or not any(k in news_l for k in ("permanently", "on loan", "left the club", "has joined")):
             continue
+        pid = int(p.get("id") or 0)
+        if pid and pid in seen_out_ids:
+            continue
         full_name = f"{p.get('first_name', '')} {p.get('second_name', '')}".strip()
         pk = _name_keys(full_name)
-        if not pk or (pk & known_keys):
+        if not pk or (pk & known_out_keys):
             continue
         news_added = (p.get("news_added") or utc_now_iso())[:10]
         is_loan = "loan" in news_l
@@ -331,12 +349,15 @@ def _load_season_transfers(
                 "window": "Live FPL",
                 "type": "Loan Out" if is_loan else "Departure",
                 "player": full_name,
+                "fpl_id": pid or None,
                 "club": "",
                 "detail": news,
                 "direction": "out",
             }
         )
-        known_keys |= pk
+        if pid:
+            seen_out_ids.add(pid)
+        known_out_keys |= pk
 
     transfers.sort(key=lambda t: t.get("date") or "", reverse=True)
     return transfers
