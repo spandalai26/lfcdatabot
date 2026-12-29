@@ -96,6 +96,7 @@ def run(offline: bool = False) -> dict[str, Any]:
         "season": format_season_label(target_year),
         "fetched_at": utc_now_iso(),
         "throttle": {},
+        "cl_all_matches": [],
         "cl_finished_matches": [],
         "errors": [],
     }
@@ -138,36 +139,34 @@ def run(offline: bool = False) -> dict[str, Any]:
             payload["errors"].append(f"{key}: {exc}")
             print(f"[01_fetch_football_data] Warning on {key}: {exc}")
 
-    # Check if CL standings omitted 'form'; if so, fetch finished CL matches (1 call) to compute exact form
-    cl_blocks = (payload.get("cl_standings") or {}).get("standings") or []
-    cl_table = cl_blocks[0].get("table", []) if cl_blocks else []
-    cl_missing_form = bool(cl_table) and all(not r.get("form") for r in cl_table)
-
     # Fetch Liverpool matches for the detected (or requested) season
     matches_url = f"{FOOTBALL_DATA_BASE}/teams/{LFC_FOOTBALL_DATA_ID}/matches?season={payload['season_year']}"
 
     try:
         m_data, resp_headers = http_get_json_with_headers(matches_url, headers=headers)
         payload["matches"] = m_data.get("matches", [])
-        payload["throttle"] = _respect_fd_throttle(resp_headers, more_requests_coming=cl_missing_form)
+        payload["throttle"] = _respect_fd_throttle(resp_headers, more_requests_coming=True)
     except Exception as exc:  # noqa: BLE001
         payload["matches"] = []
         payload["errors"].append(f"matches: {exc}")
         print(f"[01_fetch_football_data] Warning on matches: {exc}")
 
-    if cl_missing_form:
-        try:
-            cl_m_url = f"{FOOTBALL_DATA_BASE}/competitions/CL/matches?season={payload['season_year']}&status=FINISHED"
-            cl_m_data, resp_headers = http_get_json_with_headers(cl_m_url, headers=headers)
-            payload["cl_finished_matches"] = cl_m_data.get("matches", [])
-            payload["throttle"] = _respect_fd_throttle(resp_headers, more_requests_coming=False)
-            print(
-                f"[01_fetch_football_data] Fetched {len(payload['cl_finished_matches'])} finished CL matches "
-                "to backfill missing standings form"
-            )
-        except Exception as exc:  # noqa: BLE001
-            payload["errors"].append(f"cl_finished_matches: {exc}")
-            print(f"[01_fetch_football_data] Warning on cl_finished_matches: {exc}")
+    # Fetch full CL season matches (1 call — 5 total/run, half the 10 req/min limit)
+    # Powers both exact CL Form backfill and real-fixture CL Top-8 Monte Carlo simulation
+    try:
+        cl_m_url = f"{FOOTBALL_DATA_BASE}/competitions/CL/matches?season={payload['season_year']}"
+        cl_m_data, resp_headers = http_get_json_with_headers(cl_m_url, headers=headers)
+        all_cl = cl_m_data.get("matches", [])
+        payload["cl_all_matches"] = all_cl
+        payload["cl_finished_matches"] = [m for m in all_cl if m.get("status") == "FINISHED"]
+        payload["throttle"] = _respect_fd_throttle(resp_headers, more_requests_coming=False)
+        print(
+            f"[01_fetch_football_data] Fetched {len(all_cl)} CL matches "
+            f"({len(payload['cl_finished_matches'])} finished) for form & Monte Carlo"
+        )
+    except Exception as exc:  # noqa: BLE001
+        payload["errors"].append(f"cl_all_matches: {exc}")
+        print(f"[01_fetch_football_data] Warning on cl_all_matches: {exc}")
 
     if payload.get("pl_standings") is None and not payload.get("matches"):
         payload["live"] = False

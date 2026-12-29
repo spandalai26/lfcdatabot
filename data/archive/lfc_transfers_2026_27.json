@@ -1,0 +1,105 @@
+{
+  "season": "2026-27",
+  "window_notes": "Verified Liverpool FC 2026-27 ins, outs, and loans (Summer 2026 window; January 2027 additions appended live via FPL/RSS).",
+  "transfers": [
+    {
+      "date": "2026-08-31",
+      "window": "Summer 2026",
+      "type": "Signing",
+      "player": "Bradley Barcola",
+      "club": "Paris Saint-Germain",
+      "detail": "Joined Liverpool FC permanently from PSG on a five-year contract.",
+      "direction": "in"
+    },
+    {
+      "date": "2026-08-28",
+      "window": "Summer 2026",
+      "type": "Loan In",
+      "player": "Ronald Araújo",
+      "club": "Barcelona",
+      "detail": "Arrived from Barcelona on a season-long loan with an option to buy.",
+      "direction": "in"
+    },
+    {
+      "date": "2026-08-25",
+      "window": "Summer 2026",
+      "type": "Loan Out",
+      "player": "Harvey Elliott",
+      "club": "Valencia",
+      "detail": "Joined Valencia on a season-long loan for the 2026-27 campaign.",
+      "direction": "out"
+    },
+    {
+      "date": "2026-08-20",
+      "window": "Summer 2026",
+      "type": "Departure",
+      "player": "Stefan Bajčetić",
+      "club": "Celta Vigo",
+      "detail": "Completed permanent transfer to Celta Vigo.",
+      "direction": "out"
+    },
+    {
+      "date": "2026-08-18",
+      "window": "Summer 2026",
+      "type": "Departure",
+      "player": "Curtis Jones",
+      "club": "Inter Milan",
+      "detail": "Joined Internazionale on a permanent transfer.",
+      "direction": "out"
+    },
+    {
+      "date": "2026-08-14",
+      "window": "Summer 2026",
+      "type": "Signing",
+      "player": "Víctor Muñoz",
+      "club": "Osasuna",
+      "detail": "Signed permanently from Osasuna to add pace and depth across the front line.",
+      "direction": "in"
+    },
+    {
+      "date": "2026-07-15",
+      "window": "Summer 2026",
+      "type": "Signing",
+      "player": "Lucca Brughmans",
+      "club": "Genk",
+      "detail": "Signed from Genk and loaned back to the Belgian club for 2026-27.",
+      "direction": "in"
+    },
+    {
+      "date": "2026-07-01",
+      "window": "Summer 2026",
+      "type": "Signing",
+      "player": "Jérémy Jacquet",
+      "club": "Rennes",
+      "detail": "Joined permanently from Rennes to bolster central defence.",
+      "direction": "in"
+    },
+    {
+      "date": "2026-07-01",
+      "window": "Summer 2026",
+      "type": "Departure",
+      "player": "Mohamed Salah",
+      "club": "Trabzonspor",
+      "detail": "Departed Anfield upon contract expiration, joining Trabzonspor on a free transfer.",
+      "direction": "out"
+    },
+    {
+      "date": "2026-07-01",
+      "window": "Summer 2026",
+      "type": "Departure",
+      "player": "Ibrahima Konaté",
+      "club": "Real Madrid",
+      "detail": "Left upon contract expiration, signing for Real Madrid on a free transfer.",
+      "direction": "out"
+    },
+    {
+      "date": "2026-07-01",
+      "window": "Summer 2026",
+      "type": "Departure",
+      "player": "Andy Robertson",
+      "club": "Tottenham Hotspur",
+      "detail": "Departed upon contract expiration, joining Tottenham Hotspur on a free transfer.",
+      "direction": "out"
+    }
+  ]
+}

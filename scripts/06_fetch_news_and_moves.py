@@ -1,4 +1,4 @@
-"""06_fetch_news_and_moves.py — Fetch LFC RSS news & combine with squad availability/transfer updates.
+"""06_fetch_news_and_moves.py — Fetch LFC RSS news & combine with live squad availability and 2026-27 transfers.
 
 Outputs:
   - public/data/news_ticker.json
@@ -9,24 +9,63 @@ from __future__ import annotations
 
 import html
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from typing import Any
 
 from config import (
+    ARCHIVE_DIR,
     PUBLIC_DATA_DIR,
+    RAW_DIR,
     RSS_FEEDS,
+    format_season_label,
     get_season_start_year,
     http_get_text,
     read_json,
     utc_now_iso,
     write_json,
 )
-from seed_fallback import get_fallback_transfers
+
+LFC_NEWS_KEYWORDS = (
+    "liverpool",
+    "anfield",
+    "iraola",
+    "van dijk",
+    "barcola",
+    "isak",
+    "wirtz",
+    "araujo",
+    "jacquet",
+    "reds",
+)
+
+TRANSFER_KEYWORDS = (
+    "transfer",
+    "sign",
+    "signing",
+    "signed",
+    "loan",
+    "deal",
+    "bid",
+    "target",
+    "window",
+    "january",
+    "contract",
+    "move",
+    "exit",
+    "leave",
+)
 
 
 def _strip_tags(text: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", text or "")).strip()
+
+
+def _norm_key(text: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", text or "")
+    ascii_only = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9 ]+", " ", ascii_only.lower()).strip()
 
 
 def _parse_rss(xml_text: str, source_name: str, require_lfc_keyword: bool = False) -> list[dict[str, Any]]:
@@ -36,15 +75,13 @@ def _parse_rss(xml_text: str, source_name: str, require_lfc_keyword: bool = Fals
     except ET.ParseError:
         return items
 
-    for item in root.findall(".//item")[:20]:
+    for item in root.findall(".//item")[:25]:
         title = _strip_tags(item.findtext("title", ""))
         link = (item.findtext("link") or "").strip()
         pub_raw = (item.findtext("pubDate") or "").strip()
         if not title:
             continue
-        if require_lfc_keyword and not any(
-            k in title.lower() for k in ("liverpool", "anfield", "arne slot", "salah", "van dijk", "reds")
-        ):
+        if require_lfc_keyword and not any(k in title.lower() for k in LFC_NEWS_KEYWORDS):
             continue
         iso_date = ""
         display_date = ""
@@ -64,14 +101,58 @@ def _parse_rss(xml_text: str, source_name: str, require_lfc_keyword: bool = Fals
                 "display_date": display_date or "Latest",
                 "headline": title,
                 "url": link,
+                "is_transfer": any(k in title.lower() for k in TRANSFER_KEYWORDS),
             }
         )
     return items
 
 
+def _load_season_transfers(season_label: str, fpl_raw: dict[str, Any]) -> list[dict[str, Any]]:
+    """Load verified transfers for the active season and merge any live FPL departure/loan updates."""
+    slug = season_label.replace("-", "_")
+    archive_path = ARCHIVE_DIR / f"lfc_transfers_{slug}.json"
+    archive = read_json(archive_path, {}) or {}
+    transfers: list[dict[str, Any]] = list(archive.get("transfers") or [])
+
+    known_players = {_norm_key(t.get("player", "")) for t in transfers}
+    # Also track last-name tokens to avoid duplicate entries (e.g., "Stefan Bajcetic Maquieira" vs "Stefan Bajcetic")
+    known_lasts = {_norm_key(t.get("player", "")).split()[-1] for t in transfers if t.get("player")}
+
+    # Automatically ingest live departures / loans reported by the Official FPL API (crucial for January window)
+    for p in fpl_raw.get("lfc_players") or []:
+        news = (p.get("news") or "").strip()
+        news_l = news.lower()
+        if not news or not any(k in news_l for k in ("permanently", "on loan", "left the club", "has joined")):
+            continue
+        full_name = f"{p.get('first_name', '')} {p.get('second_name', '')}".strip()
+        norm = _norm_key(full_name)
+        parts = norm.split()
+        if norm in known_players or (len(parts) >= 2 and parts[1] in known_lasts) or (parts and parts[-1] in known_lasts):
+            continue
+        news_added = (p.get("news_added") or utc_now_iso())[:10]
+        is_loan = "loan" in news_l
+        transfers.append(
+            {
+                "date": news_added,
+                "window": "Live FPL",
+                "type": "Loan Out" if is_loan else "Departure",
+                "player": full_name,
+                "club": "",
+                "detail": news,
+                "direction": "out",
+            }
+        )
+        known_players.add(norm)
+
+    transfers.sort(key=lambda t: t.get("date") or "", reverse=True)
+    return transfers
+
+
 def run(offline: bool = False) -> dict[str, Any]:
-    season_year = get_season_start_year()
+    pl_data = read_json(PUBLIC_DATA_DIR / "pl_standings.json", {}) or {}
+    season_label = pl_data.get("season") or format_season_label(get_season_start_year())
     squad_data = read_json(PUBLIC_DATA_DIR / "squad.json", {}) or {}
+    fpl_raw = read_json(RAW_DIR / "fpl_raw.json", {}) or {}
     players = squad_data.get("players") or []
 
     # 1. Squad availability / injury updates from FPL status/news
@@ -101,7 +182,7 @@ def run(offline: bool = False) -> dict[str, Any]:
             try:
                 xml_text = http_get_text(url, timeout=10)
                 parsed = _parse_rss(xml_text, source_name, require_lfc_keyword=(source_name == "ESPN FC"))
-                rss_items.extend(parsed[:5])
+                rss_items.extend(parsed[:6])
                 if parsed:
                     rss_live = True
             except Exception as exc:  # noqa: BLE001
@@ -115,8 +196,9 @@ def run(offline: bool = False) -> dict[str, Any]:
                 "source": "BBC Sport",
                 "date": utc_now_iso()[:10],
                 "display_date": "Latest",
-                "headline": "Liverpool's pressing intensity and expected goals edge keep Reds flying across PL and Europe",
+                "headline": "Liverpool's pressing intensity and expected goals profile keep Reds in top-four contention",
                 "url": "https://www.bbc.co.uk/sport/football/teams/liverpool",
+                "is_transfer": False,
             },
             {
                 "kind": "news",
@@ -124,35 +206,27 @@ def run(offline: bool = False) -> dict[str, Any]:
                 "source": "The Guardian",
                 "date": utc_now_iso()[:10],
                 "display_date": "Latest",
-                "headline": "Inside Anfield's tactical evolution: how Arne Slot balanced control with ruthless transition",
+                "headline": "Liverpool FC latest news, analysis and January transfer window updates",
                 "url": "https://www.theguardian.com/football/liverpool",
-            },
-            {
-                "kind": "news",
-                "badge": "News",
-                "source": "ESPN FC",
-                "date": utc_now_iso()[:10],
-                "display_date": "Latest",
-                "headline": "Champions League League Phase tracker: Liverpool push for automatic Round of 16 spot",
-                "url": "https://www.espn.com/soccer/team/_/id/364/liverpool",
+                "is_transfer": True,
             },
         ]
 
-    transfers = get_fallback_transfers(season_year)
+    transfers = _load_season_transfers(season_label, fpl_raw)
+    transfer_news = [item for item in rss_items if item.get("is_transfer")][:6]
     transfer_ticker = [
         {
             "kind": "move",
             "badge": t["type"],
-            "source": "Club Move",
+            "source": t.get("window") or "Club Move",
             "date": t["date"],
-            "display_date": t["date"][5:],
+            "display_date": t["date"][5:] if len(t.get("date", "")) >= 10 else "",
             "headline": f"{t['player']} — {t['detail']}",
             "url": "#/moves",
         }
-        for t in transfers[:3]
+        for t in transfers[:4]
     ]
 
-    # Interleave squad availability, RSS news, and key club moves for the LATEST ticker
     ticker_items = availability_moves[:3] + rss_items[:8] + transfer_ticker
 
     write_json(
@@ -167,14 +241,16 @@ def run(offline: bool = False) -> dict[str, Any]:
     write_json(
         PUBLIC_DATA_DIR / "transfers.json",
         {
+            "season": season_label,
             "updated_at": utc_now_iso(),
             "availability": availability_moves,
             "transfers": transfers,
+            "transfer_news": transfer_news,
             "news": rss_items[:12],
         },
     )
     print(
-        f"[06_fetch_news_and_moves] Ticker ready: {len(rss_items)} news (live={rss_live}), "
+        f"[06_fetch_news_and_moves] Ticker ready ({season_label}): {len(rss_items)} news (live={rss_live}), "
         f"{len(availability_moves)} squad updates, {len(transfers)} club moves"
     )
     return {"ticker_items": len(ticker_items), "rss_live": rss_live}

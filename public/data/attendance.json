@@ -1,6 +1,7 @@
 {
-  "updated_at": "2026-12-29T18:38:27Z",
-  "note": "Premier League average home attendance and stadium capacity benchmarks (Anfield Road Stand expansion: 61,276).",
+  "is_static_reference": true,
+  "benchmark_season": "2024-25 / 2025-26 stadium reference",
+  "note": "Static reference table — historical average home attendance and stadium capacities (Anfield Road Stand expansion: 61,276). Not live 2026-27 matchday turnstile counts.",
   "clubs": [
     {
       "team": "Man Utd",

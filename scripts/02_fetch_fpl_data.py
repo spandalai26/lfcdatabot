@@ -19,10 +19,57 @@ from config import (
     format_season_label,
     get_season_start_year,
     http_get_json,
+    normalize_team_name,
     read_json,
     utc_now_iso,
     write_json,
 )
+
+
+def _aggregate_team_xg(
+    teams: list[dict[str, Any]],
+    elements: list[dict[str, Any]],
+    fixtures: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Aggregate Opta xG, xGA, and FPL pre-season/rolling strength priors for all 20 PL clubs."""
+    played_counts: dict[int, int] = {}
+    for fx in fixtures:
+        if fx.get("finished") and fx.get("team_h_score") is not None:
+            h, a = int(fx["team_h"]), int(fx["team_a"])
+            played_counts[h] = played_counts.get(h, 0) + 1
+            played_counts[a] = played_counts.get(a, 0) + 1
+
+    xg_sum: dict[int, float] = {}
+    xgc_sum: dict[int, float] = {}
+    min_sum: dict[int, int] = {}
+    for p in elements:
+        tid = int(p.get("team") or 0)
+        mins = int(p.get("minutes") or 0)
+        if not tid or mins <= 0:
+            continue
+        xg_sum[tid] = xg_sum.get(tid, 0.0) + float(p.get("expected_goals") or 0.0)
+        xgc_sum[tid] = xgc_sum.get(tid, 0.0) + float(p.get("expected_goals_conceded") or 0.0)
+        min_sum[tid] = min_sum.get(tid, 0) + mins
+
+    out: dict[str, dict[str, Any]] = {}
+    for t in teams:
+        tid = int(t["id"])
+        name = normalize_team_name(t.get("name", ""))
+        played = played_counts.get(tid, 0)
+        mins_total = min_sum.get(tid, 0)
+        # Every outfield+GK player accumulates team xGC while on pitch (~11 * 90 mins per match)
+        team_xga = (xgc_sum.get(tid, 0.0) / mins_total) * (90.0 * played) if (mins_total > 0 and played > 0) else 0.0
+        out[name] = {
+            "fpl_team_id": tid,
+            "played": played,
+            "xg": round(xg_sum.get(tid, 0.0), 2),
+            "xga": round(team_xga, 2),
+            "strength_att_home": int(t.get("strength_attack_home") or 1100),
+            "strength_att_away": int(t.get("strength_attack_away") or 1100),
+            "strength_def_home": int(t.get("strength_defence_home") or 1100),
+            "strength_def_away": int(t.get("strength_defence_away") or 1100),
+        }
+    return out
 
 
 def _find_lfc_team_id(teams: list[dict[str, Any]]) -> int | None:
@@ -93,6 +140,8 @@ def run(offline: bool = False) -> dict[str, Any]:
         except Exception as exc:  # noqa: BLE001
             print(f"[02_fetch_fpl_data] Skipping element-summary/{pid}: {exc}")
 
+    team_xg = _aggregate_team_xg(teams, elements, fixtures)
+
     payload = {
         "live": True,
         "season_year": detected_year,
@@ -100,6 +149,7 @@ def run(offline: bool = False) -> dict[str, Any]:
         "fetched_at": utc_now_iso(),
         "lfc_fpl_team_id": lfc_id,
         "teams": teams,
+        "team_xg": team_xg,
         "events": events,
         "lfc_players": lfc_players,
         "all_players_count": len(elements),

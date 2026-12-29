@@ -1,12 +1,11 @@
-"""05_generate_projection.py — Monte Carlo Premier League & Champions League season projection.
+"""05_generate_projection.py — Monte Carlo Premier League & Champions League season projections.
 
-Inspired by stiles/dodgers `18_generate_projection.py` & `31_fetch_kalshi_markets.py`:
-Simulates the remainder of the 38-match Premier League season (3,000 trials) using
-current table attack/defense ratings and home-field advantage to estimate:
-  - Projected final points & goal difference
-  - 10th / 50th / 90th percentile outcomes + histogram
-  - Title %, Top 4 %, Top 5 (UCL) % probabilities
-  - Champions League Top-8 automatic R16 qualification probability
+Simulates the actual remaining Premier League fixture list and Champions League League Phase
+fixtures (3,000 seeded trials) using:
+  - Opta team xG / xGA (70% weight) blended with actual GF / GA (30% weight)
+  - Continuous Empirical-Bayes shrinkage across the entire season (never stops regressing at MD14)
+  - Conservative FPL squad-strength priors + home-field advantage
+  - Simultaneous home/away Poisson simulation over real unplayed fixtures (zero-sum points)
 """
 
 from __future__ import annotations
@@ -16,7 +15,12 @@ import random
 from collections import Counter
 from typing import Any
 
-from config import PUBLIC_DATA_DIR, read_json, utc_now_iso, write_json
+from config import PUBLIC_DATA_DIR, RAW_DIR, normalize_team_name, read_json, utc_now_iso, write_json
+
+TRIALS = 3000
+SEED = 20261892  # Deterministic seed (LFC founded 1892)
+PL_PRIOR_GAMES = 14.0  # Continuous Bayesian prior weight (pseudo-matches)
+CL_PRIOR_GAMES = 6.0
 
 
 def _poisson(lam: float, rng: random.Random) -> int:
@@ -31,34 +35,221 @@ def _poisson(lam: float, rng: random.Random) -> int:
     return k - 1
 
 
+def _build_pl_ratings(
+    standings: list[dict[str, Any]],
+    fpl_raw: dict[str, Any],
+) -> tuple[dict[str, tuple[float, float, float, float]], float, bool]:
+    """Return per-team (att_h, def_h, att_a, def_a), league avg goals/team/match, and uses_xg flag."""
+    team_xg = fpl_raw.get("team_xg") or {}
+    has_xg = bool(team_xg) and sum(1 for r in standings if r["team"] in team_xg and team_xg[r["team"]].get("xg", 0) > 0) >= 15
+
+    total_played = sum(r["played"] for r in standings) or 1
+    avg_gf = sum(r["gf"] for r in standings) / total_played
+    avg_gpg = max(1.15, min(1.65, avg_gf))
+
+    if has_xg:
+        total_xg = sum(float(team_xg.get(r["team"], {}).get("xg", 0.0)) for r in standings)
+        total_xga = sum(float(team_xg.get(r["team"], {}).get("xga", 0.0)) for r in standings)
+        avg_xg_pg = max(1.05, min(1.75, total_xg / total_played)) if total_xg > 0 else avg_gpg
+        avg_xga_pg = max(1.05, min(1.75, total_xga / total_played)) if total_xga > 0 else avg_gpg
+    else:
+        avg_xg_pg = avg_gpg
+        avg_xga_pg = avg_gpg
+
+    # Compute mean FPL attack/defense strength ratings so we can center priors around 1.0
+    fpl_att_h_vals = [float(team_xg[r["team"]].get("strength_att_home", 1100)) for r in standings if r["team"] in team_xg]
+    fpl_att_a_vals = [float(team_xg[r["team"]].get("strength_att_away", 1100)) for r in standings if r["team"] in team_xg]
+    fpl_def_h_vals = [float(team_xg[r["team"]].get("strength_def_home", 1100)) for r in standings if r["team"] in team_xg]
+    fpl_def_a_vals = [float(team_xg[r["team"]].get("strength_def_away", 1100)) for r in standings if r["team"] in team_xg]
+
+    mean_att_h = sum(fpl_att_h_vals) / len(fpl_att_h_vals) if fpl_att_h_vals else 1100.0
+    mean_att_a = sum(fpl_att_a_vals) / len(fpl_att_a_vals) if fpl_att_a_vals else 1100.0
+    mean_def_h = sum(fpl_def_h_vals) / len(fpl_def_h_vals) if fpl_def_h_vals else 1100.0
+    mean_def_a = sum(fpl_def_a_vals) / len(fpl_def_a_vals) if fpl_def_a_vals else 1100.0
+
+    ratings: dict[str, tuple[float, float, float, float]] = {}
+    for r in standings:
+        team = r["team"]
+        p = max(0, int(r["played"]))
+        tx = team_xg.get(team) or {}
+
+        # Conservative prior centered at 1.0 (FPL strength shrunk 50% toward league average)
+        if tx:
+            prior_att_h = 0.5 + 0.5 * (float(tx.get("strength_att_home", mean_att_h)) / mean_att_h)
+            prior_att_a = 0.5 + 0.5 * (float(tx.get("strength_att_away", mean_att_a)) / mean_att_a)
+            # In FPL, HIGHER strength_defence means STRONGER defense -> LOWER goals conceded multiplier
+            prior_def_h = 0.5 + 0.5 * (mean_def_h / max(500.0, float(tx.get("strength_def_home", mean_def_h))))
+            prior_def_a = 0.5 + 0.5 * (mean_def_a / max(500.0, float(tx.get("strength_def_away", mean_def_a))))
+        else:
+            prior_att_h = prior_att_a = prior_def_h = prior_def_a = 1.0
+
+        if p > 0:
+            raw_att = (r["gf"] / p) / avg_gpg
+            raw_def = (r["ga"] / p) / avg_gpg
+            if has_xg and tx.get("xg", 0) > 0 and tx.get("xga", 0) > 0:
+                xg_p = max(1, int(tx.get("played") or p))
+                xg_att = (float(tx["xg"]) / xg_p) / avg_xg_pg
+                xg_def = (float(tx["xga"]) / xg_p) / avg_xga_pg
+                obs_att = 0.70 * xg_att + 0.30 * raw_att
+                obs_def = 0.70 * xg_def + 0.30 * raw_def
+            else:
+                obs_att = raw_att
+                obs_def = raw_def
+        else:
+            obs_att = 1.0
+            obs_def = 1.0
+
+        # Continuous Empirical-Bayes shrinkage across the entire 38-match season
+        att_h = (p * obs_att + PL_PRIOR_GAMES * prior_att_h) / (p + PL_PRIOR_GAMES)
+        att_a = (p * obs_att + PL_PRIOR_GAMES * prior_att_a) / (p + PL_PRIOR_GAMES)
+        def_h = (p * obs_def + PL_PRIOR_GAMES * prior_def_h) / (p + PL_PRIOR_GAMES)
+        def_a = (p * obs_def + PL_PRIOR_GAMES * prior_def_a) / (p + PL_PRIOR_GAMES)
+
+        ratings[team] = (
+            max(0.60, min(1.55, att_h)),
+            max(0.62, min(1.55, def_h)),
+            max(0.60, min(1.55, att_a)),
+            max(0.62, min(1.55, def_a)),
+        )
+
+    return ratings, avg_gpg, has_xg
+
+
+def _extract_remaining_pl_fixtures(
+    fpl_raw: dict[str, Any],
+    valid_teams: set[str],
+) -> list[tuple[str, str]]:
+    """Extract all remaining unplayed (home_team, away_team) Premier League fixtures."""
+    if not fpl_raw.get("live"):
+        return []
+    teams_by_id = {int(t["id"]): normalize_team_name(t["name"]) for t in fpl_raw.get("teams", [])}
+    rem: list[tuple[str, str]] = []
+    for fx in fpl_raw.get("fixtures") or []:
+        if fx.get("finished"):
+            continue
+        h = teams_by_id.get(int(fx.get("team_h") or 0), "")
+        a = teams_by_id.get(int(fx.get("team_a") or 0), "")
+        if h in valid_teams and a in valid_teams and h != a:
+            rem.append((h, a))
+    return rem
+
+
+def _simulate_cl_league_phase(
+    cl_standings: list[dict[str, Any]],
+    fd_raw: dict[str, Any],
+    rng: random.Random,
+) -> dict[str, Any]:
+    """Run a 3,000-trial Monte Carlo over the actual remaining CL League Phase fixtures."""
+    if not cl_standings:
+        return {"cl_simulated": False, "cl_top8_pct": None, "cl_top24_pct": None, "remaining_cl_matches": 0}
+
+    lfc_cl = next((r for r in cl_standings if r.get("is_lfc")), None)
+    if not lfc_cl:
+        return {"cl_simulated": False, "cl_top8_pct": None, "cl_top24_pct": None, "remaining_cl_matches": 0}
+
+    all_cl_matches = fd_raw.get("cl_all_matches") or []
+    league_stage = [m for m in all_cl_matches if m.get("stage") == "LEAGUE_STAGE"]
+    if not league_stage:
+        return {"cl_simulated": False, "cl_top8_pct": None, "cl_top24_pct": None, "remaining_cl_matches": 0}
+
+    rem_fixtures: list[tuple[str, str]] = []
+    valid_cl_teams = {r["team"] for r in cl_standings}
+    for m in league_stage:
+        if m.get("status") == "FINISHED":
+            continue
+        h_obj = m.get("homeTeam") or {}
+        a_obj = m.get("awayTeam") or {}
+        h = normalize_team_name(h_obj.get("shortName") or h_obj.get("name", ""))
+        a = normalize_team_name(a_obj.get("shortName") or a_obj.get("name", ""))
+        if h in valid_cl_teams and a in valid_cl_teams and h != a:
+            rem_fixtures.append((h, a))
+
+    lfc_rem = sum(1 for h, a in rem_fixtures if h == lfc_cl["team"] or a == lfc_cl["team"])
+
+    # If League Phase is already finished, return exact deterministic status
+    if not rem_fixtures:
+        return {
+            "cl_simulated": True,
+            "cl_top8_pct": 100.0 if lfc_cl["position"] <= 8 else 0.0,
+            "cl_top24_pct": 100.0 if lfc_cl["position"] <= 24 else 0.0,
+            "remaining_cl_matches": 0,
+        }
+
+    total_p = sum(r["played"] for r in cl_standings) or 1
+    avg_gpg = max(1.15, min(1.80, sum(r["gf"] for r in cl_standings) / total_p))
+    cl_ratings: dict[str, tuple[float, float]] = {}
+    for r in cl_standings:
+        p = max(0, int(r["played"]))
+        obs_att = (r["gf"] / p) / avg_gpg if p > 0 else 1.0
+        obs_def = (r["ga"] / p) / avg_gpg if p > 0 else 1.0
+        att = (p * obs_att + CL_PRIOR_GAMES * 1.0) / (p + CL_PRIOR_GAMES)
+        defn = (p * obs_def + CL_PRIOR_GAMES * 1.0) / (p + CL_PRIOR_GAMES)
+        cl_ratings[r["team"]] = (max(0.60, min(1.60, att)), max(0.60, min(1.60, defn)))
+
+    teams = [r["team"] for r in cl_standings]
+    base_pts = {r["team"]: r["points"] for r in cl_standings}
+    base_gd = {r["team"]: r["gd"] for r in cl_standings}
+    base_gf = {r["team"]: r["gf"] for r in cl_standings}
+
+    top8_hits = 0
+    top24_hits = 0
+    for _ in range(TRIALS):
+        sim_pts = dict(base_pts)
+        sim_gd = dict(base_gd)
+        sim_gf = dict(base_gf)
+        for h, a in rem_fixtures:
+            h_att, h_def = cl_ratings[h]
+            a_att, a_def = cl_ratings[a]
+            hg = _poisson(avg_gpg * h_att * a_def * 1.12, rng)
+            ag = _poisson(avg_gpg * a_att * h_def * 0.89, rng)
+            sim_gf[h] += hg
+            sim_gf[a] += ag
+            sim_gd[h] += hg - ag
+            sim_gd[a] += ag - hg
+            if hg > ag:
+                sim_pts[h] += 3
+            elif ag > hg:
+                sim_pts[a] += 3
+            else:
+                sim_pts[h] += 1
+                sim_pts[a] += 1
+
+        ranked = sorted(teams, key=lambda t: (-sim_pts[t], -sim_gd[t], -sim_gf[t], t))
+        lfc_rank = ranked.index(lfc_cl["team"]) + 1
+        if lfc_rank <= 8:
+            top8_hits += 1
+        if lfc_rank <= 24:
+            top24_hits += 1
+
+    return {
+        "cl_simulated": True,
+        "cl_top8_pct": round((top8_hits / TRIALS) * 100, 1),
+        "cl_top24_pct": round((top24_hits / TRIALS) * 100, 1),
+        "remaining_cl_matches": lfc_rem,
+    }
+
+
 def run() -> dict[str, Any]:
     pl_data = read_json(PUBLIC_DATA_DIR / "pl_standings.json", {}) or {}
     cl_data = read_json(PUBLIC_DATA_DIR / "cl_standings.json", {}) or {}
+    fpl_raw = read_json(RAW_DIR / "fpl_raw.json", {}) or {}
+    fd_raw = read_json(RAW_DIR / "football_data_raw.json", {}) or {}
+
     standings = pl_data.get("standings") or []
     cl_standings = cl_data.get("standings") or []
-
     if not standings:
         return {}
 
-    # Compute attack/defense strength relative to league average
-    total_played = sum(r["played"] for r in standings) or 1
-    avg_gpg = sum(r["gf"] for r in standings) / total_played
-    avg_gpg = max(1.1, min(1.8, avg_gpg))
-
-    strengths: dict[str, tuple[float, float]] = {}
-    for r in standings:
-        p = max(1, r["played"])
-        # Shrink lightly toward league average early in the season
-        weight = min(1.0, p / 14.0)
-        att = weight * (r["gf"] / p / avg_gpg) + (1 - weight) * 1.0
-        defn = weight * (r["ga"] / p / avg_gpg) + (1 - weight) * 1.0
-        strengths[r["team"]] = (max(0.55, min(1.75, att)), max(0.55, min(1.75, defn)))
-
+    teams = [r["team"] for r in standings]
+    valid_teams = set(teams)
     lfc_row = next((r for r in standings if r.get("is_lfc")), standings[0])
     remaining = max(0, 38 - lfc_row["played"])
 
-    rng = random.Random(20261892)  # Deterministic seed (LFC founded 1892)
-    trials = 3000
+    ratings, avg_gpg, uses_xg = _build_pl_ratings(standings, fpl_raw)
+    rem_pl_fixtures = _extract_remaining_pl_fixtures(fpl_raw, valid_teams)
+    uses_real_fixtures = bool(rem_pl_fixtures) and remaining > 0
+
+    rng = random.Random(SEED)
     lfc_final_pts: list[int] = []
     lfc_final_gd: list[int] = []
     title_wins = 0
@@ -66,35 +257,56 @@ def run() -> dict[str, Any]:
     top5_finishes = 0
     rival_title_counts: Counter[str] = Counter()
 
-    teams = [r["team"] for r in standings]
     base_pts = {r["team"]: r["points"] for r in standings}
     base_gd = {r["team"]: r["gd"] for r in standings}
+    base_gf = {r["team"]: r["gf"] for r in standings}
     base_rem = {r["team"]: max(0, 38 - r["played"]) for r in standings}
 
-    for _ in range(trials):
+    for _ in range(TRIALS):
         sim_pts = dict(base_pts)
         sim_gd = dict(base_gd)
-        for team in teams:
-            rem = base_rem[team]
-            att, defn = strengths[team]
-            # Simulate remaining matches against randomized league opponents
-            for g in range(rem):
-                opp = teams[rng.randrange(len(teams))]
-                if opp == team:
-                    opp = teams[(teams.index(team) + 1) % len(teams)]
-                o_att, o_def = strengths[opp]
-                is_home = (g % 2) == 0
-                home_boost = 1.12 if is_home else 0.91
-                opp_boost = 0.91 if is_home else 1.12
-                gf = _poisson(avg_gpg * att * o_def * home_boost, rng)
-                ga = _poisson(avg_gpg * o_att * defn * opp_boost, rng)
-                sim_gd[team] += gf - ga
-                if gf > ga:
-                    sim_pts[team] += 3
-                elif gf == ga:
-                    sim_pts[team] += 1
+        sim_gf = dict(base_gf)
 
-        ranked = sorted(teams, key=lambda t: (-sim_pts[t], -sim_gd[t], t))
+        if uses_real_fixtures:
+            for h, a in rem_pl_fixtures:
+                h_att, h_def, _, _ = ratings[h]
+                _, _, a_att, a_def = ratings[a]
+                hg = _poisson(avg_gpg * h_att * a_def * 1.10, rng)
+                ag = _poisson(avg_gpg * a_att * h_def * 0.90, rng)
+                sim_gf[h] += hg
+                sim_gf[a] += ag
+                sim_gd[h] += hg - ag
+                sim_gd[a] += ag - hg
+                if hg > ag:
+                    sim_pts[h] += 3
+                elif ag > hg:
+                    sim_pts[a] += 3
+                else:
+                    sim_pts[h] += 1
+                    sim_pts[a] += 1
+        else:
+            # Offline fallback when fixture list isn't loaded
+            for team in teams:
+                rem = base_rem[team]
+                att_h, def_h, att_a, def_a = ratings[team]
+                for g in range(rem):
+                    opp = teams[rng.randrange(len(teams))]
+                    if opp == team:
+                        opp = teams[(teams.index(team) + 1) % len(teams)]
+                    o_ah, o_dh, o_aa, o_da = ratings[opp]
+                    is_home = (g % 2) == 0
+                    lam_for = avg_gpg * (att_h * o_da * 1.10 if is_home else att_a * o_dh * 0.90)
+                    lam_ag = avg_gpg * (o_aa * def_h * 0.90 if is_home else o_ah * def_a * 1.10)
+                    gf = _poisson(lam_for, rng)
+                    ga = _poisson(lam_ag, rng)
+                    sim_gf[team] += gf
+                    sim_gd[team] += gf - ga
+                    if gf > ga:
+                        sim_pts[team] += 3
+                    elif gf == ga:
+                        sim_pts[team] += 1
+
+        ranked = sorted(teams, key=lambda t: (-sim_pts[t], -sim_gd[t], -sim_gf[t], t))
         champ = ranked[0]
         rival_title_counts[champ] += 1
         lfc_rank = ranked.index(lfc_row["team"]) + 1
@@ -108,49 +320,52 @@ def run() -> dict[str, Any]:
         lfc_final_gd.append(sim_gd[lfc_row["team"]])
 
     lfc_final_pts.sort()
-    avg_pts = round(sum(lfc_final_pts) / trials, 1)
-    avg_gd = round(sum(lfc_final_gd) / trials, 1)
-    p10 = lfc_final_pts[int(trials * 0.10)]
-    p50 = lfc_final_pts[int(trials * 0.50)]
-    p90 = lfc_final_pts[int(trials * 0.90)]
+    avg_pts = round(sum(lfc_final_pts) / TRIALS, 1)
+    avg_gd = round(sum(lfc_final_gd) / TRIALS, 1)
+    p10 = lfc_final_pts[int(TRIALS * 0.10)]
+    p50 = lfc_final_pts[int(TRIALS * 0.50)]
+    p90 = lfc_final_pts[int(TRIALS * 0.90)]
 
     # Build clean 2-point histogram bins for D3 visualization
-    lo = (lfc_final_pts[int(trials * 0.02)] // 2) * 2
-    hi = ((lfc_final_pts[int(trials * 0.98)] // 2) + 1) * 2
+    lo = (lfc_final_pts[int(TRIALS * 0.02)] // 2) * 2
+    hi = ((lfc_final_pts[int(TRIALS * 0.98)] // 2) + 1) * 2
     hist = []
     for b in range(lo, hi + 1, 2):
         cnt = sum(1 for v in lfc_final_pts if b <= v < b + 2)
-        hist.append({"bin_start": b, "bin_end": b + 1, "label": f"{b}-{b+1}", "pct": round((cnt / trials) * 100, 1)})
+        hist.append({"bin_start": b, "bin_end": b + 1, "label": f"{b}-{b+1}", "pct": round((cnt / TRIALS) * 100, 1)})
 
-    # Top title contenders odds
     contenders = [
-        {"team": team, "is_lfc": team == "Liverpool", "title_pct": round((cnt / trials) * 100, 1)}
+        {"team": team, "is_lfc": team == "Liverpool", "title_pct": round((cnt / TRIALS) * 100, 1)}
         for team, cnt in rival_title_counts.most_common(6)
     ]
 
-    # Simple Champions League League Phase top-8 / knockout estimate
-    lfc_cl = next((r for r in cl_standings if r.get("is_lfc")), None)
-    cl_top8_pct = 82.0
-    if lfc_cl:
-        cl_rem = max(0, 8 - lfc_cl["played"])
-        cl_proj = lfc_cl["points"] + cl_rem * 1.95
-        # 16 points is typically the Champions League Top-8 cutoff
-        cl_top8_pct = round(max(5.0, min(99.0, 50.0 + (cl_proj - 15.5) * 12.5)), 1)
+    # Genuine 3,000-trial Monte Carlo over remaining Champions League League Phase fixtures
+    cl_sim = _simulate_cl_league_phase(cl_standings, fd_raw, random.Random(SEED + 7))
 
     payload = {
         "updated_at": utc_now_iso(),
         "season": pl_data.get("season", ""),
-        "trials": trials,
+        "trials": TRIALS,
         "remaining_pl_matches": remaining,
         "projected_points": avg_pts,
         "projected_gd": avg_gd,
         "p10_points": p10,
         "median_points": p50,
         "p90_points": p90,
-        "title_pct": round((title_wins / trials) * 100, 1),
-        "top4_pct": round((top4_finishes / trials) * 100, 1),
-        "top5_ucl_pct": round((top5_finishes / trials) * 100, 1),
-        "cl_top8_pct": cl_top8_pct,
+        "title_pct": round((title_wins / TRIALS) * 100, 1),
+        "top4_pct": round((top4_finishes / TRIALS) * 100, 1),
+        "top5_ucl_pct": round((top5_finishes / TRIALS) * 100, 1),
+        "cl_simulated": cl_sim["cl_simulated"],
+        "cl_top8_pct": cl_sim["cl_top8_pct"],
+        "cl_top24_pct": cl_sim["cl_top24_pct"],
+        "remaining_cl_matches": cl_sim["remaining_cl_matches"],
+        "model_meta": {
+            "uses_xg": uses_xg,
+            "uses_real_fixtures": uses_real_fixtures,
+            "prior_games": int(PL_PRIOR_GAMES),
+            "xg_weight": 0.70 if uses_xg else 0.0,
+            "cl_simulated": cl_sim["cl_simulated"],
+        },
         "contenders": contenders,
         "points_histogram": hist,
     }
@@ -158,8 +373,10 @@ def run() -> dict[str, Any]:
     write_json(PUBLIC_DATA_DIR / "projection.json", payload)
     print(
         f"[05_generate_projection] Projected {avg_pts} pts (P10={p10}, P90={p90}) | "
-        f"Title: {payload['title_pct']}% | Top 4: {payload['top4_pct']}%"
+        f"Title: {payload['title_pct']}% | Top 4: {payload['top4_pct']}% | "
+        f"xG={uses_xg}, real_fixtures={uses_real_fixtures}, CL_sim={cl_sim['cl_simulated']} (Top8={cl_sim['cl_top8_pct']}%)"
     )
+    print(f"  Top contenders: {[(c['team'], c['title_pct']) for c in contenders[:4]]}")
     return payload
 
 

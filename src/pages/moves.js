@@ -1,5 +1,5 @@
 /**
- * moves.js — /moves page: squad availability/injuries, transfers & contracts, and latest RSS headlines.
+ * moves.js — /moves page: squad availability/injuries, verified 2026-27 transfers, and live LFC news.
  */
 
 import { loadDataset } from '../lib/dataLoader.js';
@@ -9,18 +9,51 @@ export async function renderMoves(root) {
   const data = await loadDataset('transfers');
   const availability = data.availability || [];
   const transfers = data.transfers || [];
+  const transferNews = data.transfer_news || [];
   const news = data.news || [];
+  const season = data.season || '2026-27';
+
+  const ins = transfers.filter((t) => t.direction === 'in');
+  const outs = transfers.filter((t) => t.direction === 'out');
+
+  const renderMoveCard = (t) => {
+    const isOut = t.direction === 'out';
+    const pillClass = isOut ? 'pill-slate' : t.direction === 'contract' ? 'pill-teal' : 'pill-green';
+    const cardClass = isOut ? 'out' : t.direction === 'contract' ? 'contract' : '';
+    return `
+      <div class="move-card ${cardClass}">
+        <div class="move-meta">
+          <span class="pill ${pillClass}">${escapeHtml(t.type)}</span>
+          ${t.window ? `<span>${escapeHtml(t.window)}</span>` : ''}
+          <span>${fmtShortDate(t.date)}</span>
+          ${t.club ? `<span>&middot; ${isOut ? 'To' : 'From'} <strong>${escapeHtml(t.club)}</strong></span>` : ''}
+        </div>
+        <div class="move-title">${escapeHtml(t.player)}</div>
+        <div class="move-desc">${escapeHtml(t.detail)}</div>
+      </div>
+    `;
+  };
 
   root.innerHTML = `
     <section class="dashboard-section first-section">
       <div class="section-header">
         <h1>Liverpool FC Moves, Squad Fitness &amp; Latest News</h1>
-        <p>Availability flags from the Official FPL feed, key transfers and contracts, and automated LFC headlines.</p>
+        <p>${escapeHtml(season)} verified signings, departures &amp; loans (with live FPL updates), squad availability flags, and automated LFC RSS headlines.</p>
       </div>
 
       <div class="two-col">
         <div>
-          <div class="subsection-title" style="margin-top:0;">Squad availability &amp; fitness</div>
+          <div class="subsection-title" style="margin-top:0;">${escapeHtml(season)} Signings &amp; Loans In (${ins.length})</div>
+          <div class="move-list">
+            ${ins.length ? ins.map(renderMoveCard).join('') : '<div class="info-box">No incoming moves recorded for this season yet.</div>'}
+          </div>
+
+          <div class="subsection-title">${escapeHtml(season)} Departures &amp; Loans Out (${outs.length})</div>
+          <div class="move-list">
+            ${outs.length ? outs.map(renderMoveCard).join('') : '<div class="info-box">No outgoing moves recorded for this season yet.</div>'}
+          </div>
+
+          <div class="subsection-title">Squad availability &amp; fitness</div>
           <div class="move-list">
             ${
               availability.length
@@ -41,28 +74,36 @@ export async function renderMoves(root) {
                 : '<div class="info-box">No active injury or suspension flags reported.</div>'
             }
           </div>
-
-          <div class="subsection-title">Club signings &amp; contracts</div>
-          <div class="move-list">
-            ${transfers
-              .map(
-                (t) => `
-              <div class="move-card ${t.direction === 'contract' ? 'contract' : ''}">
-                <div class="move-meta">
-                  <span class="pill ${t.direction === 'contract' ? 'pill-teal' : 'pill-red'}">${escapeHtml(t.type)}</span>
-                  <span>${fmtShortDate(t.date)}</span>
-                </div>
-                <div class="move-title">${escapeHtml(t.player)}</div>
-                <div class="move-desc">${escapeHtml(t.detail)}</div>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
         </div>
 
         <div>
-          <div class="subsection-title" style="margin-top:0;">Latest Liverpool FC headlines</div>
+          ${
+            transferNews.length
+              ? `
+            <div class="subsection-title" style="margin-top:0;">Transfer window watch (live RSS)</div>
+            <div class="move-list" style="margin-bottom:24px;">
+              ${transferNews
+                .map(
+                  (n) => `
+                <div class="move-card contract">
+                  <div class="move-meta">
+                    <span class="ticker-badge move">Transfer RSS</span>
+                    <span class="ticker-badge news">${escapeHtml(n.source || 'RSS')}</span>
+                    <span>${escapeHtml(n.display_date || '')}</span>
+                  </div>
+                  <div class="move-title">
+                    <a href="${escapeHtml(n.url)}" target="_blank" rel="noopener">${escapeHtml(n.headline)} &nearr;</a>
+                  </div>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          `
+              : ''
+          }
+
+          <div class="subsection-title" style="${transferNews.length ? '' : 'margin-top:0;'}">Latest Liverpool FC headlines</div>
           <div class="move-list">
             ${news
               .map(

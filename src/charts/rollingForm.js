@@ -20,12 +20,31 @@ export function renderRollingForm(container, { currentMatches, compareSeasonObj,
   const compGames = compareSeasonObj?.games || [];
 
   const rows = [
-    { label: seasonLabel, games: played.map((m, i) => ({ md: m.pl_game_number || i + 1, ppg: m.rolling_5_ppg, opp: m.opponent, res: m.result, score: `${m.gf}-${m.ga}` })) },
+    {
+      label: seasonLabel,
+      games: played.map((m, i) => ({
+        md: m.pl_game_number || i + 1,
+        ppg: m.rolling_5_ppg,
+        opp: m.opponent,
+        ha: m.home_away,
+        date: m.date,
+        res: m.result,
+        score: `${m.gf}-${m.ga}`,
+      })),
+    },
   ];
   if (compGames.length) {
     rows.push({
       label: compareSeasonObj.season,
-      games: compGames.map((g) => ({ md: g.matchday, ppg: g.rolling_5_ppg, opp: '', res: g.result, score: `${g.gf}-${g.ga}` })),
+      games: compGames.map((g) => ({
+        md: g.matchday,
+        ppg: g.rolling_5_ppg,
+        opp: g.opponent || '',
+        ha: g.home_away || '',
+        date: g.date || '',
+        res: g.result,
+        score: `${g.gf}-${g.ga}`,
+      })),
     });
   }
 
@@ -83,8 +102,12 @@ export function renderRollingForm(container, { currentMatches, compareSeasonObj,
       .style('cursor', 'pointer')
       .on('mousemove', (event, d) => {
         const lines = [`5-match rolling PPG: ${Number(d.ppg).toFixed(2)} / 3.00`];
-        if (d.opp) lines.push(`Match: ${d.res} ${d.score} vs ${d.opp}`);
-        else lines.push(`Result: ${d.res} (${d.score})`);
+        if (d.opp) {
+          const prep = d.ha === 'A' ? '@' : 'vs';
+          lines.push(`Match: ${d.res} ${d.score} ${prep} ${d.opp}${d.date ? ` (${d.date})` : ''}`);
+        } else {
+          lines.push(`Result: ${d.res} (${d.score})`);
+        }
         showTooltip(event, `${row.label} · Matchday ${d.md}`, lines);
       })
       .on('mouseleave', hideTooltip);

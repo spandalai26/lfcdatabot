@@ -331,62 +331,6 @@ def get_fallback_players() -> list[dict[str, Any]]:
 
 
 def get_fallback_transfers(season_year: int) -> list[dict[str, Any]]:
-    y0 = season_year
-    return [
-        {
-            "date": f"{y0}-08-29",
-            "type": "Signing",
-            "player": "Alexander Isak",
-            "detail": "Joined Liverpool FC on permanent transfer — added elite central finishing and pressing pace.",
-            "direction": "in",
-        },
-        {
-            "date": f"{y0}-07-23",
-            "type": "Signing",
-            "player": "Hugo Ekitike",
-            "detail": "Signed permanent deal to reinforce central attacking depth across PL & UCL.",
-            "direction": "in",
-        },
-        {
-            "date": f"{y0}-06-26",
-            "type": "Signing",
-            "player": "Milos Kerkez",
-            "detail": "Arrived at Anfield to strengthen left-back progression and overlapping width.",
-            "direction": "in",
-        },
-        {
-            "date": f"{y0}-06-20",
-            "type": "Signing",
-            "player": "Florian Wirtz",
-            "detail": "Marquee creative signing adding elite chance creation between the lines.",
-            "direction": "in",
-        },
-        {
-            "date": f"{y0}-06-01",
-            "type": "Signing",
-            "player": "Jeremie Frimpong",
-            "detail": "Signed to inject high-speed ball carrying and final-third threat on the right flank.",
-            "direction": "in",
-        },
-        {
-            "date": f"{y0}-06-01",
-            "type": "Signing",
-            "player": "Giorgi Mamardashvili",
-            "detail": "Completed pre-agreed move to join Liverpool's goalkeeping union.",
-            "direction": "in",
-        },
-        {
-            "date": f"{y0}-04-17",
-            "type": "Contract",
-            "player": "Virgil van Dijk",
-            "detail": "Club captain signed contract extension committing leadership at Anfield.",
-            "direction": "contract",
-        },
-        {
-            "date": f"{y0}-04-11",
-            "type": "Contract",
-            "player": "Mohamed Salah",
-            "detail": "Signed contract extension continuing his record-breaking Anfield career.",
-            "direction": "contract",
-        },
-    ]
+    """Fallback transfer list is intentionally empty; verified moves live in data/archive/lfc_transfers_YYYY_YY.json."""
+    _ = season_year
+    return []

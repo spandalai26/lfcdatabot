@@ -639,7 +639,9 @@ export async function renderDashboard(root) {
       <div class="section-header">
         <h2>Season projections and title odds</h2>
         <p>
-          Monte Carlo simulation (${fmtNum(projection.trials)} runs) modeling Liverpool's remaining ${projection.remaining_pl_matches} Premier League matches from current attack/defense strength.
+          Poisson Monte Carlo simulation (${fmtNum(projection.trials)} seeded trials) using
+          ${projection.model_meta?.uses_xg ? 'Opta xG/xGA (70%) + goals (30%)' : 'goals'}, continuous Empirical-Bayes shrinkage (${projection.model_meta?.prior_games || 14}-match prior),
+          and ${projection.model_meta?.uses_real_fixtures ? `the actual remaining ${projection.remaining_pl_matches} Premier League fixtures` : `remaining ${projection.remaining_pl_matches} Premier League matches`}.
           <a href="./data/projection.json" target="_blank" rel="noopener">Download JSON &rarr;</a>
         </p>
       </div>
@@ -653,8 +655,8 @@ export async function renderDashboard(root) {
           <div class="form-callout-val">${projection.top4_pct}%</div>
         </div>
         <div class="form-callout slate">
-          <div class="form-callout-label">Champions League Top 8 Odds</div>
-          <div class="form-callout-val">${projection.cl_top8_pct}%</div>
+          <div class="form-callout-label">${projection.cl_simulated ? `CL League Phase Top 8 (${projection.remaining_cl_matches} left)` : 'Premier League Top 5'}</div>
+          <div class="form-callout-val">${projection.cl_simulated && projection.cl_top8_pct !== null ? `${projection.cl_top8_pct}%` : `${projection.top5_ucl_pct}%`}</div>
         </div>
       </div>
       <div class="two-col">
@@ -730,8 +732,11 @@ export async function renderDashboard(root) {
     <!-- 7. Fan Support -->
     <section class="dashboard-section">
       <div class="section-header">
-        <h2>Fan support: Premier League home attendance</h2>
-        <p>Average league attendance across Premier League grounds with Anfield highlighted.</p>
+        <h2>Fan support: Premier League stadium benchmarks</h2>
+        <p>
+          <span class="pill pill-gray">Static reference · ${escapeHtml(attendance.benchmark_season || '2024-25 / 2025-26')}</span>
+          Historical average league attendance and stadium capacity across Premier League grounds with Anfield highlighted (not live matchday turnstile counts).
+        </p>
       </div>
       ${renderAttendanceTable(attendance)}
     </section>

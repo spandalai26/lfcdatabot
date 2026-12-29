@@ -161,7 +161,8 @@ export function renderCumulativeLine(
         const lines = [`${yLabel}: ${d[metric]} (${d.result} ${d.score} vs ${d.opponent})`];
         if (compAt) {
           const diff = d[metric] - compAt[metric];
-          lines.push(`${compared.season} at MD${d.matchday}: ${compAt[metric]} (${diff >= 0 ? '+' : ''}${diff})`);
+          const compOpp = compAt.opponent ? ` (${compAt.result} ${compAt.gf}-${compAt.ga} ${compAt.home_away === 'A' ? '@' : 'vs'} ${compAt.opponent})` : '';
+          lines.push(`${compared.season} at MD${d.matchday}: ${compAt[metric]} (${diff >= 0 ? '+' : ''}${diff})${compOpp}`);
         }
         showTooltip(event, `${seasonLabel} · Matchday ${d.matchday}`, lines);
       })

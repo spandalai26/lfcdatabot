@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-29T18:38:30Z",
+  "updated_at": "2026-12-29T22:06:47Z",
   "rss_live": true,
-  "count": 14,
+  "count": 15,
   "items": [
     {
       "kind": "status",
@@ -46,7 +46,8 @@
       "date": "2026-12-29",
       "display_date": "Dec 29",
       "headline": "Konate on Liverpool exit and wanting to become best in the world",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c9vggeynkmn2o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/sport/football/articles/c9vggeynkmn2o?at_medium=RSS&at_campaign=rss",
+      "is_transfer": true
     },
     {
       "kind": "news",
@@ -55,7 +56,8 @@
       "date": "2026-12-28",
       "display_date": "Dec 28",
       "headline": "Sutton's predictions v superstar DJ Paul Oakenfold",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c6700jl72718o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/sport/football/articles/c6700jl72718o?at_medium=RSS&at_campaign=rss",
+      "is_transfer": false
     },
     {
       "kind": "news",
@@ -64,7 +66,8 @@
       "date": "2026-12-28",
       "display_date": "Dec 28",
       "headline": "Note to self: NEVER touch Szoboszlai's hair",
-      "url": "https://www.bbc.co.uk/sport/videos/cm788wp33l9lo?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/sport/videos/cm788wp33l9lo?at_medium=RSS&at_campaign=rss",
+      "is_transfer": false
     },
     {
       "kind": "news",
@@ -73,7 +76,8 @@
       "date": "2026-12-26",
       "display_date": "Dec 26",
       "headline": "Gomez incident leaves Liverpool fan frustrated and confused",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cj2005vl6n1do?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/sport/football/videos/cj2005vl6n1do?at_medium=RSS&at_campaign=rss",
+      "is_transfer": true
     },
     {
       "kind": "news",
@@ -82,7 +86,18 @@
       "date": "2026-12-26",
       "display_date": "Dec 26",
       "headline": "I was fouled and didn't ask for treatment - Gomez",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cqr77vdypyx1o?at_medium=RSS&at_campaign=rss"
+      "url": "https://www.bbc.co.uk/sport/football/videos/cqr77vdypyx1o?at_medium=RSS&at_campaign=rss",
+      "is_transfer": false
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-26",
+      "display_date": "Dec 26",
+      "headline": "Referee made 'lot of mistakes in a row' - Liverpool angry at Hull goal",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cxj00r620qvjo?at_medium=RSS&at_campaign=rss",
+      "is_transfer": false
     },
     {
       "kind": "news",
@@ -91,7 +106,8 @@
       "date": "2026-12-29",
       "display_date": "Dec 29",
       "headline": "Premier League news: Pochettino ‘trying to avoid’ the table, Iraola wants better finishing",
-      "url": "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing"
+      "url": "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing",
+      "is_transfer": false
     },
     {
       "kind": "news",
@@ -100,42 +116,43 @@
       "date": "2026-12-26",
       "display_date": "Dec 26",
       "headline": "Hull City 1-1 Liverpool: Premier League – as it happened",
-      "url": "https://www.theguardian.com/football/live/2026/dec/26/hull-city-v-liverpool-premier-league-live"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-26",
-      "display_date": "Dec 26",
-      "headline": "Liverpool’s Iraola left fuming as Egan earns Hull point with controversial goal",
-      "url": "https://www.theguardian.com/football/2026/dec/26/hull-liverpool-premier-league-match-report"
+      "url": "https://www.theguardian.com/football/live/2026/dec/26/hull-city-v-liverpool-premier-league-live",
+      "is_transfer": false
     },
     {
       "kind": "move",
       "badge": "Signing",
-      "source": "Club Move",
-      "date": "2026-08-29",
-      "display_date": "08-29",
-      "headline": "Alexander Isak — Joined Liverpool FC on permanent transfer — added elite central finishing and pressing pace.",
+      "source": "Summer 2026",
+      "date": "2026-08-31",
+      "display_date": "08-31",
+      "headline": "Bradley Barcola — Joined Liverpool FC permanently from PSG on a five-year contract.",
       "url": "#/moves"
     },
     {
       "kind": "move",
-      "badge": "Signing",
-      "source": "Club Move",
-      "date": "2026-07-23",
-      "display_date": "07-23",
-      "headline": "Hugo Ekitike — Signed permanent deal to reinforce central attacking depth across PL & UCL.",
+      "badge": "Loan In",
+      "source": "Summer 2026",
+      "date": "2026-08-28",
+      "display_date": "08-28",
+      "headline": "Ronald Araújo — Arrived from Barcelona on a season-long loan with an option to buy.",
       "url": "#/moves"
     },
     {
       "kind": "move",
-      "badge": "Signing",
-      "source": "Club Move",
-      "date": "2026-06-26",
-      "display_date": "06-26",
-      "headline": "Milos Kerkez — Arrived at Anfield to strengthen left-back progression and overlapping width.",
+      "badge": "Loan Out",
+      "source": "Live FPL",
+      "date": "2026-08-26",
+      "display_date": "08-26",
+      "headline": "Calvin Ramsay — Has joined St Mirren on loan for the rest of the season",
+      "url": "#/moves"
+    },
+    {
+      "kind": "move",
+      "badge": "Loan Out",
+      "source": "Summer 2026",
+      "date": "2026-08-25",
+      "display_date": "08-25",
+      "headline": "Harvey Elliott — Joined Valencia on a season-long loan for the 2026-27 campaign.",
       "url": "#/moves"
     }
   ]

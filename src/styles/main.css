@@ -921,6 +921,9 @@ a:hover {
 .move-card.contract {
   border-left-color: var(--lfc-teal);
 }
+.move-card.out {
+  border-left-color: var(--lfc-slate);
+}
 .move-card.status {
   border-left-color: var(--lfc-gold);
 }

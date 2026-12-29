@@ -376,10 +376,24 @@ def _build_attendance(pl_standings: list[dict[str, Any]]) -> dict[str, Any]:
     for idx, r in enumerate(rows, start=1):
         r["rank"] = idx
     return {
-        "updated_at": utc_now_iso(),
-        "note": "Premier League average home attendance and stadium capacity benchmarks (Anfield Road Stand expansion: 61,276).",
+        "is_static_reference": True,
+        "benchmark_season": "2024-25 / 2025-26 stadium reference",
+        "note": (
+            "Static reference table — historical average home attendance and stadium capacities "
+            "(Anfield Road Stand expansion: 61,276). Not live 2026-27 matchday turnstile counts."
+        ),
         "clubs": rows,
     }
+
+
+def _write_json_if_changed(path, payload: dict[str, Any]) -> None:
+    import json as _json
+
+    text = _json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
 
 
 def _compute_form_from_fd_matches(raw_matches: list[dict[str, Any]]) -> dict[str, str]:
@@ -599,7 +613,7 @@ def run() -> dict[str, Any]:
             "next_10": upcoming_all[:10],
         },
     )
-    write_json(PUBLIC_DATA_DIR / "attendance.json", _build_attendance(pl_standings))
+    _write_json_if_changed(PUBLIC_DATA_DIR / "attendance.json", _build_attendance(pl_standings))
 
     print(
         f"[03_build_standings_and_matches] PL ({pl_source}): {len(pl_standings)} clubs | "
