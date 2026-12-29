@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T22:51:42Z",
+  "generated_at": "2026-12-29T23:07:40Z",
   "season": "2026-27",
   "phase": {
     "phase": "regular_season",
@@ -110,15 +110,15 @@
       "path": "./data/news_ticker.json",
       "filename": "news_ticker.json",
       "description": "Latest RSS news & squad updates for marquee",
-      "bytes": 5408,
-      "hash": "057f59bbea"
+      "bytes": 5379,
+      "hash": "4bcdcb5413"
     },
     "transfers": {
       "path": "./data/transfers.json",
       "filename": "transfers.json",
       "description": "Club signings, contracts, availability & LFC news",
-      "bytes": 12187,
-      "hash": "437fe9382b"
+      "bytes": 12158,
+      "hash": "04af4a3002"
     }
   }
 }

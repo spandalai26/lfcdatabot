@@ -78,15 +78,17 @@ def run() -> dict[str, Any]:
         gap_label = "Points back"
         gap_sub = f"Behind {leader['team']} ({leader['points']} pts)"
 
-    # Clean sheets & xG metrics from PL matches
+    # Clean sheets & xG metrics from PL matches that have verified Opta xG (never count null as 0)
     clean_sheets = sum(1 for m in pl_played_matches if m.get("ga") == 0)
-    total_xg = round(sum(float(m.get("xg") or 0) for m in pl_played_matches), 1)
-    total_xga = round(sum(float(m.get("xga") or 0) for m in pl_played_matches), 1)
+    xg_matches = [m for m in pl_played_matches if m.get("xg") is not None and m.get("xga") is not None]
+    xg_n = max(1, len(xg_matches))
+    total_xg = round(sum(float(m["xg"]) for m in xg_matches), 1)
+    total_xga = round(sum(float(m["xga"]) for m in xg_matches), 1)
     xg_diff = round(total_xg - total_xga, 1)
     gf_per_game = round(lfc_pl["gf"] / pl_n, 2)
     ga_per_game = round(lfc_pl["ga"] / pl_n, 2)
-    xg_per_game = round(total_xg / pl_n, 2)
-    xga_per_game = round(total_xga / pl_n, 2)
+    xg_per_game = round(total_xg / xg_n, 2)
+    xga_per_game = round(total_xga / xg_n, 2)
     win_pct = round((lfc_pl["won"] / pl_n) * 100)
     clean_sheet_pct = round((clean_sheets / pl_n) * 100)
     home_matches = [m for m in pl_played_matches if m["home_away"] == "H"]
@@ -104,8 +106,8 @@ def run() -> dict[str, Any]:
     top_creator = max(players, key=lambda p: (p["assists"], p["xa"]), default=None)
 
     # Trend arrow direction: compare latest 5-match PL xGD block against the preceding 5-match block
-    last5_pl = pl_played_matches[-5:]
-    prev5_pl = pl_played_matches[-10:-5]
+    last5_pl = xg_matches[-5:]
+    prev5_pl = xg_matches[-10:-5]
     rolling_5_xg = round(sum(float(m.get("xg") or 0.0) for m in last5_pl), 2)
     rolling_5_xga = round(sum(float(m.get("xga") or 0.0) for m in last5_pl), 2)
     rolling_5_xgd = round(rolling_5_xg - rolling_5_xga, 2)

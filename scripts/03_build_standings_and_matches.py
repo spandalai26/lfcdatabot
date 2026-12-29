@@ -14,6 +14,7 @@ from collections import defaultdict
 from typing import Any
 
 from config import (
+    ARCHIVE_DIR,
     LFC_FOOTBALL_DATA_ID,
     PL_STADIUMS,
     PUBLIC_DATA_DIR,
@@ -337,8 +338,59 @@ def _extract_matches_from_fd(fd_raw: dict[str, Any], comp_filter: set[str]) -> l
     return matches
 
 
+def _load_match_xg_archive(season_label: str, fpl_raw: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Load immutable per-match Opta xG archive from disk (works even during an FPL outage)."""
+    slug = season_label.replace("-", "_")
+    archive = read_json(ARCHIVE_DIR / f"fpl_match_xg_{slug}.json", {}) or {}
+    archived = dict(archive.get("fixtures") or {})
+    if fpl_raw.get("match_xg"):
+        archived.update(fpl_raw["match_xg"])
+    return archived
+
+
+def _attach_archived_xg(
+    pl_matches: list[dict[str, Any]],
+    match_xg_archive: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Attach exact archived Opta (xG, xGA) to Liverpool PL matches by (opponent, home_away) or date.
+
+    Guarantees real archived Opta xG (e.g. Hull 2.91-1.56) is used even when FPL is down
+    and match results come from Football-Data.org.
+    """
+    by_opp_ha: dict[tuple[str, str], tuple[float, float]] = {}
+    by_date_opp: dict[tuple[str, str], tuple[float, float]] = {}
+
+    for rec in match_xg_archive.values():
+        th = normalize_team_name(rec.get("team_h", ""))
+        ta = normalize_team_name(rec.get("team_a", ""))
+        dt = (rec.get("kickoff_time") or "")[:10]
+        if th == "Liverpool":
+            pair = (round(float(rec.get("xg_h") or 0.0), 2), round(float(rec.get("xga_h") or 0.0), 2))
+            by_opp_ha[(ta, "H")] = pair
+            if dt:
+                by_date_opp[(dt, ta)] = pair
+        elif ta == "Liverpool":
+            pair = (round(float(rec.get("xg_a") or 0.0), 2), round(float(rec.get("xga_a") or 0.0), 2))
+            by_opp_ha[(th, "A")] = pair
+            if dt:
+                by_date_opp[(dt, th)] = pair
+
+    for m in pl_matches:
+        if m.get("competition_code") != "PL" or m.get("status") != "FINISHED":
+            continue
+        if m.get("xg") is not None and m.get("xga") is not None:
+            continue
+        opp = normalize_team_name(m.get("opponent", ""))
+        ha = m.get("home_away", "")
+        dt = (m.get("date") or "")[:10]
+        pair = by_date_opp.get((dt, opp)) or by_opp_ha.get((opp, ha))
+        if pair:
+            m["xg"], m["xga"] = pair
+    return pl_matches
+
+
 def _annotate_pl_cumulative(matches: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Add cumulative PL points, goals, GD, xG, xGA, and 5-match rolling PPG."""
+    """Add cumulative PL points, goals, GD, real Opta xG/xGA (never fabricated), and 5-match rolling PPG."""
     cum_pts = 0
     cum_gf = 0
     cum_ga = 0
@@ -354,26 +406,35 @@ def _annotate_pl_cumulative(matches: list[dict[str, Any]]) -> list[dict[str, Any
         pts = int(m["points"] or 0)
         gf = int(m["gf"] or 0)
         ga = int(m["ga"] or 0)
-        xg = float(m["xg"]) if m.get("xg") is not None else round(gf * 0.85 + 0.35, 2)
-        xga = float(m["xga"]) if m.get("xga") is not None else round(ga * 0.85 + 0.3, 2)
+        has_real_xg = m.get("xg") is not None and m.get("xga") is not None
 
         cum_pts += pts
         cum_gf += gf
         cum_ga += ga
-        cum_xg = round(cum_xg + xg, 2)
-        cum_xga = round(cum_xga + xga, 2)
+        if has_real_xg:
+            xg = round(float(m["xg"]), 2)
+            xga = round(float(m["xga"]), 2)
+            cum_xg = round(cum_xg + xg, 2)
+            cum_xga = round(cum_xga + xga, 2)
+            m["xg"] = xg
+            m["xga"] = xga
+            m["cum_xg"] = cum_xg
+            m["cum_xga"] = cum_xga
+        else:
+            # Never fabricate xG from goals if Opta match xG is unavailable
+            m["xg"] = None
+            m["xga"] = None
+            m["cum_xg"] = cum_xg if cum_xg > 0 else None
+            m["cum_xga"] = cum_xga if cum_xga > 0 else None
+
         recent_pts.append(pts)
         win5 = recent_pts[-5:]
 
         m["pl_game_number"] = pl_game_num
-        m["xg"] = round(xg, 2)
-        m["xga"] = round(xga, 2)
         m["cum_points"] = cum_pts
         m["cum_gf"] = cum_gf
         m["cum_ga"] = cum_ga
         m["cum_gd"] = cum_gf - cum_ga
-        m["cum_xg"] = cum_xg
-        m["cum_xga"] = cum_xga
         m["rolling_5_ppg"] = round(sum(win5) / len(win5), 2)
         m["rolling_5_pct"] = round(sum(win5) / (3 * len(win5)), 3)
     return matches
@@ -575,6 +636,21 @@ def run() -> dict[str, Any]:
         pl_matches = [m for m in fallback_all if m["competition_code"] == "PL"]
         if not cl_matches:
             cl_matches = [m for m in fallback_all if m["competition_code"] == "CL"]
+
+    # Attach real archived Opta xG/xGA to PL matches (works even during an FPL outage!)
+    match_xg_archive = _load_match_xg_archive(season_label, fpl_raw)
+    pl_matches = _attach_archived_xg(pl_matches, match_xg_archive)
+
+    # Also preserve table_position from previous matches.json if FPL was unavailable
+    if not fpl_live and existing_matches.get("matches"):
+        prev_pos = {
+            (m.get("date"), normalize_team_name(m.get("opponent", ""))): m.get("table_position")
+            for m in existing_matches["matches"]
+            if m.get("competition_code") == "PL" and m.get("table_position") is not None
+        }
+        for m in pl_matches:
+            if m.get("table_position") is None:
+                m["table_position"] = prev_pos.get((m.get("date"), normalize_team_name(m.get("opponent", ""))))
 
     # Backfill missing Form strings (Football-Data.org sometimes omits 'form' on standings)
     if fpl_live:

@@ -3,21 +3,21 @@
   "window_notes": "Verified Liverpool FC 2026-27 ins, outs, and loans (Summer 2026 window; January 2027 arrivals & departures auto-detected via live FPL/ESPN squad diffing).",
   "transfers": [
     {
-      "date": "2026-08-31",
+      "date": "2026-09-01",
       "window": "Summer 2026",
       "type": "Signing",
-      "player": "Bradley Barcola",
-      "club": "Paris Saint-Germain",
-      "detail": "Joined Liverpool FC permanently from PSG on a five-year contract.",
+      "player": "Lucca Brughmans",
+      "club": "Genk",
+      "detail": "Signed from Genk and loaned back to the Belgian club for 2026-27.",
       "direction": "in"
     },
     {
       "date": "2026-08-31",
       "window": "Summer 2026",
       "type": "Signing",
-      "player": "Lucca Brughmans",
-      "club": "Genk",
-      "detail": "Signed from Genk on Deadline Day and loaned back to the Belgian club for 2026-27.",
+      "player": "Bradley Barcola",
+      "club": "Paris Saint-Germain",
+      "detail": "Joined Liverpool FC permanently from PSG on a five-year contract.",
       "direction": "in"
     },
     {

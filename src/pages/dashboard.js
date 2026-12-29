@@ -723,6 +723,7 @@ export async function renderDashboard(root) {
         <h2>Player attacking leaders and recent form</h2>
         <p>Top 10 Liverpool outfield attackers by goal involvement, plus rolling match-by-match expected goal involvement (xGI).</p>
       </div>
+      ${renderStaleBanner(atkData.stale, atkData.stale_since, 'FPL Opta player stats unavailable — showing last verified snapshot')}
       ${renderAttackingTables(atkData.players)}
 
       <div class="chart-block">
@@ -731,6 +732,7 @@ export async function renderDashboard(root) {
           Rolling 3-match xGI trend per regular contributor. Dashed line shows Premier League starter benchmark (${xgiFormData.benchmark_xgi} xGI).
           <span class="pill pill-red">▲ Rising</span> vs. <span class="pill pill-slate">▼ Cooling</span>.
         </p>
+        ${renderStaleBanner(xgiFormData.stale, xgiFormData.stale_since, 'FPL rolling form feed unavailable')}
         <div id="chart-sparklines"></div>
       </div>
     </section>
@@ -742,6 +744,7 @@ export async function renderDashboard(root) {
         <p>Defensive solidity, clean sheet volume, goalkeeper saves, and bonus-point system (BPS) impact.</p>
       </div>
       ${renderKpiGrid(summary.defending_kpis)}
+      ${renderStaleBanner(defData.stale, defData.stale_since, 'FPL Opta player stats unavailable — showing last verified snapshot')}
       ${renderDefendingTables(defData.players)}
     </section>
 

@@ -20,6 +20,11 @@ export async function renderSquad(root) {
         <h1>Liverpool FC Squad (${escapeHtml(squadData.season || '')})</h1>
         <p>First-team squad statistics, Opta-backed expected goals/assists, and live availability status. Source: ${escapeHtml(squadData.source || '')}.</p>
       </div>
+      ${
+        squadData.stale
+          ? `<div class="info-box" style="margin:0 0 14px;padding:10px 14px;border-left:3px solid #d99b00;background:#fef9e7;font-size:0.84rem;color:#78350f;"><strong>Stale data${squadData.stale_since ? ` since ${escapeHtml(squadData.stale_since.replace('T', ' ').replace('Z', ' UTC'))}` : ''}</strong> — FPL player feed unavailable; showing last verified squad snapshot.</div>`
+          : ''
+      }
 
       <div class="filter-bar">
         <div class="tab-bar" id="pos-filters">

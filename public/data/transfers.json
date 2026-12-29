@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-29T22:51:24Z",
-  "rss_updated_at": "2026-12-29T22:51:24Z",
+  "updated_at": "2026-12-29T23:07:28Z",
+  "rss_updated_at": "2026-12-29T23:07:27Z",
   "rss_stale": false,
   "rss_stale_since": null,
   "availability": [
@@ -116,21 +116,21 @@
   ],
   "transfers": [
     {
-      "date": "2026-08-31",
+      "date": "2026-09-01",
       "window": "Summer 2026",
       "type": "Signing",
-      "player": "Bradley Barcola",
-      "club": "Paris Saint-Germain",
-      "detail": "Joined Liverpool FC permanently from PSG on a five-year contract.",
+      "player": "Lucca Brughmans",
+      "club": "Genk",
+      "detail": "Signed from Genk and loaned back to the Belgian club for 2026-27.",
       "direction": "in"
     },
     {
       "date": "2026-08-31",
       "window": "Summer 2026",
       "type": "Signing",
-      "player": "Lucca Brughmans",
-      "club": "Genk",
-      "detail": "Signed from Genk on Deadline Day and loaned back to the Belgian club for 2026-27.",
+      "player": "Bradley Barcola",
+      "club": "Paris Saint-Germain",
+      "detail": "Joined Liverpool FC permanently from PSG on a five-year contract.",
       "direction": "in"
     },
     {
@@ -312,7 +312,7 @@
       "source": "The Guardian",
       "date": "2026-12-29",
       "display_date": "Dec 29",
-      "headline": "Premier League news: Pochettino ‘trying to avoid’ the table, Iraola wants better finishing",
+      "headline": "Premier League news: Arteta keen to play Dowman more, Pochettino avoids the table",
       "url": "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing",
       "is_transfer": false
     },

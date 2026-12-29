@@ -111,5 +111,15 @@
     "wataru endo",
     "wellity lucky",
     "will wright"
+  ],
+  "loaned_out_fpl_ids": [
+    353,
+    365,
+    383
+  ],
+  "loaned_out_names": [
+    "armin pecsi",
+    "calvin ramsay",
+    "harvey elliott"
   ]
 }

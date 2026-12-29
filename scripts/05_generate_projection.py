@@ -15,7 +15,7 @@ import random
 from collections import Counter
 from typing import Any
 
-from config import PUBLIC_DATA_DIR, RAW_DIR, normalize_team_name, read_json, utc_now_iso, write_json
+from config import ARCHIVE_DIR, PUBLIC_DATA_DIR, RAW_DIR, normalize_team_name, read_json, utc_now_iso, write_json
 
 TRIALS = 3000
 SEED = 20261892  # Deterministic seed (LFC founded 1892)
@@ -269,11 +269,38 @@ def run() -> dict[str, Any]:
     lfc_row = next((r for r in standings if r.get("is_lfc")), standings[0])
     remaining = max(0, 38 - lfc_row["played"])
 
+    existing_proj = read_json(PUBLIC_DATA_DIR / "projection.json", {}) or {}
+    fpl_available = bool(fpl_raw.get("live")) and not bool(fpl_raw.get("fetch_failed"))
+
+    # If FPL is down (no live fixtures or live team xG) and we have a verified prior projection,
+    # NEVER downgrade to a goals-only / random-opponent model or mark it fresh!
+    if (not fpl_available or pl_data.get("stale")) and remaining > 0 and existing_proj.get("contenders"):
+        reason = (
+            "FPL fixture/xG feed unavailable — preserving last verified projection"
+            if not fpl_available
+            else "Premier League standings stale — preserving last verified projection"
+        )
+        existing_proj["stale"] = True
+        existing_proj["stale_since"] = existing_proj.get("stale_since") or existing_proj.get("updated_at")
+        existing_proj["stale_reason"] = reason
+        write_json(PUBLIC_DATA_DIR / "projection.json", existing_proj)
+        print(f"[05_generate_projection] SKIPPED update — {reason} (stale since {existing_proj['stale_since']})")
+        return existing_proj
+
     ratings, avg_gpg, uses_xg = _build_pl_ratings(standings, fpl_raw)
-    rem_pl_fixtures = _extract_remaining_pl_fixtures(fpl_raw, valid_teams)
+    rem_pl_fixtures = _extract_remaining_pl_fixtures(fpl_raw, valid_teams) if fpl_available else []
     uses_real_fixtures = bool(rem_pl_fixtures) and remaining > 0
 
-    existing_proj = read_json(PUBLIC_DATA_DIR / "projection.json", {}) or {}
+    # Also refuse to downgrade to random-opponent or non-xG fallback when a verified real-fixture projection exists
+    if remaining > 0 and (not uses_real_fixtures or not uses_xg) and existing_proj.get("model_meta", {}).get("uses_real_fixtures"):
+        reason = "Incomplete FPL fixtures or Opta xG — preserving last verified projection"
+        existing_proj["stale"] = True
+        existing_proj["stale_since"] = existing_proj.get("stale_since") or existing_proj.get("updated_at")
+        existing_proj["stale_reason"] = reason
+        write_json(PUBLIC_DATA_DIR / "projection.json", existing_proj)
+        print(f"[05_generate_projection] SKIPPED update — {reason}")
+        return existing_proj
+
     schedule_verified = False
 
     # Hard invariant: played + remaining MUST equal 38 for every club.
