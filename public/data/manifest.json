@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-29T22:47:38Z",
+  "generated_at": "2026-12-29T22:51:42Z",
   "season": "2026-27",
   "phase": {
     "phase": "regular_season",
     "label": "Regular season",
     "pl_matches_played": 17,
     "cl_active": true,
-    "detected_at": "2026-12-29T22:47:38Z"
+    "detected_at": "2026-12-29T22:51:40Z"
   },
   "sources": {
     "premier_league": "Football-Data.org v4",
@@ -19,8 +19,8 @@
       "path": "./data/summary.json",
       "filename": "summary.json",
       "description": "Hero summary, dateline, and KPI cards",
-      "bytes": 4926,
-      "hash": "dab9ff9c93"
+      "bytes": 4988,
+      "hash": "78832fe781"
     },
     "pl_standings": {
       "path": "./data/pl_standings.json",
@@ -54,8 +54,8 @@
       "path": "./data/historical_seasons.json",
       "filename": "historical_seasons.json",
       "description": "Premier League era (1995-96 to 2024-25) trajectories",
-      "bytes": 498743,
-      "hash": "e4c146732d"
+      "bytes": 519532,
+      "hash": "576030984a"
     },
     "player_attacking": {
       "path": "./data/player_attacking.json",
@@ -96,29 +96,29 @@
       "path": "./data/attendance.json",
       "filename": "attendance.json",
       "description": "Premier League home attendance & capacity comparison",
-      "bytes": 4204,
-      "hash": "311d59274a"
+      "bytes": 4391,
+      "hash": "527fe6922a"
     },
     "projection": {
       "path": "./data/projection.json",
       "filename": "projection.json",
       "description": "Monte Carlo season points & title/top-4 odds",
-      "bytes": 2730,
-      "hash": "9dd6156ea4"
+      "bytes": 2732,
+      "hash": "98ee2e6e6b"
     },
     "news_ticker": {
       "path": "./data/news_ticker.json",
       "filename": "news_ticker.json",
       "description": "Latest RSS news & squad updates for marquee",
-      "bytes": 5407,
-      "hash": "935c5f7899"
+      "bytes": 5408,
+      "hash": "057f59bbea"
     },
     "transfers": {
       "path": "./data/transfers.json",
       "filename": "transfers.json",
       "description": "Club signings, contracts, availability & LFC news",
-      "bytes": 12554,
-      "hash": "e7cf1b51bd"
+      "bytes": 12187,
+      "hash": "437fe9382b"
     }
   }
 }

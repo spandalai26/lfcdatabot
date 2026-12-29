@@ -563,7 +563,7 @@ export async function renderDashboard(root) {
         }
         ${
           summary.rolling_5_xgd !== undefined
-            ? `<span class="strip-chip" title="${escapeHtml(summary.trend_basis || '')}">5-match xGD: <strong style="color:${summary.rolling_5_xgd >= 0 ? '#15803d' : '#b91c1c'};">${fmtSigned(summary.rolling_5_xgd, 2)}</strong></span>`
+            ? `<span class="strip-chip" title="${escapeHtml(summary.trend_basis || '')}">5-match xGD: <strong style="color:${summary.trend === 'up' ? '#15803d' : '#b91c1c'};">${fmtSigned(summary.rolling_5_xgd, 2)}${summary.rolling_5_xgd_delta != null ? ` (${summary.rolling_5_xgd_delta >= 0 ? '▲' : '▼'} ${fmtSigned(summary.rolling_5_xgd_delta, 2)} vs prior 5)` : ''}</strong></span>`
             : ''
         }
       </div>

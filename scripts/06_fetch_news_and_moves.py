@@ -46,21 +46,15 @@ LFC_NEWS_KEYWORDS = (
     "reds",
 )
 
-TRANSFER_KEYWORDS = (
-    "transfer",
-    "sign",
-    "signing",
-    "signed",
-    "loan",
-    "deal",
-    "bid",
-    "target",
-    "window",
-    "january",
-    "contract",
-    "move",
-    "exit",
-    "leave",
+TRANSFER_PATTERN = re.compile(
+    r"\b("
+    r"transfers?|signings?|signed|signs|sign\s+for|loans?|loaned|"
+    r"contracts?|contract\s+extension|free\s+agent|release\s+clause|"
+    r"transfer\s+window|january\s+window|summer\s+window|deadline\s+day|"
+    r"bids?\s+for|offers?\s+for|linked\s+with|exits?|departures?|"
+    r"joined|joins|permanent\s+deal|transfer\s+target"
+    r")\b",
+    re.IGNORECASE,
 )
 
 POS_MAP = {1: "GKP", 2: "DEF", 3: "MID", 4: "FWD"}
@@ -109,7 +103,7 @@ def _parse_rss(xml_text: str, source_name: str, require_lfc_keyword: bool = Fals
                 "display_date": display_date or "Latest",
                 "headline": title,
                 "url": link,
-                "is_transfer": any(k in title.lower() for k in TRANSFER_KEYWORDS),
+                "is_transfer": bool(TRANSFER_PATTERN.search(title)),
             }
         )
     return items
@@ -348,7 +342,7 @@ def run(offline: bool = False) -> dict[str, Any]:
             print("[06_fetch_news_and_moves] RSS unavailable and no cached headlines exist — publishing empty news list")
 
     transfers = _load_season_transfers(season_label, fpl_raw, espn_raw)
-    transfer_news = [item for item in rss_items if item.get("is_transfer")][:6]
+    transfer_news = [item for item in rss_items if TRANSFER_PATTERN.search(item.get("headline", ""))][:6]
     transfer_ticker = [
         {
             "kind": "move",

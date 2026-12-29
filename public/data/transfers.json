@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-29T22:47:38Z",
-  "rss_updated_at": "2026-12-29T22:47:38Z",
+  "updated_at": "2026-12-29T22:51:24Z",
+  "rss_updated_at": "2026-12-29T22:51:24Z",
   "rss_stale": false,
   "rss_stale_since": null,
   "availability": [
@@ -243,16 +243,6 @@
       "headline": "Konate on Liverpool exit and wanting to become best in the world",
       "url": "https://www.bbc.co.uk/sport/football/articles/c9vggeynkmn2o?at_medium=RSS&at_campaign=rss",
       "is_transfer": true
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-26",
-      "display_date": "Dec 26",
-      "headline": "Gomez incident leaves Liverpool fan frustrated and confused",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cj2005vl6n1do?at_medium=RSS&at_campaign=rss",
-      "is_transfer": true
     }
   ],
   "news": [
@@ -294,7 +284,7 @@
       "display_date": "Dec 26",
       "headline": "Gomez incident leaves Liverpool fan frustrated and confused",
       "url": "https://www.bbc.co.uk/sport/football/videos/cj2005vl6n1do?at_medium=RSS&at_campaign=rss",
-      "is_transfer": true
+      "is_transfer": false
     },
     {
       "kind": "news",

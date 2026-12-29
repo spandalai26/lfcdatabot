@@ -39,19 +39,42 @@ export function renderPositionChart(container, plMatches) {
   // Shaded Top 4 Champions League qualification zone
   g.append('rect')
     .attr('x', 0)
-    .attr('y', y(1) - 6)
+    .attr('y', y(1) - 4)
     .attr('width', innerW)
-    .attr('height', Math.max(0, y(4.5) - (y(1) - 6)))
-    .attr('fill', 'rgba(0, 178, 169, 0.08)');
+    .attr('height', Math.max(0, y(4.5) - (y(1) - 4)))
+    .attr('fill', 'rgba(0, 178, 169, 0.09)');
+
+  // Subtle dashed Top 4 cutoff line
+  g.append('line')
+    .attr('x1', 0)
+    .attr('x2', innerW)
+    .attr('y1', y(4.5))
+    .attr('y2', y(4.5))
+    .attr('stroke', '#00b2a9')
+    .attr('stroke-width', 1)
+    .attr('stroke-dasharray', '4,3')
+    .attr('opacity', 0.65);
+
+  // Place zone legend cleanly in top margin so the rank line never crosses over it
+  const legendLabel = 'UCL TOP 4 ZONE';
+  g.append('rect')
+    .attr('x', innerW - (isCompact ? 104 : 108))
+    .attr('y', -14)
+    .attr('width', 10)
+    .attr('height', 8)
+    .attr('rx', 1.5)
+    .attr('fill', 'rgba(0, 178, 169, 0.35)')
+    .attr('stroke', '#00b2a9')
+    .attr('stroke-width', 0.8);
 
   g.append('text')
-    .attr('x', innerW - 6)
-    .attr('y', y(4.2))
+    .attr('x', innerW)
+    .attr('y', -7)
     .attr('text-anchor', 'end')
-    .attr('font-size', '10px')
+    .attr('font-size', isCompact ? '10.5px' : '10px')
     .attr('font-weight', '700')
     .attr('fill', '#00857e')
-    .text('UCL TOP 4 ZONE');
+    .text(legendLabel);
 
   const yTicks = [1, 2, 4, 6, 8, 10, 15, 20].filter((t) => t <= Math.min(20, maxRank));
   g.append('g')

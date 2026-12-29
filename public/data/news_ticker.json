@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T22:47:38Z",
+  "updated_at": "2026-12-29T22:51:24Z",
   "rss_live": true,
   "rss_stale": false,
   "rss_stale_since": null,
@@ -79,7 +79,7 @@
       "display_date": "Dec 26",
       "headline": "Gomez incident leaves Liverpool fan frustrated and confused",
       "url": "https://www.bbc.co.uk/sport/football/videos/cj2005vl6n1do?at_medium=RSS&at_campaign=rss",
-      "is_transfer": true
+      "is_transfer": false
     },
     {
       "kind": "news",
