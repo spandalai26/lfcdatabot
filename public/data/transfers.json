@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T06:07:04Z",
+  "updated_at": "2026-12-29T14:37:13Z",
   "availability": [
     {
       "kind": "status",
@@ -22,7 +22,7 @@
       "player": "Virgil van Dijk",
       "position": "DEF",
       "status": "Doubtful",
-      "headline": "Virgil van Dijk (DEF): Knee injury - 25% chance of playing",
+      "headline": "Virgil van Dijk (DEF): Knee injury - 50% chance of playing",
       "url": "#/moves"
     },
     {
@@ -173,6 +173,15 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
+      "date": "2026-12-29",
+      "display_date": "Dec 29",
+      "headline": "Konate on Liverpool exit and wanting to become best in the world",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c9vggeynkmn2o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
       "date": "2026-12-28",
       "display_date": "Dec 28",
       "headline": "Sutton's predictions v superstar DJ Paul Oakenfold",
@@ -191,15 +200,6 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
-      "date": "2026-12-28",
-      "display_date": "Dec 28",
-      "headline": "McNulty's Premier League half-term report: How have teams fared so far?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c64gg9rz24pxo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
       "date": "2026-12-26",
       "display_date": "Dec 26",
       "headline": "Gomez incident leaves Liverpool fan frustrated and confused",
@@ -213,6 +213,15 @@
       "display_date": "Dec 26",
       "headline": "I was fouled and didn't ask for treatment - Gomez",
       "url": "https://www.bbc.co.uk/sport/football/videos/cqr77vdypyx1o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-12-29",
+      "display_date": "Dec 29",
+      "headline": "Premier League news: Pochettino ‘trying to avoid’ the table, Iraola wants better finishing",
+      "url": "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing"
     },
     {
       "kind": "news",
@@ -249,15 +258,6 @@
       "display_date": "Dec 25",
       "headline": "‘That’s why we’re everyone’s second team’: Premier League fans assess the season so far",
       "url": "https://www.theguardian.com/football/2026/dec/25/thats-why-were-everyones-second-team-premier-league-fans-assess-the-season-so-far"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-23",
-      "display_date": "Dec 23",
-      "headline": "Premier League news: Iraola dismisses Ngumoha Bayern links; Arteta wary of rushing Saka",
-      "url": "https://www.theguardian.com/football/2026/dec/23/premier-league-news-mikel-arteta-arsenal-bukayo-saka-injury-return-date-sunderland-liverpool"
     }
   ]
 }

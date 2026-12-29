@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T06:07:04Z",
+  "updated_at": "2026-12-29T14:37:13Z",
   "rss_live": true,
   "count": 14,
   "items": [
@@ -24,7 +24,7 @@
       "player": "Virgil van Dijk",
       "position": "DEF",
       "status": "Doubtful",
-      "headline": "Virgil van Dijk (DEF): Knee injury - 25% chance of playing",
+      "headline": "Virgil van Dijk (DEF): Knee injury - 50% chance of playing",
       "url": "#/moves"
     },
     {
@@ -38,6 +38,15 @@
       "status": "Doubtful",
       "headline": "Bradley Barcola (MID): Unspecified injury - 75% chance of playing",
       "url": "#/moves"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-29",
+      "display_date": "Dec 29",
+      "headline": "Konate on Liverpool exit and wanting to become best in the world",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c9vggeynkmn2o?at_medium=RSS&at_campaign=rss"
     },
     {
       "kind": "news",
@@ -61,15 +70,6 @@
       "kind": "news",
       "badge": "News",
       "source": "BBC Sport",
-      "date": "2026-12-28",
-      "display_date": "Dec 28",
-      "headline": "McNulty's Premier League half-term report: How have teams fared so far?",
-      "url": "https://www.bbc.co.uk/sport/football/articles/c64gg9rz24pxo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
       "date": "2026-12-26",
       "display_date": "Dec 26",
       "headline": "Gomez incident leaves Liverpool fan frustrated and confused",
@@ -88,6 +88,15 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
+      "date": "2026-12-29",
+      "display_date": "Dec 29",
+      "headline": "Premier League news: Pochettino ‘trying to avoid’ the table, Iraola wants better finishing",
+      "url": "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
       "date": "2026-12-26",
       "display_date": "Dec 26",
       "headline": "Hull City 1-1 Liverpool: Premier League – as it happened",
@@ -101,15 +110,6 @@
       "display_date": "Dec 26",
       "headline": "Liverpool’s Iraola left fuming as Egan earns Hull point with controversial goal",
       "url": "https://www.theguardian.com/football/2026/dec/26/hull-liverpool-premier-league-match-report"
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-25",
-      "display_date": "Dec 25",
-      "headline": "‘No doubt’: Iraola insists Szoboszlai still has a place in Liverpool’s midfield",
-      "url": "https://www.theguardian.com/football/2026/dec/25/dominik-szoboszlai-liverpool-andoni-iraola-position-tactics-midfield"
     },
     {
       "kind": "move",

@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-29T06:07:02Z",
+  "updated_at": "2026-12-29T14:37:10Z",
   "source": "Official FPL API (Opta xG/xA) + ESPN Roster",
   "count": 34,
   "players": [
@@ -288,7 +288,7 @@
       "red_cards": 0,
       "status": "d",
       "status_label": "Doubtful",
-      "news": "Knee injury - 25% chance of playing",
+      "news": "Knee injury - 50% chance of playing",
       "xgi_series": [
         0.26,
         0.15,
