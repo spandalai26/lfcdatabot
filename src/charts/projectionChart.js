@@ -10,9 +10,10 @@ export function renderPointsHistogram(container, projData) {
   const bins = projData?.points_histogram || [];
   if (!bins.length) return;
 
-  const width = 460;
-  const height = 225;
-  const margin = { top: 22, right: 16, bottom: 36, left: 36 };
+  const isCompact = (container.clientWidth || 460) < 420;
+  const width = isCompact ? 380 : 460;
+  const height = isCompact ? 220 : 225;
+  const margin = { top: 22, right: 14, bottom: 34, left: 36 };
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
@@ -20,6 +21,7 @@ export function renderPointsHistogram(container, projData) {
     .select(container)
     .append('svg')
     .attr('viewBox', `0 0 ${width} ${height}`)
+    .attr('preserveAspectRatio', 'xMidYMid meet')
     .attr('role', 'img')
     .attr('aria-label', 'Projected Liverpool final Premier League points distribution');
 
@@ -92,9 +94,10 @@ export function renderTitleOddsChart(container, projData) {
   const contenders = projData?.contenders || [];
   if (!contenders.length) return;
 
-  const width = 460;
+  const isCompact = (container.clientWidth || 460) < 420;
+  const width = isCompact ? 380 : 460;
   const height = 225;
-  const margin = { top: 14, right: 50, bottom: 24, left: 100 };
+  const margin = { top: 14, right: 50, bottom: 24, left: isCompact ? 86 : 100 };
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
@@ -102,6 +105,7 @@ export function renderTitleOddsChart(container, projData) {
     .select(container)
     .append('svg')
     .attr('viewBox', `0 0 ${width} ${height}`)
+    .attr('preserveAspectRatio', 'xMidYMid meet')
     .attr('role', 'img')
     .attr('aria-label', 'Premier League title win probability by club');
 

@@ -13,9 +13,10 @@ export function renderXgComparison(
   const played = (plMatches || []).filter((m) => m.competition_code === 'PL' && m.status === 'FINISHED');
   if (!played.length) return;
 
-  const width = 450;
-  const height = 240;
-  const margin = { top: 20, right: 56, bottom: 36, left: 38 };
+  const isCompact = (container.clientWidth || 450) < 420;
+  const width = isCompact ? 380 : 450;
+  const height = isCompact ? 225 : 240;
+  const margin = { top: 20, right: 56, bottom: 34, left: 36 };
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
@@ -23,6 +24,7 @@ export function renderXgComparison(
     .select(container)
     .append('svg')
     .attr('viewBox', `0 0 ${width} ${height}`)
+    .attr('preserveAspectRatio', 'xMidYMid meet')
     .attr('role', 'img')
     .attr('aria-label', `${actualLabel} vs ${expectedLabel}`);
 

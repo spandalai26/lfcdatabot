@@ -48,10 +48,11 @@ export function renderRollingForm(container, { currentMatches, compareSeasonObj,
     });
   }
 
-  const width = 920;
-  const rowH = 44;
-  const rowGap = 18;
-  const margin = { top: 14, right: 20, bottom: 30, left: 72 };
+  const isCompact = (container.clientWidth || 900) < 580;
+  const width = isCompact ? 460 : 920;
+  const rowH = isCompact ? 38 : 44;
+  const rowGap = isCompact ? 14 : 18;
+  const margin = { top: 14, right: 12, bottom: 28, left: isCompact ? 58 : 72 };
   const height = margin.top + margin.bottom + rows.length * rowH + (rows.length - 1) * rowGap;
   const innerW = width - margin.left - margin.right;
 
@@ -59,6 +60,7 @@ export function renderRollingForm(container, { currentMatches, compareSeasonObj,
     .select(container)
     .append('svg')
     .attr('viewBox', `0 0 ${width} ${height}`)
+    .attr('preserveAspectRatio', 'xMidYMid meet')
     .attr('role', 'img')
     .attr('aria-label', 'Rolling 5-match points per game barcode comparison');
 
@@ -114,17 +116,18 @@ export function renderRollingForm(container, { currentMatches, compareSeasonObj,
   });
 
   // Matchday x-axis along bottom
+  const mdTicks = isCompact ? [1, 10, 20, 30, 38] : [1, 5, 10, 15, 20, 25, 30, 35, 38];
   g.append('g')
     .attr('transform', `translate(0,${rows.length * rowH + (rows.length - 1) * rowGap + 4})`)
     .call(
       d3
         .axisBottom(x)
-        .tickValues([1, 5, 10, 15, 20, 25, 30, 35, 38])
+        .tickValues(mdTicks)
         .tickFormat((d) => `MD${d}`)
         .tickSize(0)
     )
     .call((a) => a.select('.domain').remove())
     .selectAll('text')
     .attr('fill', '#64748b')
-    .attr('font-size', '10.5px');
+    .attr('font-size', isCompact ? '11.5px' : '11px');
 }

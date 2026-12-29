@@ -14,9 +14,10 @@ export function renderGoalDiffBar(container, plMatches) {
     return;
   }
 
-  const width = 920;
-  const height = 250;
-  const margin = { top: 20, right: 18, bottom: 38, left: 40 };
+  const isCompact = (container.clientWidth || 900) < 580;
+  const width = isCompact ? 460 : 920;
+  const height = isCompact ? 220 : 250;
+  const margin = { top: 20, right: 12, bottom: 34, left: isCompact ? 34 : 40 };
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
@@ -24,6 +25,7 @@ export function renderGoalDiffBar(container, plMatches) {
     .select(container)
     .append('svg')
     .attr('viewBox', `0 0 ${width} ${height}`)
+    .attr('preserveAspectRatio', 'xMidYMid meet')
     .attr('role', 'img')
     .attr('aria-label', 'Liverpool Premier League per-match goal differential');
 
@@ -64,11 +66,11 @@ export function renderGoalDiffBar(container, plMatches) {
     .call((axis) => axis.select('.domain').remove())
     .selectAll('text')
     .attr('fill', '#64748b')
-    .attr('font-size', '11px')
+    .attr('font-size', isCompact ? '12px' : '11.5px')
     .attr('dx', '-4');
 
   // X axis (matchday numbers)
-  const tickStep = played.length > 22 ? 2 : 1;
+  const tickStep = isCompact ? (played.length > 14 ? 3 : 2) : (played.length > 22 ? 2 : 1);
   g.append('g')
     .attr('transform', `translate(0,${innerH})`)
     .call(
@@ -81,7 +83,7 @@ export function renderGoalDiffBar(container, plMatches) {
     .call((axis) => axis.select('.domain').remove())
     .selectAll('text')
     .attr('fill', '#64748b')
-    .attr('font-size', '11px')
+    .attr('font-size', isCompact ? '11.5px' : '11px')
     .attr('dy', '10');
 
   // Diverging bars for wins/losses + crisp amber marker for draws
@@ -122,7 +124,7 @@ export function renderGoalDiffBar(container, plMatches) {
     .attr('stroke-width', 1.5);
 
   // Subtle score label above/below bars when bars are wide enough
-  if (played.length <= 24) {
+  if (!isCompact && played.length <= 24) {
     groups
       .append('text')
       .attr('x', (d) => (x(d.pl_game_number || d.matchday) || 0) + x.bandwidth() / 2)

@@ -22,15 +22,18 @@ export function renderCumulativeLine(
   const played = (currentMatches || []).filter((m) => m.competition_code === 'PL' && m.status === 'FINISHED');
   const seasons = historicalSeasons || [];
 
-  const width = 920;
-  const margin = { top: 20, right: 112, bottom: 40, left: 46 };
+  const isCompact = (container.clientWidth || 900) < 580;
+  const width = isCompact ? 460 : 920;
+  const chartH = isCompact ? 260 : height;
+  const margin = { top: 20, right: isCompact ? 92 : 116, bottom: 38, left: isCompact ? 36 : 46 };
   const innerW = width - margin.left - margin.right;
-  const innerH = height - margin.top - margin.bottom;
+  const innerH = chartH - margin.top - margin.bottom;
 
   const svg = d3
     .select(container)
     .append('svg')
-    .attr('viewBox', `0 0 ${width} ${height}`)
+    .attr('viewBox', `0 0 ${width} ${chartH}`)
+    .attr('preserveAspectRatio', 'xMidYMid meet')
     .attr('role', 'img')
     .attr('aria-label', `${yLabel} comparison across Liverpool Premier League seasons`);
 
@@ -62,23 +65,24 @@ export function renderCumulativeLine(
     .call((a) => a.select('.domain').remove())
     .selectAll('text')
     .attr('fill', '#64748b')
-    .attr('font-size', '11px')
+    .attr('font-size', isCompact ? '12px' : '11.5px')
     .attr('dx', '-5');
 
+  const xTickVals = isCompact ? [1, 10, 20, 30, 38] : [1, 5, 10, 15, 20, 25, 30, 35, 38];
   g.append('g')
     .attr('transform', `translate(0,${innerH})`)
-    .call(d3.axisBottom(x).tickValues([1, 5, 10, 15, 20, 25, 30, 35, 38]).tickSize(0))
+    .call(d3.axisBottom(x).tickValues(xTickVals).tickSize(0))
     .call((a) => a.select('.domain').attr('stroke', '#cbd5e1'))
     .selectAll('text')
     .attr('fill', '#64748b')
-    .attr('font-size', '11px')
+    .attr('font-size', isCompact ? '12px' : '11.5px')
     .attr('dy', '10');
 
   g.append('text')
     .attr('x', innerW / 2)
-    .attr('y', innerH + 34)
+    .attr('y', innerH + 32)
     .attr('text-anchor', 'middle')
-    .attr('font-size', '11px')
+    .attr('font-size', isCompact ? '12px' : '11.5px')
     .attr('fill', '#64748b')
     .text('Premier League matchday');
 

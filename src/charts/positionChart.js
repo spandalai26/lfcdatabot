@@ -15,9 +15,10 @@ export function renderPositionChart(container, plMatches) {
     return;
   }
 
-  const width = 920;
-  const height = 225;
-  const margin = { top: 18, right: 36, bottom: 36, left: 42 };
+  const isCompact = (container.clientWidth || 900) < 580;
+  const width = isCompact ? 460 : 920;
+  const height = isCompact ? 210 : 225;
+  const margin = { top: 18, right: isCompact ? 18 : 36, bottom: 34, left: isCompact ? 34 : 42 };
   const innerW = width - margin.left - margin.right;
   const innerH = height - margin.top - margin.bottom;
 
@@ -25,6 +26,7 @@ export function renderPositionChart(container, plMatches) {
     .select(container)
     .append('svg')
     .attr('viewBox', `0 0 ${width} ${height}`)
+    .attr('preserveAspectRatio', 'xMidYMid meet')
     .attr('role', 'img')
     .attr('aria-label', 'Liverpool Premier League table position by matchday');
 
@@ -74,16 +76,16 @@ export function renderPositionChart(container, plMatches) {
     .call((a) => a.select('.domain').remove())
     .selectAll('text')
     .attr('fill', '#64748b')
-    .attr('font-size', '11px')
+    .attr('font-size', isCompact ? '12px' : '11.5px')
     .attr('dx', '-5');
 
   g.append('g')
     .attr('transform', `translate(0,${innerH})`)
-    .call(d3.axisBottom(x).ticks(Math.min(12, played.length)).tickFormat((d) => `M${d}`).tickSize(0))
+    .call(d3.axisBottom(x).ticks(isCompact ? 6 : Math.min(12, played.length)).tickFormat((d) => `M${d}`).tickSize(0))
     .call((a) => a.select('.domain').attr('stroke', '#cbd5e1'))
     .selectAll('text')
     .attr('fill', '#64748b')
-    .attr('font-size', '11px')
+    .attr('font-size', isCompact ? '12px' : '11.5px')
     .attr('dy', '10');
 
   const line = d3

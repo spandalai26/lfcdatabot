@@ -46,7 +46,10 @@ def _parse_fd_standings(standings_payload: dict[str, Any] | None, is_cl: bool = 
         played = int(entry.get("playedGames", 0))
         pts = int(entry.get("points", 0))
         pos = int(entry.get("position", 0))
-        form_raw = (entry.get("form") or "").replace(",", "")
+        # Football-Data.org returns form newest-first (e.g. "D,W,D,L,W");
+        # reverse so all form dots consistently read oldest -> newest (left -> right).
+        form_raw = (entry.get("form") or "").replace(",", "").strip()
+        form_chrono = form_raw[:5][::-1]
         is_lfc = team_obj.get("id") == LFC_FOOTBALL_DATA_ID or team_name == "Liverpool"
         if is_cl:
             zone = "top8" if pos <= 8 else ("playoff" if pos <= 24 else "eliminated")
@@ -66,7 +69,7 @@ def _parse_fd_standings(standings_payload: dict[str, Any] | None, is_cl: bool = 
                 "gd": int(entry.get("goalDifference", 0)),
                 "points": pts,
                 "ppg": round(pts / played, 2) if played else 0.0,
-                "form": form_raw[-5:],
+                "form": form_chrono,
                 "zone": zone,
             }
         )

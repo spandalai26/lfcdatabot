@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T22:06:47Z",
-  "updated_display": "December 29, 2026 at 22:06 UTC",
+  "updated_at": "2026-12-29T22:16:23Z",
+  "updated_display": "December 29, 2026 at 22:16 UTC",
   "dateline_date": "December 29",
   "season": "2026-27",
   "phase": {
@@ -8,9 +8,13 @@
     "label": "Regular season",
     "pl_matches_played": 17,
     "cl_active": true,
-    "detected_at": "2026-12-29T22:06:47Z"
+    "detected_at": "2026-12-29T22:16:23Z"
   },
   "trend": "up",
+  "trend_basis": "5-match PL xGD: +2.21 (9.8 xG vs 7.5 xGA)",
+  "rolling_5_xg": 9.75,
+  "rolling_5_xga": 7.54,
+  "rolling_5_xgd": 2.21,
   "headline": "How are Liverpool doing?",
   "record_str": "8-6-3",
   "points": 30,
@@ -187,7 +191,7 @@
     {
       "label": "Rolling 5-match PPG",
       "value": "1.60",
-      "sub": "Recent form: DWDLW"
+      "sub": "Recent form: WLDWD"
     }
   ]
 }

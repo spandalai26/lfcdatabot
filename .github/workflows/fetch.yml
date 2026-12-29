@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths-ignore:
       - 'public/data/**'
+      - 'public/og-card.png'
       - 'data/archive/**'
   workflow_dispatch:
     inputs:
@@ -62,7 +63,7 @@ jobs:
         run: |
           git config user.name "lfc-data-bot[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/ data/archive/
+          git add public/data/ public/og-card.png data/archive/
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): refresh Liverpool FC datasets [skip ci]"
             git push

@@ -36,6 +36,7 @@ def main() -> int:
         ("05_generate_projection", False),
         ("06_fetch_news_and_moves", True),
         ("07_build_summary", False),
+        ("08_generate_og_image", False),
         ("99_publish_manifest", False),
     ]
 

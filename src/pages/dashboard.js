@@ -38,14 +38,15 @@ function renderKpiGrid(cards) {
   `;
 }
 
-function renderTrendIcon(trend) {
+function renderTrendIcon(trend, basis = '') {
   const isUp = trend !== 'down';
   const path = isUp
     ? 'M3 17l6-6 4 4 8-8M15 7h6v6'
     : 'M3 7l6 6 4-4 8 8M15 17h6v-6';
+  const label = basis || (isUp ? 'Positive 5-match xGD trend' : 'Negative 5-match xGD trend');
   return `
-    <div class="hero-trend-icon ${isUp ? 'up' : 'down'}" aria-hidden="true">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <div class="hero-trend-icon ${isUp ? 'up' : 'down'}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="${path}" />
       </svg>
     </div>
@@ -77,17 +78,17 @@ function formatLeadHtml(summary) {
 function renderStandingsTable(rows, isCl = false) {
   return `
     <div class="table-wrap">
-      <table class="data-table">
+      <table class="data-table standings-table">
         <thead>
           <tr>
             <th>#</th>
             <th>Club</th>
             <th class="num">P</th>
-            <th class="num">W</th>
-            <th class="num">D</th>
-            <th class="num">L</th>
-            <th class="num">GF</th>
-            <th class="num">GA</th>
+            <th class="num hide-sm">W</th>
+            <th class="num hide-sm">D</th>
+            <th class="num hide-sm">L</th>
+            <th class="num hide-sm">GF</th>
+            <th class="num hide-sm">GA</th>
             <th class="num">GD</th>
             <th class="num">Pts</th>
             <th>Form</th>
@@ -99,13 +100,13 @@ function renderStandingsTable(rows, isCl = false) {
               (r) => `
             <tr class="${r.is_lfc ? 'is-lfc' : ''}">
               <td><span class="zone-dot zone-${escapeHtml(r.zone || 'mid')}"></span>${r.position}</td>
-              <td>${escapeHtml(r.team)}</td>
+              <td class="club-cell">${escapeHtml(r.team)}</td>
               <td class="num">${r.played}</td>
-              <td class="num">${r.won}</td>
-              <td class="num">${r.drawn}</td>
-              <td class="num">${r.lost}</td>
-              <td class="num">${r.gf}</td>
-              <td class="num">${r.ga}</td>
+              <td class="num hide-sm">${r.won}</td>
+              <td class="num hide-sm">${r.drawn}</td>
+              <td class="num hide-sm">${r.lost}</td>
+              <td class="num hide-sm">${r.gf}</td>
+              <td class="num hide-sm">${r.ga}</td>
               <td class="num">${fmtSigned(r.gd)}</td>
               <td class="num"><strong>${r.points}</strong></td>
               <td>${renderFormDots(r.form)}</td>
@@ -119,8 +120,8 @@ function renderStandingsTable(rows, isCl = false) {
     <p class="chart-note">
       ${
         isCl
-          ? 'Teal marker = Top 8 (automatic Round of 16). Amber = Knockout phase playoffs (9th–24th).'
-          : 'Teal marker = Champions League Top 4. Amber = 5th place. Slate = Relegation zone (18th–20th).'
+          ? 'Teal = Top 8 (automatic R16). Amber = Playoffs (9th–24th). Form reads oldest &rarr; newest (left to right).'
+          : 'Teal = UCL Top 4. Amber = 5th. Slate = Relegation (18th–20th). Form reads oldest &rarr; newest (left to right).'
       }
     </p>
   `;
@@ -538,7 +539,7 @@ export async function renderDashboard(root) {
 
   root.innerHTML = `
     <section class="hero">
-      ${renderTrendIcon(summary.trend)}
+      ${renderTrendIcon(summary.trend, summary.trend_basis)}
       <h1>${escapeHtml(summary.headline)}</h1>
       <p class="hero-lead">${formatLeadHtml(summary)}</p>
       <div class="hero-match-strip">
@@ -552,14 +553,29 @@ export async function renderDashboard(root) {
             ? `<span class="strip-chip">Next (${escapeHtml(nextM.competition_code)}): <strong>${nextM.home_away === 'H' ? 'vs' : '@'} ${escapeHtml(nextM.opponent)}</strong> · ${fmtShortDate(nextM.date)}</span>`
             : ''
         }
-        <span class="strip-chip">Phase: <strong>${escapeHtml(summary.phase?.label || 'Regular season')}</strong></span>
+        ${
+          summary.rolling_5_xgd !== undefined
+            ? `<span class="strip-chip" title="${escapeHtml(summary.trend_basis || '')}">5-match xGD: <strong style="color:${summary.rolling_5_xgd >= 0 ? '#15803d' : '#b91c1c'};">${fmtSigned(summary.rolling_5_xgd, 2)}</strong></span>`
+            : ''
+        }
       </div>
     </section>
 
     ${renderTickerHtml(tickerData)}
 
+    <nav class="section-jump-nav" aria-label="Jump to dashboard section">
+      <button class="jump-btn" data-jump="sec-performance">Performance</button>
+      <button class="jump-btn" data-jump="sec-standings">Tables</button>
+      <button class="jump-btn" data-jump="sec-odds">Odds</button>
+      <button class="jump-btn" data-jump="sec-attacking">xG</button>
+      <button class="jump-btn" data-jump="sec-players">Players</button>
+      <button class="jump-btn" data-jump="sec-defending">Defending</button>
+      <button class="jump-btn" data-jump="sec-schedule">Schedule</button>
+      <button class="jump-btn" data-jump="sec-stadiums">Stadiums</button>
+    </nav>
+
     <!-- 1. Season Performance & Standings -->
-    <section class="dashboard-section first-section">
+    <section class="dashboard-section first-section" id="sec-performance">
       <div class="section-header">
         <h2>${escapeHtml(summary.season)} Premier League performance and standings</h2>
         <p>Key totals, pace comparisons against Liverpool's ${escapeHtml(defaultCompare)} campaign, and Premier League ranks.</p>
@@ -616,7 +632,7 @@ export async function renderDashboard(root) {
         <div class="form-callouts" id="form-callouts"></div>
       </div>
 
-      <div class="chart-block">
+      <div class="chart-block" id="sec-standings" style="scroll-margin-top:112px;">
         <div class="chart-header-row">
           <div>
             <div class="chart-title">Competitions: Premier League, Champions League &amp; Domestic Cups</div>
@@ -635,7 +651,7 @@ export async function renderDashboard(root) {
     </section>
 
     <!-- 2. Season Projection & Title Odds -->
-    <section class="dashboard-section">
+    <section class="dashboard-section" id="sec-odds">
       <div class="section-header">
         <h2>Season projections and title odds</h2>
         <p>
@@ -672,7 +688,7 @@ export async function renderDashboard(root) {
     </section>
 
     <!-- 3. Team Attacking & Expected Goals -->
-    <section class="dashboard-section">
+    <section class="dashboard-section" id="sec-attacking">
       <div class="section-header">
         <h2>Team attacking and expected goals (xG)</h2>
         <p>Comparing Liverpool's actual goal output and defensive resilience against Opta-backed expected goals trajectories.</p>
@@ -693,7 +709,7 @@ export async function renderDashboard(root) {
     </section>
 
     <!-- 4. Player Attacking & Rolling Form -->
-    <section class="dashboard-section">
+    <section class="dashboard-section" id="sec-players">
       <div class="section-header">
         <h2>Player attacking leaders and recent form</h2>
         <p>Top 10 Liverpool outfield attackers by goal involvement, plus rolling match-by-match expected goal involvement (xGI).</p>
@@ -711,7 +727,7 @@ export async function renderDashboard(root) {
     </section>
 
     <!-- 5. Team Defending & Goalkeepers -->
-    <section class="dashboard-section">
+    <section class="dashboard-section" id="sec-defending">
       <div class="section-header">
         <h2>Defending, goalkeepers and European form</h2>
         <p>Defensive solidity, clean sheet volume, goalkeeper saves, and bonus-point system (BPS) impact.</p>
@@ -721,7 +737,7 @@ export async function renderDashboard(root) {
     </section>
 
     <!-- 6. Schedule -->
-    <section class="dashboard-section">
+    <section class="dashboard-section" id="sec-schedule">
       <div class="section-header">
         <h2>Schedule and upcoming fixtures</h2>
         <p>Most recent results and upcoming fixtures across <span class="comp-tag comp-PL">PL</span> <span class="comp-tag comp-CL">CL</span> <span class="comp-tag comp-EFL">EFL</span> <span class="comp-tag comp-FAC">FAC</span> with difficulty rating (FDR).</p>
@@ -730,7 +746,7 @@ export async function renderDashboard(root) {
     </section>
 
     <!-- 7. Fan Support -->
-    <section class="dashboard-section">
+    <section class="dashboard-section" id="sec-stadiums">
       <div class="section-header">
         <h2>Fan support: Premier League stadium benchmarks</h2>
         <p>
@@ -834,6 +850,18 @@ export async function renderDashboard(root) {
       panelPl.hidden = target !== 'pl';
       panelCl.hidden = target !== 'cl';
       panelCups.hidden = target !== 'cups';
+    });
+  });
+
+  // Smooth section jump links (without altering #/ hash router)
+  const jumpBtns = root.querySelectorAll('.jump-btn');
+  jumpBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetEl = root.querySelector(`#${btn.dataset.jump}`);
+      if (targetEl) {
+        jumpBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   });
 }

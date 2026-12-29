@@ -341,11 +341,54 @@ a:hover {
   text-decoration: none;
 }
 
+/* ==================== Section Jump Nav ==================== */
+.section-jump-nav {
+  position: sticky;
+  top: 58px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 0;
+  margin: 0 0 22px;
+}
+.section-jump-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.jump-btn {
+  flex: 0 0 auto;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.jump-btn:hover,
+.jump-btn.active {
+  background: var(--lfc-red);
+  border-color: var(--lfc-red);
+  color: #fff;
+}
+
 /* ==================== Sections & Editorial Headings ==================== */
 .dashboard-section {
   margin-bottom: 52px;
   padding-top: 26px;
   border-top: 1px solid var(--border);
+  scroll-margin-top: 112px;
 }
 .dashboard-section.first-section {
   border-top: 0;
@@ -1069,8 +1112,59 @@ a:hover {
 }
 
 @media (max-width: 640px) {
+  .page-container {
+    padding: 18px 14px 44px;
+  }
+  .hero {
+    padding: 6px 0 16px;
+  }
+  .hero-lead {
+    font-size: 0.95rem;
+    line-height: 1.58;
+  }
+  .ticker-bar {
+    margin: 10px 0 16px;
+  }
+  .dashboard-section {
+    margin-bottom: 34px;
+    padding-top: 18px;
+  }
+  .chart-block {
+    margin: 18px 0 24px;
+  }
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0 20px;
+  }
+  .kpi-card {
+    padding: 12px 10px 10px;
+  }
+  .kpi-value {
+    font-size: 1.55rem;
+  }
+  .hide-sm {
+    display: none;
+  }
+  .data-table {
+    font-size: 0.8rem;
+  }
+  .data-table th,
+  .data-table td {
+    padding: 7px 6px;
+  }
+  .data-table td.club-cell {
+    max-width: 112px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fdot {
+    width: 15px;
+    height: 15px;
+    font-size: 0.62rem;
+  }
+  .form-dots {
+    gap: 2px;
   }
   .nav-toggle {
     display: flex;

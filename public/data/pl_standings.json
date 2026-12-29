@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-29T22:06:44Z",
+  "updated_at": "2026-12-29T22:16:23Z",
   "source": "Football-Data.org v4",
   "live": true,
   "standings": [
@@ -17,7 +17,7 @@
       "gd": 14,
       "points": 38,
       "ppg": 2.24,
-      "form": "DWWDD",
+      "form": "DDWWD",
       "zone": "ucl"
     },
     {
@@ -49,7 +49,7 @@
       "gd": 12,
       "points": 34,
       "ppg": 2.0,
-      "form": "WWDDW",
+      "form": "WDDWW",
       "zone": "ucl"
     },
     {
@@ -65,7 +65,7 @@
       "gd": 13,
       "points": 30,
       "ppg": 1.67,
-      "form": "WLWDW",
+      "form": "WDWLW",
       "zone": "ucl"
     },
     {
@@ -81,7 +81,7 @@
       "gd": 7,
       "points": 30,
       "ppg": 1.76,
-      "form": "DWDLW",
+      "form": "WLDWD",
       "zone": "uel"
     },
     {
@@ -97,7 +97,7 @@
       "gd": 8,
       "points": 28,
       "ppg": 1.65,
-      "form": "WWWDW",
+      "form": "WDWWW",
       "zone": "mid"
     },
     {
@@ -113,7 +113,7 @@
       "gd": 12,
       "points": 26,
       "ppg": 1.53,
-      "form": "DLWDD",
+      "form": "DDWLD",
       "zone": "mid"
     },
     {
@@ -129,7 +129,7 @@
       "gd": 3,
       "points": 26,
       "ppg": 1.53,
-      "form": "WLDWW",
+      "form": "WWDLW",
       "zone": "mid"
     },
     {
@@ -145,7 +145,7 @@
       "gd": 3,
       "points": 25,
       "ppg": 1.47,
-      "form": "LWWLW",
+      "form": "WLWWL",
       "zone": "mid"
     },
     {
@@ -161,7 +161,7 @@
       "gd": 1,
       "points": 25,
       "ppg": 1.39,
-      "form": "LDLWW",
+      "form": "WWLDL",
       "zone": "mid"
     },
     {
@@ -177,7 +177,7 @@
       "gd": 1,
       "points": 24,
       "ppg": 1.33,
-      "form": "DWLLD",
+      "form": "DLLWD",
       "zone": "mid"
     },
     {
@@ -193,7 +193,7 @@
       "gd": -1,
       "points": 23,
       "ppg": 1.35,
-      "form": "LDLLD",
+      "form": "DLLDL",
       "zone": "mid"
     },
     {
@@ -209,7 +209,7 @@
       "gd": -6,
       "points": 18,
       "ppg": 1.06,
-      "form": "LWDDD",
+      "form": "DDDWL",
       "zone": "mid"
     },
     {
@@ -225,7 +225,7 @@
       "gd": -7,
       "points": 18,
       "ppg": 1.06,
-      "form": "LLLDL",
+      "form": "LDLLL",
       "zone": "mid"
     },
     {
@@ -241,7 +241,7 @@
       "gd": -9,
       "points": 17,
       "ppg": 1.0,
-      "form": "WDDWL",
+      "form": "LWDDW",
       "zone": "mid"
     },
     {
@@ -257,7 +257,7 @@
       "gd": -19,
       "points": 16,
       "ppg": 0.94,
-      "form": "LDLLW",
+      "form": "WLLDL",
       "zone": "mid"
     },
     {
@@ -273,7 +273,7 @@
       "gd": -12,
       "points": 14,
       "ppg": 0.82,
-      "form": "WLLWL",
+      "form": "LWLLW",
       "zone": "mid"
     },
     {
@@ -289,7 +289,7 @@
       "gd": -12,
       "points": 13,
       "ppg": 0.76,
-      "form": "LLLDD",
+      "form": "DDLLL",
       "zone": "relegation"
     },
     {
@@ -305,7 +305,7 @@
       "gd": -16,
       "points": 13,
       "ppg": 0.76,
-      "form": "DDWDL",
+      "form": "LDWDD",
       "zone": "relegation"
     },
     {
@@ -321,7 +321,7 @@
       "gd": -17,
       "points": 13,
       "ppg": 0.76,
-      "form": "DLLLL",
+      "form": "LLLLD",
       "zone": "relegation"
     }
   ]

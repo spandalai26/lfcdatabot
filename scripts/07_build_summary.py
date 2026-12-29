@@ -103,8 +103,17 @@ def run() -> dict[str, Any]:
     top_scorer = max(players, key=lambda p: (p["goals"], p["xg"]), default=None)
     top_creator = max(players, key=lambda p: (p["assists"], p["xa"]), default=None)
 
-    # Trend icon direction driven by most recent match result (mirrors dodgersdata.bot)
-    trend = "up" if (not last_match or last_match.get("result") in ("W", "D")) else "down"
+    # Trend icon direction driven by 5-match Premier League expected goal difference (xGD)
+    last5_pl = pl_played_matches[-5:]
+    rolling_5_xg = round(sum(float(m.get("xg") or 0.0) for m in last5_pl), 2)
+    rolling_5_xga = round(sum(float(m.get("xga") or 0.0) for m in last5_pl), 2)
+    rolling_5_xgd = round(rolling_5_xg - rolling_5_xga, 2)
+    trend = "up" if rolling_5_xgd >= 0 else "down"
+    trend_basis = (
+        f"5-match PL xGD: {rolling_5_xgd:+.2f} ({rolling_5_xg:.1f} xG vs {rolling_5_xga:.1f} xGA)"
+        if last5_pl
+        else "No completed PL matches yet"
+    )
 
     now_utc = datetime.now(timezone.utc)
     now_str = f"{now_utc.strftime('%B')} {now_utc.day}"
@@ -149,6 +158,10 @@ def run() -> dict[str, Any]:
         "season": season,
         "phase": phase_info,
         "trend": trend,
+        "trend_basis": trend_basis,
+        "rolling_5_xg": rolling_5_xg,
+        "rolling_5_xga": rolling_5_xga,
+        "rolling_5_xgd": rolling_5_xgd,
         "headline": "How are Liverpool doing?",
         "record_str": f"{lfc_pl['won']}-{lfc_pl['drawn']}-{lfc_pl['lost']}",
         "points": lfc_pl["points"],
