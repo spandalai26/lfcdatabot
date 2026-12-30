@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T18:37:31Z",
+  "updated_at": "2026-12-30T22:36:31Z",
   "rss_live": true,
   "rss_stale": false,
   "rss_stale_since": null,
@@ -38,7 +38,7 @@
       "player": "Bradley Barcola",
       "position": "MID",
       "status": "Doubtful",
-      "headline": "Bradley Barcola (MID): Unspecified injury - 75% chance of playing",
+      "headline": "Bradley Barcola (MID): Leg injury - 75% chance of playing",
       "url": "#/moves"
     },
     {
@@ -105,20 +105,20 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
-      "date": "2026-12-29",
-      "display_date": "Dec 29",
-      "headline": "Premier League news: Arteta hints at playing Dowman more, Pochettino avoids the table",
-      "url": "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing",
+      "date": "2026-12-30",
+      "display_date": "Dec 30",
+      "headline": "Aston Villa 2-5 Liverpool: Premier League – live reaction",
+      "url": "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates",
       "is_transfer": false
     },
     {
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
-      "date": "2026-12-26",
-      "display_date": "Dec 26",
-      "headline": "Hull City 1-1 Liverpool: Premier League – as it happened",
-      "url": "https://www.theguardian.com/football/live/2026/dec/26/hull-city-v-liverpool-premier-league-live",
+      "date": "2026-12-30",
+      "display_date": "Dec 30",
+      "headline": "Chiesa leads stunning Liverpool comeback victory as Mings red costs Aston Villa",
+      "url": "https://www.theguardian.com/football/2026/dec/30/aston-villa-liverpool-premier-league-match-report",
       "is_transfer": false
     },
     {

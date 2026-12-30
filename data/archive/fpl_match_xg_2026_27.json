@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
   "source": "Official FPL API (event/{gw}/live/)",
-  "fixture_count": 173,
+  "fixture_count": 180,
   "fixtures": {
     "1": {
       "fixture_id": 1,
@@ -2383,6 +2383,48 @@
       "xga_a": 1.34,
       "locked": true
     },
+    "171": {
+      "fixture_id": 171,
+      "gw": 18,
+      "kickoff_time": "2026-12-30T20:15:00Z",
+      "team_h_id": 2,
+      "team_a_id": 14,
+      "team_h": "Aston Villa",
+      "team_a": "Liverpool",
+      "xg_h": 2.24,
+      "xg_a": 3.38,
+      "xga_h": 3.39,
+      "xga_a": 2.23,
+      "locked": false
+    },
+    "172": {
+      "fixture_id": 172,
+      "gw": 18,
+      "kickoff_time": "2026-12-30T19:30:00Z",
+      "team_h_id": 7,
+      "team_a_id": 4,
+      "team_h": "Coventry City",
+      "team_a": "Brentford",
+      "xg_h": 1.1,
+      "xg_a": 2.61,
+      "xga_h": 2.56,
+      "xga_a": 1.08,
+      "locked": false
+    },
+    "173": {
+      "fixture_id": 173,
+      "gw": 18,
+      "kickoff_time": "2026-12-30T19:30:00Z",
+      "team_h_id": 8,
+      "team_a_id": 3,
+      "team_h": "Crystal Palace",
+      "team_a": "Bournemouth",
+      "xg_h": 0.64,
+      "xg_a": 3.02,
+      "xga_h": 3.01,
+      "xga_a": 0.65,
+      "locked": false
+    },
     "174": {
       "fixture_id": 174,
       "gw": 18,
@@ -2391,10 +2433,24 @@
       "team_a_id": 15,
       "team_h": "Everton",
       "team_a": "Man City",
-      "xg_h": 0.81,
-      "xg_a": 0.53,
-      "xga_h": 0.52,
-      "xga_a": 0.81,
+      "xg_h": 0.87,
+      "xg_a": 0.54,
+      "xga_h": 0.54,
+      "xga_a": 0.85,
+      "locked": false
+    },
+    "175": {
+      "fixture_id": 175,
+      "gw": 18,
+      "kickoff_time": "2026-12-30T19:30:00Z",
+      "team_h_id": 10,
+      "team_a_id": 1,
+      "team_h": "Fulham",
+      "team_a": "Arsenal",
+      "xg_h": 1.18,
+      "xg_a": 2.9,
+      "xga_h": 2.88,
+      "xga_a": 1.17,
       "locked": false
     },
     "176": {
@@ -2405,10 +2461,52 @@
       "team_a_id": 13,
       "team_h": "Hull City",
       "team_a": "Leeds",
-      "xg_h": 0.16,
-      "xg_a": 2.05,
-      "xga_h": 2.05,
-      "xga_a": 0.16,
+      "xg_h": 0.14,
+      "xg_a": 2.32,
+      "xga_h": 2.31,
+      "xga_a": 0.14,
+      "locked": false
+    },
+    "177": {
+      "fixture_id": 177,
+      "gw": 18,
+      "kickoff_time": "2026-12-30T20:15:00Z",
+      "team_h_id": 12,
+      "team_a_id": 6,
+      "team_h": "Ipswich",
+      "team_a": "Chelsea",
+      "xg_h": 0.15,
+      "xg_a": 1.51,
+      "xga_h": 1.51,
+      "xga_a": 0.15,
+      "locked": false
+    },
+    "178": {
+      "fixture_id": 178,
+      "gw": 18,
+      "kickoff_time": "2026-12-30T19:30:00Z",
+      "team_h_id": 16,
+      "team_a_id": 20,
+      "team_h": "Man Utd",
+      "team_a": "Sunderland",
+      "xg_h": 1.65,
+      "xg_a": 0.32,
+      "xga_h": 0.33,
+      "xga_a": 1.64,
+      "locked": false
+    },
+    "179": {
+      "fixture_id": 179,
+      "gw": 18,
+      "kickoff_time": "2026-12-30T19:30:00Z",
+      "team_h_id": 17,
+      "team_a_id": 18,
+      "team_h": "Newcastle",
+      "team_a": "Nott'm Forest",
+      "xg_h": 1.71,
+      "xg_a": 2.14,
+      "xga_h": 2.14,
+      "xga_a": 1.63,
       "locked": false
     },
     "180": {
@@ -2419,10 +2517,10 @@
       "team_a_id": 5,
       "team_h": "Spurs",
       "team_a": "Brighton",
-      "xg_h": 2.35,
-      "xg_a": 1.23,
-      "xga_h": 1.24,
-      "xga_a": 2.17,
+      "xg_h": 2.46,
+      "xg_a": 1.39,
+      "xga_h": 1.39,
+      "xga_a": 2.29,
       "locked": false
     }
   }
