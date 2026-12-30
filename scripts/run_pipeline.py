@@ -34,6 +34,7 @@ def main() -> int:
         ("03_build_standings_and_matches", False),
         ("04_build_player_stats", False),
         ("05_generate_projection", False),
+        ("05b_update_prediction_log", False),
         ("06_fetch_news_and_moves", True),
         ("07_build_summary", False),
         ("08_generate_og_image", False),

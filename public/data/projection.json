@@ -1,6 +1,7 @@
 {
-  "updated_at": "2026-12-29T22:47:37Z",
+  "updated_at": "2026-12-30T01:25:04Z",
   "season": "2026-27",
+  "model_version": "v1.0-xg-eb14",
   "stale": false,
   "stale_since": null,
   "stale_reason": null,
@@ -53,7 +54,7 @@
       "title_pct": 4.3
     },
     {
-      "team": "Aston Villa",
+      "team": "Brentford",
       "is_lfc": false,
       "title_pct": 0.6
     }

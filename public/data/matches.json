@@ -1,12 +1,13 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-29T22:47:36Z",
+  "updated_at": "2026-12-30T01:25:02Z",
   "pl_source": "Football-Data.org v4",
   "cl_source": "Football-Data.org v4",
   "cups_source": "ESPN Soccer API",
   "matches": [
     {
-      "id": "PL-1",
+      "id": "PL-9",
+      "fpl_fixture_id": 9,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 1,
@@ -25,18 +26,19 @@
       "xga": 1.58,
       "table_position": 10,
       "difficulty": 3,
+      "cum_xg": 3.01,
+      "cum_xga": 1.58,
       "pl_game_number": 1,
       "cum_points": 1,
       "cum_gf": 2,
       "cum_ga": 2,
       "cum_gd": 0,
-      "cum_xg": 3.01,
-      "cum_xga": 1.58,
       "rolling_5_ppg": 1.0,
       "rolling_5_pct": 0.333
     },
     {
-      "id": "PL-2",
+      "id": "PL-14",
+      "fpl_fixture_id": 14,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 2,
@@ -55,18 +57,19 @@
       "xga": 2.3,
       "table_position": 13,
       "difficulty": 2,
+      "cum_xg": 4.75,
+      "cum_xga": 3.88,
       "pl_game_number": 2,
       "cum_points": 2,
       "cum_gf": 4,
       "cum_ga": 4,
       "cum_gd": 0,
-      "cum_xg": 4.75,
-      "cum_xga": 3.88,
       "rolling_5_ppg": 1.0,
       "rolling_5_pct": 0.333
     },
     {
-      "id": "PL-3",
+      "id": "PL-21",
+      "fpl_fixture_id": 21,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 3,
@@ -85,13 +88,13 @@
       "xga": 0.75,
       "table_position": 6,
       "difficulty": 2,
+      "cum_xg": 5.44,
+      "cum_xga": 4.63,
       "pl_game_number": 3,
       "cum_points": 5,
       "cum_gf": 6,
       "cum_ga": 4,
       "cum_gd": 2,
-      "cum_xg": 5.44,
-      "cum_xga": 4.63,
       "rolling_5_ppg": 1.67,
       "rolling_5_pct": 0.556
     },
@@ -117,7 +120,8 @@
       "difficulty": 4
     },
     {
-      "id": "PL-4",
+      "id": "PL-35",
+      "fpl_fixture_id": 35,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 4,
@@ -136,13 +140,13 @@
       "xga": 0.7,
       "table_position": 8,
       "difficulty": 2,
+      "cum_xg": 6.73,
+      "cum_xga": 5.33,
       "pl_game_number": 4,
       "cum_points": 6,
       "cum_gf": 6,
       "cum_ga": 4,
       "cum_gd": 2,
-      "cum_xg": 6.73,
-      "cum_xga": 5.33,
       "rolling_5_ppg": 1.5,
       "rolling_5_pct": 0.5
     },
@@ -171,7 +175,8 @@
       "difficulty": 3
     },
     {
-      "id": "PL-5",
+      "id": "PL-49",
+      "fpl_fixture_id": 49,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 5,
@@ -190,18 +195,19 @@
       "xga": 0.79,
       "table_position": 6,
       "difficulty": 3,
+      "cum_xg": 8.38,
+      "cum_xga": 6.12,
       "pl_game_number": 5,
       "cum_points": 9,
       "cum_gf": 7,
       "cum_ga": 4,
       "cum_gd": 3,
-      "cum_xg": 8.38,
-      "cum_xga": 6.12,
       "rolling_5_ppg": 1.8,
       "rolling_5_pct": 0.6
     },
     {
-      "id": "PL-6",
+      "id": "PL-58",
+      "fpl_fixture_id": 58,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 6,
@@ -220,13 +226,13 @@
       "xga": 1.28,
       "table_position": 9,
       "difficulty": 4,
+      "cum_xg": 9.33,
+      "cum_xga": 7.4,
       "pl_game_number": 6,
       "cum_points": 9,
       "cum_gf": 7,
       "cum_ga": 7,
       "cum_gd": 0,
-      "cum_xg": 9.33,
-      "cum_xga": 7.4,
       "rolling_5_ppg": 1.6,
       "rolling_5_pct": 0.533
     },
@@ -252,7 +258,8 @@
       "difficulty": 4
     },
     {
-      "id": "PL-7",
+      "id": "PL-62",
+      "fpl_fixture_id": 62,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 7,
@@ -271,13 +278,13 @@
       "xga": 0.88,
       "table_position": 5,
       "difficulty": 4,
+      "cum_xg": 10.98,
+      "cum_xga": 8.28,
       "pl_game_number": 7,
       "cum_points": 12,
       "cum_gf": 9,
       "cum_ga": 8,
       "cum_gd": 1,
-      "cum_xg": 10.98,
-      "cum_xga": 8.28,
       "rolling_5_ppg": 2.0,
       "rolling_5_pct": 0.667
     },
@@ -303,7 +310,8 @@
       "difficulty": 4
     },
     {
-      "id": "PL-8",
+      "id": "PL-78",
+      "fpl_fixture_id": 78,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 8,
@@ -322,13 +330,13 @@
       "xga": 1.32,
       "table_position": 4,
       "difficulty": 4,
+      "cum_xg": 12.19,
+      "cum_xga": 9.6,
       "pl_game_number": 8,
       "cum_points": 15,
       "cum_gf": 11,
       "cum_ga": 8,
       "cum_gd": 3,
-      "cum_xg": 12.19,
-      "cum_xga": 9.6,
       "rolling_5_ppg": 2.0,
       "rolling_5_pct": 0.667
     },
@@ -357,7 +365,8 @@
       "difficulty": 3
     },
     {
-      "id": "PL-9",
+      "id": "PL-87",
+      "fpl_fixture_id": 87,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 9,
@@ -376,13 +385,13 @@
       "xga": 0.98,
       "table_position": 5,
       "difficulty": 4,
+      "cum_xg": 13.23,
+      "cum_xga": 10.58,
       "pl_game_number": 9,
       "cum_points": 15,
       "cum_gf": 11,
       "cum_ga": 9,
       "cum_gd": 2,
-      "cum_xg": 13.23,
-      "cum_xga": 10.58,
       "rolling_5_ppg": 1.8,
       "rolling_5_pct": 0.6
     },
@@ -408,7 +417,8 @@
       "difficulty": 4
     },
     {
-      "id": "PL-10",
+      "id": "PL-93",
+      "fpl_fixture_id": 93,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 10,
@@ -427,18 +437,19 @@
       "xga": 2.6,
       "table_position": 4,
       "difficulty": 2,
+      "cum_xg": 15.87,
+      "cum_xga": 13.18,
       "pl_game_number": 10,
       "cum_points": 18,
       "cum_gf": 14,
       "cum_ga": 10,
       "cum_gd": 4,
-      "cum_xg": 15.87,
-      "cum_xga": 13.18,
       "rolling_5_ppg": 1.8,
       "rolling_5_pct": 0.6
     },
     {
-      "id": "PL-11",
+      "id": "PL-107",
+      "fpl_fixture_id": 107,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 11,
@@ -457,13 +468,13 @@
       "xga": 0.65,
       "table_position": 4,
       "difficulty": 2,
+      "cum_xg": 20.22,
+      "cum_xga": 13.83,
       "pl_game_number": 11,
       "cum_points": 21,
       "cum_gf": 18,
       "cum_ga": 10,
       "cum_gd": 8,
-      "cum_xg": 20.22,
-      "cum_xga": 13.83,
       "rolling_5_ppg": 2.4,
       "rolling_5_pct": 0.8
     },
@@ -489,7 +500,8 @@
       "difficulty": 4
     },
     {
-      "id": "PL-12",
+      "id": "PL-114",
+      "fpl_fixture_id": 114,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 12,
@@ -508,18 +520,19 @@
       "xga": 0.71,
       "table_position": 4,
       "difficulty": 3,
+      "cum_xg": 21.81,
+      "cum_xga": 14.54,
       "pl_game_number": 12,
       "cum_points": 22,
       "cum_gf": 19,
       "cum_ga": 11,
       "cum_gd": 8,
-      "cum_xg": 21.81,
-      "cum_xga": 14.54,
       "rolling_5_ppg": 2.0,
       "rolling_5_pct": 0.667
     },
     {
-      "id": "PL-13",
+      "id": "PL-127",
+      "fpl_fixture_id": 127,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 13,
@@ -538,18 +551,19 @@
       "xga": 0.72,
       "table_position": 3,
       "difficulty": 2,
+      "cum_xg": 24.52,
+      "cum_xga": 15.26,
       "pl_game_number": 13,
       "cum_points": 25,
       "cum_gf": 21,
       "cum_ga": 12,
       "cum_gd": 9,
-      "cum_xg": 24.52,
-      "cum_xga": 15.26,
       "rolling_5_ppg": 2.0,
       "rolling_5_pct": 0.667
     },
     {
-      "id": "PL-14",
+      "id": "PL-134",
+      "fpl_fixture_id": 134,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 14,
@@ -568,13 +582,13 @@
       "xga": 2.76,
       "table_position": 3,
       "difficulty": 4,
+      "cum_xg": 25.17,
+      "cum_xga": 18.02,
       "pl_game_number": 14,
       "cum_points": 25,
       "cum_gf": 21,
       "cum_ga": 15,
       "cum_gd": 6,
-      "cum_xg": 25.17,
-      "cum_xga": 18.02,
       "rolling_5_ppg": 2.0,
       "rolling_5_pct": 0.667
     },
@@ -600,7 +614,8 @@
       "difficulty": 4
     },
     {
-      "id": "PL-15",
+      "id": "PL-148",
+      "fpl_fixture_id": 148,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 15,
@@ -619,13 +634,13 @@
       "xga": 1.16,
       "table_position": 4,
       "difficulty": 3,
+      "cum_xg": 27.67,
+      "cum_xga": 19.18,
       "pl_game_number": 15,
       "cum_points": 26,
       "cum_gf": 21,
       "cum_ga": 15,
       "cum_gd": 6,
-      "cum_xg": 27.67,
-      "cum_xga": 19.18,
       "rolling_5_ppg": 1.6,
       "rolling_5_pct": 0.533
     },
@@ -654,7 +669,8 @@
       "difficulty": 3
     },
     {
-      "id": "PL-16",
+      "id": "PL-157",
+      "fpl_fixture_id": 157,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 16,
@@ -673,18 +689,19 @@
       "xga": 1.34,
       "table_position": 4,
       "difficulty": 3,
+      "cum_xg": 29.32,
+      "cum_xga": 20.52,
       "pl_game_number": 16,
       "cum_points": 29,
       "cum_gf": 23,
       "cum_ga": 16,
       "cum_gd": 7,
-      "cum_xg": 29.32,
-      "cum_xga": 20.52,
       "rolling_5_ppg": 1.6,
       "rolling_5_pct": 0.533
     },
     {
-      "id": "PL-17",
+      "id": "PL-166",
+      "fpl_fixture_id": 166,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 17,
@@ -703,18 +720,19 @@
       "xga": 1.56,
       "table_position": 4,
       "difficulty": 3,
+      "cum_xg": 32.23,
+      "cum_xga": 22.08,
       "pl_game_number": 17,
       "cum_points": 30,
       "cum_gf": 24,
       "cum_ga": 17,
       "cum_gd": 7,
-      "cum_xg": 32.23,
-      "cum_xga": 22.08,
       "rolling_5_ppg": 1.6,
       "rolling_5_pct": 0.533
     },
     {
-      "id": "PL-18",
+      "id": "PL-171",
+      "fpl_fixture_id": 171,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 18,
@@ -735,7 +753,8 @@
       "difficulty": 3
     },
     {
-      "id": "PL-19",
+      "id": "PL-187",
+      "fpl_fixture_id": 187,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 19,
@@ -756,7 +775,8 @@
       "difficulty": 2
     },
     {
-      "id": "PL-20",
+      "id": "PL-200",
+      "fpl_fixture_id": 200,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 20,
@@ -825,7 +845,8 @@
       "difficulty": 3
     },
     {
-      "id": "PL-21",
+      "id": "PL-207",
+      "fpl_fixture_id": 207,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 21,
@@ -867,7 +888,8 @@
       "difficulty": 4
     },
     {
-      "id": "PL-22",
+      "id": "PL-218",
+      "fpl_fixture_id": 218,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 22,
@@ -909,7 +931,8 @@
       "difficulty": 4
     },
     {
-      "id": "PL-23",
+      "id": "PL-227",
+      "fpl_fixture_id": 227,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 23,
@@ -954,7 +977,8 @@
       "difficulty": 3
     },
     {
-      "id": "PL-24",
+      "id": "PL-231",
+      "fpl_fixture_id": 231,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 24,
@@ -975,7 +999,8 @@
       "difficulty": 5
     },
     {
-      "id": "PL-25",
+      "id": "PL-242",
+      "fpl_fixture_id": 242,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 25,
@@ -996,7 +1021,8 @@
       "difficulty": 2
     },
     {
-      "id": "PL-26",
+      "id": "PL-257",
+      "fpl_fixture_id": 257,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 26,
@@ -1017,7 +1043,8 @@
       "difficulty": 3
     },
     {
-      "id": "PL-27",
+      "id": "PL-270",
+      "fpl_fixture_id": 270,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 27,
@@ -1038,7 +1065,8 @@
       "difficulty": 3
     },
     {
-      "id": "PL-28",
+      "id": "PL-277",
+      "fpl_fixture_id": 277,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 28,
@@ -1059,7 +1087,8 @@
       "difficulty": 3
     },
     {
-      "id": "PL-29",
+      "id": "PL-287",
+      "fpl_fixture_id": 287,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 29,
@@ -1080,7 +1109,8 @@
       "difficulty": 2
     },
     {
-      "id": "PL-30",
+      "id": "PL-295",
+      "fpl_fixture_id": 295,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 30,
@@ -1101,7 +1131,8 @@
       "difficulty": 2
     },
     {
-      "id": "PL-31",
+      "id": "PL-307",
+      "fpl_fixture_id": 307,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 31,
@@ -1122,7 +1153,8 @@
       "difficulty": 3
     },
     {
-      "id": "PL-32",
+      "id": "PL-320",
+      "fpl_fixture_id": 320,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 32,
@@ -1143,7 +1175,8 @@
       "difficulty": 3
     },
     {
-      "id": "PL-33",
+      "id": "PL-326",
+      "fpl_fixture_id": 326,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 33,
@@ -1164,7 +1197,8 @@
       "difficulty": 4
     },
     {
-      "id": "PL-34",
+      "id": "PL-338",
+      "fpl_fixture_id": 338,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 34,
@@ -1185,7 +1219,8 @@
       "difficulty": 3
     },
     {
-      "id": "PL-35",
+      "id": "PL-347",
+      "fpl_fixture_id": 347,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 35,
@@ -1206,7 +1241,8 @@
       "difficulty": 5
     },
     {
-      "id": "PL-36",
+      "id": "PL-358",
+      "fpl_fixture_id": 358,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 36,
@@ -1227,7 +1263,8 @@
       "difficulty": 3
     },
     {
-      "id": "PL-37",
+      "id": "PL-363",
+      "fpl_fixture_id": 363,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 37,
@@ -1248,7 +1285,8 @@
       "difficulty": 4
     },
     {
-      "id": "PL-38",
+      "id": "PL-378",
+      "fpl_fixture_id": 378,
       "competition": "Premier League",
       "competition_code": "PL",
       "matchday": 38,

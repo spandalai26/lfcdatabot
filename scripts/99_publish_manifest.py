@@ -25,6 +25,7 @@ DATASETS = [
     ("schedule", "schedule.json", "Last 10 results & Next 10 fixtures across PL & CL"),
     ("attendance", "attendance.json", "Premier League home attendance & capacity comparison"),
     ("projection", "projection.json", "Monte Carlo season points & title/top-4 odds"),
+    ("prediction_log", "prediction_log.json", "Pre-kickoff Liverpool Premier League match prediction log (E1)"),
     ("news_ticker", "news_ticker.json", "Latest RSS news & squad updates for marquee"),
     ("transfers", "transfers.json", "Club signings, contracts, availability & LFC news"),
 ]

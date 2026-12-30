@@ -17,15 +17,66 @@ from typing import Any
 
 from config import ARCHIVE_DIR, PUBLIC_DATA_DIR, RAW_DIR, normalize_team_name, read_json, utc_now_iso, write_json
 
+MODEL_VERSION = "v1.0-xg-eb14"
 TRIALS = 3000
 SEED = 20261892  # Deterministic seed (LFC founded 1892)
 PL_PRIOR_GAMES = 14.0  # Continuous Bayesian prior weight (pseudo-matches)
 CL_PRIOR_GAMES = 6.0
+HOME_ADVANTAGE = 1.10
+AWAY_FACTOR = 0.90
+LAMBDA_MIN = 0.15
+LAMBDA_MAX = 4.50
+
+
+def _clamp_lambda(lam: float) -> float:
+    return max(LAMBDA_MIN, min(LAMBDA_MAX, lam))
+
+
+def match_lambdas(
+    ratings: dict[str, tuple[float, float, float, float]],
+    avg_gpg: float,
+    home: str,
+    away: str,
+) -> tuple[float, float]:
+    """Single source of truth for expected goals (lambda_home, lambda_away) shared by simulation & E1/E2."""
+    h_att, h_def, _, _ = ratings[home]
+    _, _, a_att, a_def = ratings[away]
+    lam_h = _clamp_lambda(avg_gpg * h_att * a_def * HOME_ADVANTAGE)
+    lam_a = _clamp_lambda(avg_gpg * a_att * h_def * AWAY_FACTOR)
+    return lam_h, lam_a
+
+
+def exact_poisson_probs(lam_h: float, lam_a: float, max_goals: int = 14) -> tuple[float, float, float]:
+    """Compute exact analytical Poisson (home_win_pct, draw_pct, away_win_pct) summing to exactly 100.0."""
+    pmf_h = [math.exp(-lam_h) * (lam_h**k) / math.factorial(k) for k in range(max_goals + 1)]
+    pmf_a = [math.exp(-lam_a) * (lam_a**k) / math.factorial(k) for k in range(max_goals + 1)]
+
+    p_h = p_d = p_a = 0.0
+    for gh, ph in enumerate(pmf_h):
+        for ga, pa in enumerate(pmf_a):
+            prob = ph * pa
+            if gh > ga:
+                p_h += prob
+            elif gh == ga:
+                p_d += prob
+            else:
+                p_a += prob
+
+    total = p_h + p_d + p_a or 1.0
+    raw_pcts = [p_h / total * 100.0, p_d / total * 100.0, p_a / total * 100.0]
+
+    # Largest-remainder rounding to 1 decimal place guarantees sum == 100.0 exactly
+    tenths = [int(math.floor(v * 10.0)) for v in raw_pcts]
+    remainder = 1000 - sum(tenths)
+    fracs = sorted(range(3), key=lambda i: (raw_pcts[i] * 10.0 - tenths[i]), reverse=True)
+    for i in range(remainder):
+        tenths[fracs[i]] += 1
+    return tenths[0] / 10.0, tenths[1] / 10.0, tenths[2] / 10.0
 
 
 def _poisson(lam: float, rng: random.Random) -> int:
     """Knuth Poisson draw for simulated match goals."""
-    lam = max(0.15, min(4.5, lam))
+    lam = _clamp_lambda(lam)
     limit = math.exp(-lam)
     k = 0
     p = 1.0
@@ -342,10 +393,9 @@ def run() -> dict[str, Any]:
 
         if uses_real_fixtures:
             for h, a in rem_pl_fixtures:
-                h_att, h_def, _, _ = ratings[h]
-                _, _, a_att, a_def = ratings[a]
-                hg = _poisson(avg_gpg * h_att * a_def * 1.10, rng)
-                ag = _poisson(avg_gpg * a_att * h_def * 0.90, rng)
+                lam_h, lam_a = match_lambdas(ratings, avg_gpg, h, a)
+                hg = _poisson(lam_h, rng)
+                ag = _poisson(lam_a, rng)
                 sim_gf[h] += hg
                 sim_gf[a] += ag
                 sim_gd[h] += hg - ag
@@ -418,6 +468,7 @@ def run() -> dict[str, Any]:
     payload = {
         "updated_at": utc_now_iso(),
         "season": pl_data.get("season", ""),
+        "model_version": MODEL_VERSION,
         "stale": False,
         "stale_since": None,
         "stale_reason": None,
