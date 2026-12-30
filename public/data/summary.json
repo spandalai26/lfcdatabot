@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T01:28:32Z",
-  "updated_display": "December 30, 2026 at 01:28 UTC",
+  "updated_at": "2026-12-30T06:06:38Z",
+  "updated_display": "December 30, 2026 at 06:06 UTC",
   "dateline_date": "December 30",
   "season": "2026-27",
   "phase": {
@@ -8,7 +8,7 @@
     "label": "Regular season",
     "pl_matches_played": 17,
     "cl_active": true,
-    "detected_at": "2026-12-30T01:28:32Z"
+    "detected_at": "2026-12-30T06:06:38Z"
   },
   "trend": "down",
   "trend_basis": "5-match PL xGD: +2.88 vs +4.57 prior 5 (-1.69)",
