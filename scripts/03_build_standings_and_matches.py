@@ -266,7 +266,7 @@ def _extract_matches_from_fpl(fpl_raw: dict[str, Any]) -> list[dict[str, Any]]:
         matches.append(
             {
                 "id": f"PL-{fid}",
-                "fpl_fixture_id": fid,
+                "fixture_id": fid,
                 "competition": "Premier League",
                 "competition_code": "PL",
                 "matchday": gw,
@@ -380,11 +380,13 @@ def _attach_archived_xg(
             if dt:
                 by_date_opp[(dt, th)] = (fid, xg, xga)
 
-    # Also build (opponent, home_away) -> fpl_fixture_id lookup from previous matches.json (covers upcoming matches on FPL outage)
+    # Also build (opponent, home_away) -> fixture_id lookup from previous matches.json (covers upcoming matches on FPL outage)
     prev_fid_by_opp_ha: dict[tuple[str, str], int] = {}
     for pm in (existing_matches or {}).get("matches") or []:
-        if pm.get("competition_code") == "PL" and pm.get("fpl_fixture_id") is not None:
-            prev_fid_by_opp_ha[(normalize_team_name(pm.get("opponent", "")), pm.get("home_away", ""))] = int(pm["fpl_fixture_id"])
+        if pm.get("competition_code") == "PL":
+            prev_fid = pm.get("fixture_id") if pm.get("fixture_id") is not None else pm.get("fpl_fixture_id")
+            if prev_fid is not None:
+                prev_fid_by_opp_ha[(normalize_team_name(pm.get("opponent", "")), pm.get("home_away", ""))] = int(prev_fid)
 
     for m in pl_matches:
         if m.get("competition_code") != "PL":
@@ -393,12 +395,18 @@ def _attach_archived_xg(
         ha = m.get("home_away", "")
         dt = (m.get("date") or "")[:10]
 
-        # Ensure every PL match carries integer fpl_fixture_id and unique PL-{fid} id (P3)
-        if m.get("fpl_fixture_id") is None:
+        # Normalize any legacy cached fpl_fixture_id key
+        if m.get("fixture_id") is None and m.get("fpl_fixture_id") is not None:
+            m["fixture_id"] = int(m.pop("fpl_fixture_id"))
+        else:
+            m.pop("fpl_fixture_id", None)
+
+        # Ensure every PL match carries integer fixture_id and unique PL-{fid} id (P3)
+        if m.get("fixture_id") is None:
             hit = by_date_opp.get((dt, opp)) or by_opp_ha.get((opp, ha))
             fid_found = hit[0] if hit else prev_fid_by_opp_ha.get((opp, ha))
             if fid_found is not None:
-                m["fpl_fixture_id"] = fid_found
+                m["fixture_id"] = fid_found
                 m["id"] = f"PL-{fid_found}"
 
         if m.get("status") != "FINISHED":
@@ -406,7 +414,7 @@ def _attach_archived_xg(
         if m.get("xg") is not None and m.get("xga") is not None:
             continue
 
-        fid_val = m.get("fpl_fixture_id")
+        fid_val = m.get("fixture_id")
         if fid_val is not None and int(fid_val) in by_fid:
             m["xg"], m["xga"] = by_fid[int(fid_val)]
         else:
@@ -664,7 +672,7 @@ def run() -> dict[str, Any]:
         if not cl_matches:
             cl_matches = [m for m in fallback_all if m["competition_code"] == "CL"]
 
-    # Attach real archived Opta xG/xGA & fpl_fixture_id to PL matches (works even during an FPL outage!)
+    # Attach real archived Opta xG/xGA & fixture_id to PL matches (works even during an FPL outage!)
     match_xg_archive = _load_match_xg_archive(season_label, fpl_raw)
     pl_matches = _attach_archived_xg(pl_matches, match_xg_archive, existing_matches)
 

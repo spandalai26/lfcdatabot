@@ -27,7 +27,7 @@
   "lead_text": "LIVERPOOL (December 30) — Liverpool sit 4th in the Premier League with 33 points (9-6-3, 1.83 PPG) through 18 matches, compared with 32 points at this stage in 2025-26. In their most recent outing (Premier League), Liverpool defeated Aston Villa 5-2 away. In the Champions League, Liverpool sit 7th (4W-0D-2L, 12 pts). In the Carabao Cup, Liverpool are 3W-0L (Active — Semifinals vs C Palace).",
   "last_match": {
     "id": "PL-171",
-    "fpl_fixture_id": 171,
+    "fixture_id": 171,
     "competition": "Premier League",
     "competition_code": "PL",
     "matchday": 18,
@@ -58,7 +58,7 @@
   },
   "next_match": {
     "id": "PL-187",
-    "fpl_fixture_id": 187,
+    "fixture_id": 187,
     "competition": "Premier League",
     "competition_code": "PL",
     "matchday": 19,
