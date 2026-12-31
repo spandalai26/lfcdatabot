@@ -228,39 +228,83 @@ def _club_recent_form(
     }
 
 
-def _extract_lfc_absences(squad_data: dict[str, Any]) -> dict[str, Any]:
-    """Extract Liverpool's injured, suspended, and doubtful players from squad.json."""
+def _extract_lfc_absences(squad_data: dict[str, Any], lfc_played: int = 0) -> dict[str, Any]:
+    """Extract Liverpool's injured, suspended, and doubtful players with E6 absence impact metrics."""
     players = squad_data.get("players") or []
+    avail_minutes = max(1, int(lfc_played) * 90) if lfc_played > 0 else max(
+        (int(p.get("minutes") or 0) for p in players), default=90
+    )
+    team_total_xgi = sum(float(p.get("xg") or 0.0) + float(p.get("xa") or 0.0) for p in players)
+
     absences: list[dict[str, Any]] = []
+    out_xgi = 0.0
+    doubtful_xgi = 0.0
+
     for p in players:
         st = str(p.get("status") or "a").lower()
         if st not in ABSENCE_ORDER:
             continue
+        pos = str(p.get("position") or "").upper()
+        is_def_or_gk = pos in ("DEF", "GKP")
+        mins = int(p.get("minutes") or 0)
+        min_share_pct = round((mins / avail_minutes) * 100.0, 1) if avail_minutes > 0 else 0.0
+        xgi = round(float(p.get("xg") or 0.0) + float(p.get("xa") or 0.0), 2)
+        xgi_share_pct = round((xgi / team_total_xgi) * 100.0, 1) if team_total_xgi > 0 else 0.0
+        xgi_per_90 = None if is_def_or_gk else round(float(p.get("xgi_per_90") or 0.0), 2)
+
+        if st in ("i", "s"):
+            out_xgi += xgi
+        elif st == "d":
+            doubtful_xgi += xgi
+
         absences.append(
             {
                 "id": p.get("id"),
                 "name": p.get("name") or p.get("web_name") or "",
                 "web_name": p.get("web_name") or p.get("name") or "",
-                "position": p.get("position") or "",
+                "position": pos,
                 "shirt_number": p.get("shirt_number"),
                 "status": st,
                 "status_label": ABSENCE_LABELS[st],
                 "news": (p.get("news") or "").strip(),
-                "minutes": int(p.get("minutes") or 0),
+                "minutes": mins,
+                "minutes_share_pct": min_share_pct,
+                "xgi": xgi,
+                "xgi_share_pct": xgi_share_pct,
+                "xgi_per_90": xgi_per_90,
+                "minutes_only": is_def_or_gk,
             }
         )
 
     absences.sort(key=lambda a: (ABSENCE_ORDER.get(a["status"], 9), -a["minutes"], a["name"]))
     counts = {
         "total": len(absences),
+        "out": sum(1 for a in absences if a["status"] in ("i", "s")),
         "suspended": sum(1 for a in absences if a["status"] == "s"),
         "injured": sum(1 for a in absences if a["status"] == "i"),
         "doubtful": sum(1 for a in absences if a["status"] == "d"),
     }
+    out_share = round((out_xgi / team_total_xgi) * 100.0, 1) if team_total_xgi > 0 else 0.0
+    doubtful_share = round((doubtful_xgi / team_total_xgi) * 100.0, 1) if team_total_xgi > 0 else 0.0
+    combined_share = round(((out_xgi + doubtful_xgi) / team_total_xgi) * 100.0, 1) if team_total_xgi > 0 else 0.0
+
     is_stale = bool(squad_data.get("stale"))
     stale_since = squad_data.get("stale_since") or (squad_data.get("updated_at") if is_stale else None)
     return {
         "counts": counts,
+        "available_minutes": avail_minutes,
+        "team_total_xgi": round(team_total_xgi, 2),
+        "impact": {
+            "out_xgi_share_pct": out_share,
+            "doubtful_xgi_share_pct": doubtful_share,
+            "combined_xgi_share_pct": combined_share,
+            "summary_out": f"Players out (injured or suspended) account for {out_share:.1f}% of Liverpool's xG + xA this season.",
+            "summary_doubtful": f"Doubtful players account for {doubtful_share:.1f}% of Liverpool's xG + xA this season.",
+            "framing_note": (
+                "Measures attacking output missing, not points lost. For defenders and goalkeepers, "
+                "minutes share is shown instead because xG + xA does not measure their value."
+            ),
+        },
         "players": absences,
         "note": "Model odds and expected goals are team-level ratings and do not adjust for individual player absences.",
         "source": squad_data.get("source", "Official FPL API"),
@@ -365,11 +409,13 @@ def run() -> dict[str, Any]:
     match_xg_archive = dict(match_xg_doc.get("fixtures") or {})
 
     pl_standings = pl_data.get("standings") or []
+    lfc_row = next((r for r in pl_standings if r.get("is_lfc")), None)
+    lfc_played = int(lfc_row.get("played") or 0) if lfc_row else 0
     all_matches = matches_data.get("matches") or []
     upcoming = [m for m in all_matches if m.get("status") != "FINISHED"]
     upcoming.sort(key=lambda m: (m.get("utc_date") or m.get("date") or "9999-99-99", m.get("id") or ""))
 
-    absences = _extract_lfc_absences(squad_data)
+    absences = _extract_lfc_absences(squad_data, lfc_played=lfc_played)
 
     if not upcoming:
         payload: dict[str, Any] = {

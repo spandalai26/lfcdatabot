@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-31T03:09:42Z",
+  "generated_at": "2026-12-31T03:16:50Z",
   "season": "2026-27",
   "phase": {
     "phase": "regular_season",
     "label": "Regular season",
     "pl_matches_played": 18,
     "cl_active": true,
-    "detected_at": "2026-12-31T00:00:58Z"
+    "detected_at": "2026-12-31T03:16:49Z"
   },
   "sources": {
     "premier_league": "Football-Data.org v4",
@@ -19,8 +19,8 @@
       "path": "./data/summary.json",
       "filename": "summary.json",
       "description": "Hero summary, dateline, and KPI cards",
-      "bytes": 5053,
-      "hash": "ed8337ab4f"
+      "bytes": 5305,
+      "hash": "e055feecbf"
     },
     "pl_standings": {
       "path": "./data/pl_standings.json",
@@ -117,8 +117,8 @@
       "path": "./data/next_match_preview.json",
       "filename": "next_match_preview.json",
       "description": "Next Liverpool match preview, scorelines, form, absences & Top-4 stakes (E2)",
-      "bytes": 10753,
-      "hash": "edf2ad04e1"
+      "bytes": 12702,
+      "hash": "ce159bc1d9"
     },
     "expected_points": {
       "path": "./data/expected_points.json",

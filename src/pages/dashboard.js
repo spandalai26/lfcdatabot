@@ -77,6 +77,43 @@ function formatLeadHtml(summary) {
   return `<span class="dateline">${escapeHtml(dateline)}</span>${body}`;
 }
 
+function renderHeroSummary(summary) {
+  const wc = summary.what_changed;
+  if (!wc?.has_comparison) {
+    return `<p class="hero-lead">${formatLeadHtml(summary)}</p>`;
+  }
+
+  const dateline = summary.dateline_date ? `LIVERPOOL (${summary.dateline_date}) — ` : '';
+  if (wc.quiet_week || !(wc.items || []).length) {
+    return `
+      <div class="hero-changes">
+        <p class="hero-changes-quiet">
+          <span class="dateline">${escapeHtml(dateline)}</span>${escapeHtml(wc.summary_text || 'Little has changed since the last match.')}
+        </p>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="hero-changes">
+      <div class="hero-changes-eyebrow">
+        <span class="dateline">${escapeHtml(dateline)}</span>What changed since the last match
+      </div>
+      <ul class="hero-changes-list">
+        ${wc.items
+          .map(
+            (item) => `
+          <li class="hero-change-item dir-${escapeHtml(item.direction || 'neutral')}">
+            <span class="change-dot" aria-hidden="true"></span>
+            <span>${escapeHtml(item.text)}</span>
+          </li>
+        `
+          )
+          .join('')}
+      </ul>
+    </div>
+  `;
+}
 function renderStaleBanner(isStale, staleSince, reason = '') {
   if (!isStale) return '';
   const sinceTxt = staleSince ? ` since ${escapeHtml(staleSince.replace('T', ' ').replace('Z', ' UTC'))}` : '';
@@ -632,7 +669,7 @@ export async function renderDashboard(root) {
     <section class="hero">
       ${renderTrendIcon(summary.trend, summary.trend_basis)}
       <h1>${escapeHtml(summary.headline)}</h1>
-      <p class="hero-lead">${formatLeadHtml(summary)}</p>
+      ${renderHeroSummary(summary)}
       <div class="hero-match-strip">
         ${
           lastM

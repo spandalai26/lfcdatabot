@@ -242,7 +242,8 @@ function renderPlPreviewBlocks(plFx, pred, stakes, form, options = {}) {
 
 function renderAbsencesSection(absences) {
   const players = absences?.players || [];
-  const counts = absences?.counts || { total: 0, suspended: 0, injured: 0, doubtful: 0 };
+  const counts = absences?.counts || { total: 0, out: 0, suspended: 0, injured: 0, doubtful: 0 };
+  const impact = absences?.impact || null;
 
   const summaryBits = [];
   if (counts.suspended) summaryBits.push(`${counts.suspended} suspended`);
@@ -250,47 +251,78 @@ function renderAbsencesSection(absences) {
   if (counts.doubtful) summaryBits.push(`${counts.doubtful} doubtful`);
   const summaryText = summaryBits.length ? summaryBits.join(' · ') : 'No injured, suspended, or doubtful players reported';
 
+  const impactStripHtml =
+    impact && players.length
+      ? `
+        <div class="absence-impact-grid">
+          <div class="absence-impact-card is-out">
+            <div class="absence-impact-label">Out (injured or suspended)</div>
+            <div class="absence-impact-val">${fmtNum(impact.out_xgi_share_pct, 1)}%</div>
+            <div class="absence-impact-sub">of Liverpool's xG + xA this season (${counts.out ?? counts.injured + counts.suspended} ${(counts.out ?? counts.injured + counts.suspended) === 1 ? 'player' : 'players'})</div>
+          </div>
+          <div class="absence-impact-card is-doubtful">
+            <div class="absence-impact-label">Doubtful</div>
+            <div class="absence-impact-val">${fmtNum(impact.doubtful_xgi_share_pct, 1)}%</div>
+            <div class="absence-impact-sub">of Liverpool's xG + xA this season (${counts.doubtful} ${counts.doubtful === 1 ? 'player' : 'players'})</div>
+          </div>
+        </div>
+      `
+      : '';
+
   return `
     <div class="chart-block">
       <div class="chart-header-row">
         <div>
-          <div class="chart-title">Liverpool absences</div>
+          <div class="chart-title">Liverpool absences &amp; output missing</div>
           <p class="chart-subtitle">${escapeHtml(summaryText)} (from FPL / squad availability feed).</p>
         </div>
       </div>
 
       ${renderStaleBanner(absences?.stale, absences?.stale_since, 'FPL availability feed unavailable — showing last verified injury news')}
+      ${impactStripHtml}
 
       ${
         players.length
           ? `
         <div class="table-wrap">
-          <table class="data-table">
+          <table class="data-table absences-table">
             <thead>
               <tr>
                 <th>Player</th>
-                <th>Pos</th>
+                <th class="hide-sm">Pos</th>
                 <th>Status</th>
-                <th>Details</th>
-                <th class="num hide-sm">PL Min</th>
+                <th class="num">% Min</th>
+                <th class="num">xG+xA/90</th>
+                <th class="hide-sm">Details</th>
               </tr>
             </thead>
             <tbody>
               ${players
-                .map(
-                  (p) => `
+                .map((p) => {
+                  const minShareTxt =
+                    p.minutes_share_pct != null ? `${Math.round(Number(p.minutes_share_pct))}%` : '—';
+                  const xgi90Cell = p.minutes_only
+                    ? '<span class="minutes-only-tag" title="Defenders &amp; goalkeepers: minutes share only">Min only</span>'
+                    : p.xgi_per_90 != null
+                      ? `<strong>${fmtNum(p.xgi_per_90, 2)}</strong>`
+                      : '—';
+                  return `
                 <tr>
-                  <td>
-                    ${p.shirt_number != null ? `<span class="shirt-num">${p.shirt_number}</span>` : ''}
-                    <strong>${escapeHtml(p.name)}</strong>
+                  <td class="xpts-opp-cell">
+                    <div>
+                      ${p.shirt_number != null ? `<span class="shirt-num">${p.shirt_number}</span>` : ''}
+                      <strong>${escapeHtml(p.name)}</strong>
+                    </div>
+                    <div class="show-sm-block scorecard-subline">${escapeHtml(p.position)} · ${escapeHtml(p.news || p.status_label)}</div>
                   </td>
-                  <td style="color:#64748b;">${escapeHtml(p.position)}</td>
+                  <td class="hide-sm" style="color:#64748b;">${escapeHtml(p.position)}</td>
                   <td><span class="status-pill status-${escapeHtml(p.status)}">${escapeHtml(p.status_label)}</span></td>
-                  <td style="white-space:normal;color:#4b5563;">${escapeHtml(p.news || p.status_label)}</td>
-                  <td class="num hide-sm">${fmtNum(p.minutes)}</td>
+                  <td class="num"><strong>${minShareTxt}</strong></td>
+                  <td class="num">${xgi90Cell}</td>
+                  <td class="hide-sm" style="white-space:normal;color:#4b5563;">${escapeHtml(p.news || p.status_label)}</td>
                 </tr>
-              `
-                )
+              `;
+                })
                 .join('')}
             </tbody>
           </table>
@@ -300,7 +332,8 @@ function renderAbsencesSection(absences) {
       }
 
       <p class="absence-disclaimer">
-        <strong>Note:</strong> ${escapeHtml(absences?.note || 'Model odds do not adjust for absences.')}
+        <strong>Note:</strong> ${escapeHtml(impact?.framing_note || 'Measures attacking output missing, not points lost.')}
+        ${escapeHtml(absences?.note || 'Model odds do not adjust for absences.')}
       </p>
     </div>
   `;

@@ -1,0 +1,117 @@
+{
+  "season": "2026-27",
+  "updated_at": "2026-12-31T03:16:49Z",
+  "snapshots": [
+    {
+      "recorded_at": "2026-12-31T03:16:49Z",
+      "date": "2026-12-31",
+      "lfc_played": 18,
+      "last_lfc_fixture_id": 171,
+      "last_lfc_opponent": "Aston Villa",
+      "last_lfc_result": "W",
+      "last_lfc_score": "5-2",
+      "position": 4,
+      "points": 33,
+      "gap_to_4th": 3,
+      "fourth_pts": 33,
+      "fifth_pts": 30,
+      "top4_pct": 58.0,
+      "model_version": "v1.0-xg-eb14",
+      "rolling_5_xgd": 2.04,
+      "xg_matches_count": 18,
+      "availability_stale": false,
+      "regular_availability": {
+        "350": {
+          "name": "A.Becker",
+          "position": "GKP",
+          "status": "a",
+          "minutes_share_pct": 100.0
+        },
+        "362": {
+          "name": "Jacquet",
+          "position": "DEF",
+          "status": "a",
+          "minutes_share_pct": 97.7
+        },
+        "366": {
+          "name": "Wirtz",
+          "position": "MID",
+          "status": "a",
+          "minutes_share_pct": 88.3
+        },
+        "379": {
+          "name": "Isak",
+          "position": "FWD",
+          "status": "a",
+          "minutes_share_pct": 86.6
+        },
+        "358": {
+          "name": "Kerkez",
+          "position": "DEF",
+          "status": "a",
+          "minutes_share_pct": 85.2
+        },
+        "368": {
+          "name": "Szoboszlai",
+          "position": "MID",
+          "status": "a",
+          "minutes_share_pct": 78.9
+        },
+        "372": {
+          "name": "Mac Allister",
+          "position": "MID",
+          "status": "a",
+          "minutes_share_pct": 78.8
+        },
+        "356": {
+          "name": "Virgil",
+          "position": "DEF",
+          "status": "d",
+          "minutes_share_pct": 77.8
+        },
+        "579": {
+          "name": "Araujo",
+          "position": "DEF",
+          "status": "a",
+          "minutes_share_pct": 74.0
+        },
+        "627": {
+          "name": "Barcola",
+          "position": "MID",
+          "status": "d",
+          "minutes_share_pct": 59.6
+        },
+        "377": {
+          "name": "Munoz",
+          "position": "MID",
+          "status": "d",
+          "minutes_share_pct": 50.5
+        },
+        "367": {
+          "name": "Gakpo",
+          "position": "MID",
+          "status": "d",
+          "minutes_share_pct": 48.0
+        },
+        "375": {
+          "name": "Nyoni",
+          "position": "MID",
+          "status": "a",
+          "minutes_share_pct": 44.4
+        },
+        "369": {
+          "name": "Ngumoha",
+          "position": "MID",
+          "status": "a",
+          "minutes_share_pct": 34.6
+        },
+        "357": {
+          "name": "Frimpong",
+          "position": "DEF",
+          "status": "a",
+          "minutes_share_pct": 26.3
+        }
+      }
+    }
+  ]
+}

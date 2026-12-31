@@ -6,11 +6,296 @@ Output:
 
 from __future__ import annotations
 
+import json
 from datetime import datetime, timezone
 from typing import Any
 
-from config import PUBLIC_DATA_DIR, read_json, utc_now_iso, write_json
+from config import ARCHIVE_DIR, PUBLIC_DATA_DIR, read_json, utc_now_iso, write_json
 from season_phase import detect_season_phase
+
+REGULAR_MINUTES_SHARE_PCT = 25.0
+MIN_POS_CHANGE = 1
+MIN_GAP_CHANGE = 2
+MIN_TOP4_CHANGE_PP = 2.0  # Strictly > 2.0 percentage points
+MIN_XGD_CHANGE = 1.5
+
+
+def _write_if_changed(path, payload: dict[str, Any]) -> bool:
+    text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return True
+
+
+def _compute_gap_to_4th(pl_standings: list[dict[str, Any]], lfc_pl: dict[str, Any]) -> tuple[int, int | None, int | None]:
+    """Return (signed_gap, fourth_pts, fifth_pts):
+    +N if in Top 4 (points clear of 5th), -N if outside Top 4 (points behind 4th).
+    """
+    fourth = next((r for r in pl_standings if int(r.get("position") or 0) == 4), None)
+    fifth = next((r for r in pl_standings if int(r.get("position") or 0) == 5), None)
+    fourth_pts = int(fourth["points"]) if fourth else None
+    fifth_pts = int(fifth["points"]) if fifth else None
+    lfc_pts = int(lfc_pl["points"])
+    lfc_pos = int(lfc_pl["position"])
+    if lfc_pos <= 4 and fifth_pts is not None:
+        return lfc_pts - fifth_pts, fourth_pts, fifth_pts
+    if lfc_pos > 4 and fourth_pts is not None:
+        return lfc_pts - fourth_pts, fourth_pts, fifth_pts
+    return 0, fourth_pts, fifth_pts
+
+
+def _extract_regular_availability(players: list[dict[str, Any]], lfc_played: int) -> dict[str, dict[str, Any]]:
+    """Capture availability status for regular-minutes players (>=25% of available league minutes)."""
+    avail_mins = max(1, int(lfc_played) * 90)
+    out: dict[str, dict[str, Any]] = {}
+    for p in players:
+        mins = int(p.get("minutes") or 0)
+        share = round((mins / avail_mins) * 100.0, 1)
+        if share < REGULAR_MINUTES_SHARE_PCT:
+            continue
+        pid = str(p.get("id") or p.get("web_name") or p.get("name"))
+        out[pid] = {
+            "name": p.get("web_name") or p.get("name") or "",
+            "position": p.get("position") or "",
+            "status": str(p.get("status") or "a").lower(),
+            "minutes_share_pct": share,
+        }
+    return out
+
+
+def _format_name_list(names: list[str]) -> str:
+    if not names:
+        return ""
+    if len(names) == 1:
+        return names[0]
+    if len(names) == 2:
+        return f"{names[0]} and {names[1]}"
+    return ", ".join(names[:-1]) + f" and {names[-1]}"
+
+
+def _update_home_snapshots_and_what_changed(
+    season: str,
+    pl_data: dict[str, Any],
+    pl_standings: list[dict[str, Any]],
+    lfc_pl: dict[str, Any],
+    last_pl: dict[str, Any] | None,
+    proj_data: dict[str, Any],
+    squad_data: dict[str, Any],
+    rolling_5_xgd: float,
+    xg_count: int,
+    now_iso: str,
+) -> dict[str, Any]:
+    """E6: Persist pre-matchday snapshot in data/archive/home_snapshots_<season>.json and rank changes."""
+    slug = season.replace("-", "_")
+    archive_path = ARCHIVE_DIR / f"home_snapshots_{slug}.json"
+    archive_doc = read_json(archive_path) or {
+        "season": season,
+        "updated_at": now_iso,
+        "snapshots": [],
+    }
+    snapshots: list[dict[str, Any]] = list(archive_doc.get("snapshots") or [])
+
+    lfc_played = int(lfc_pl.get("played") or 0)
+    gap_to_4th, fourth_pts, fifth_pts = _compute_gap_to_4th(pl_standings, lfc_pl)
+    players = squad_data.get("players") or []
+    reg_avail = _extract_regular_availability(players, lfc_played)
+
+    cur_snap = {
+        "recorded_at": now_iso,
+        "date": now_iso[:10],
+        "lfc_played": lfc_played,
+        "last_lfc_fixture_id": last_pl.get("fixture_id") if last_pl else None,
+        "last_lfc_opponent": last_pl.get("opponent") if last_pl else None,
+        "last_lfc_result": last_pl.get("result") if last_pl else None,
+        "last_lfc_score": f"{last_pl.get('gf')}-{last_pl.get('ga')}" if last_pl and last_pl.get("gf") is not None else None,
+        "position": int(lfc_pl["position"]),
+        "points": int(lfc_pl["points"]),
+        "gap_to_4th": gap_to_4th,
+        "fourth_pts": fourth_pts,
+        "fifth_pts": fifth_pts,
+        "top4_pct": float(proj_data["top4_pct"]) if proj_data.get("top4_pct") is not None else None,
+        "model_version": proj_data.get("model_version") or "",
+        "rolling_5_xgd": rolling_5_xgd,
+        "xg_matches_count": xg_count,
+        "availability_stale": bool(squad_data.get("stale")),
+        "regular_availability": reg_avail,
+    }
+
+    is_fresh_core = (
+        not bool(pl_data.get("stale"))
+        and not bool(proj_data.get("stale"))
+        and bool((proj_data.get("model_meta") or {}).get("schedule_integrity_verified"))
+    )
+
+    if is_fresh_core and lfc_played > 0:
+        if not snapshots or lfc_played > int(snapshots[-1].get("lfc_played") or 0):
+            snapshots.append(cur_snap)
+            archive_doc["season"] = season
+            archive_doc["updated_at"] = now_iso
+            archive_doc["snapshots"] = snapshots
+            _write_if_changed(archive_path, archive_doc)
+        elif lfc_played == int(snapshots[-1].get("lfc_played") or 0):
+            # Keep the current matchday's snapshot fresh until Liverpool's next match completes
+            # (prior matchdays remain permanently frozen)
+            prev_last = dict(snapshots[-1])
+            cmp_a = {k: v for k, v in prev_last.items() if k not in ("recorded_at", "date")}
+            cmp_b = {k: v for k, v in cur_snap.items() if k not in ("recorded_at", "date")}
+            if cmp_a != cmp_b:
+                snapshots[-1] = cur_snap
+                archive_doc["season"] = season
+                archive_doc["updated_at"] = now_iso
+                archive_doc["snapshots"] = snapshots
+                _write_if_changed(archive_path, archive_doc)
+
+    # Compare against the latest frozen snapshot from BEFORE Liverpool's current matchday
+    prior_snaps = [s for s in snapshots if int(s.get("lfc_played") or 0) < lfc_played]
+    prev_snap = prior_snaps[-1] if prior_snaps else None
+
+    if prev_snap is None:
+        return {
+            "has_comparison": False,
+            "quiet_week": False,
+            "baseline_saved": len(snapshots) > 0,
+            "baseline_played": snapshots[-1]["lfc_played"] if snapshots else None,
+            "compared_to_played": None,
+            "compared_to_opponent": None,
+            "summary_text": None,
+            "items": [],
+        }
+
+    candidates: list[dict[str, Any]] = []
+
+    # 1. League position (min >= 1 place)
+    pos_delta = int(prev_snap["position"]) - int(cur_snap["position"])  # + = climbed up
+    if abs(pos_delta) >= MIN_POS_CHANGE:
+        verb = "Climbed" if pos_delta > 0 else "Dropped"
+        candidates.append(
+            {
+                "key": "position",
+                "direction": "up" if pos_delta > 0 else "down",
+                "score": abs(pos_delta) * 1.2,
+                "text": f"{verb} from {_ordinal(prev_snap['position'])} to {_ordinal(cur_snap['position'])} in the Premier League",
+            }
+        )
+
+    # 2. Gap to 4th (min >= 2 pts, or crossed the Top-4 cutline)
+    prev_gap = int(prev_snap.get("gap_to_4th") or 0)
+    cur_gap = int(cur_snap["gap_to_4th"])
+    gap_delta = cur_gap - prev_gap
+    crossed_cutline = (int(prev_snap["position"]) <= 4) != (int(cur_snap["position"]) <= 4)
+    if abs(gap_delta) >= MIN_GAP_CHANGE or crossed_cutline:
+        if int(cur_snap["position"]) <= 4:
+            if cur_gap > 0:
+                gap_txt = f"Top-4 cushion is now {cur_gap} {'point' if cur_gap == 1 else 'points'} clear of 5th"
+            else:
+                gap_txt = "Level on points with 5th place on the Top-4 cutline"
+        else:
+            behind = abs(cur_gap)
+            gap_txt = f"Now {behind} {'point' if behind == 1 else 'points'} behind 4th place"
+        candidates.append(
+            {
+                "key": "gap_to_4th",
+                "direction": "up" if gap_delta > 0 else ("down" if gap_delta < 0 else "neutral"),
+                "score": max(abs(gap_delta) / 2.0, 1.1 if crossed_cutline else 0.0),
+                "text": gap_txt,
+            }
+        )
+
+    # 3. Top-4 odds (min > 2.0 pts, same model_version, not stale)
+    if (
+        not bool(proj_data.get("stale"))
+        and cur_snap["top4_pct"] is not None
+        and prev_snap.get("top4_pct") is not None
+        and cur_snap["model_version"] == prev_snap.get("model_version")
+    ):
+        top4_delta = round(cur_snap["top4_pct"] - float(prev_snap["top4_pct"]), 1)
+        if abs(top4_delta) > MIN_TOP4_CHANGE_PP:
+            verb = "rose" if top4_delta > 0 else "fell"
+            candidates.append(
+                {
+                    "key": "top4_odds",
+                    "direction": "up" if top4_delta > 0 else "down",
+                    "score": abs(top4_delta) / 3.0,
+                    "text": f"Top-4 odds {verb} {abs(top4_delta):.1f} points to {cur_snap['top4_pct']:.1f}%",
+                }
+            )
+
+    # 4. Five-match xG difference (min >= 1.5 xGD, only when new xG arrived)
+    if cur_snap["xg_matches_count"] > int(prev_snap.get("xg_matches_count") or 0):
+        xgd_delta = round(cur_snap["rolling_5_xgd"] - float(prev_snap.get("rolling_5_xgd") or 0.0), 2)
+        if abs(xgd_delta) >= MIN_XGD_CHANGE:
+            verb = "improved" if xgd_delta > 0 else "dropped"
+            candidates.append(
+                {
+                    "key": "rolling_5_xgd",
+                    "direction": "up" if xgd_delta > 0 else "down",
+                    "score": abs(xgd_delta) / 1.5,
+                    "text": f"Five-match xG difference {verb} to {cur_snap['rolling_5_xgd']:+.2f} (from {float(prev_snap['rolling_5_xgd']):+.2f})",
+                }
+            )
+
+    # 5. Regular-minutes player availability (only when neither snapshot is stale)
+    if not cur_snap["availability_stale"] and not bool(prev_snap.get("availability_stale")):
+        prev_reg = prev_snap.get("regular_availability") or {}
+        cur_reg = cur_snap["regular_availability"]
+        all_pids = sorted(set(prev_reg.keys()) | set(cur_reg.keys()))
+        newly_out: list[str] = []
+        newly_doubtful: list[str] = []
+        returned: list[str] = []
+        for pid in all_pids:
+            # Only consider players who qualify as regular-minutes in either snapshot
+            p_prev = prev_reg.get(pid)
+            p_cur = cur_reg.get(pid)
+            if not p_prev or not p_cur:
+                continue
+            s_prev = p_prev.get("status", "a")
+            s_cur = p_cur.get("status", "a")
+            if s_prev == s_cur:
+                continue
+            name = p_cur.get("name") or p_prev.get("name") or ""
+            if s_cur in ("i", "s") and s_prev in ("a", "d"):
+                newly_out.append(name)
+            elif s_cur == "d" and s_prev == "a":
+                newly_doubtful.append(name)
+            elif s_cur == "a" and s_prev in ("i", "s", "d"):
+                returned.append(name)
+
+        clauses: list[str] = []
+        if newly_out:
+            clauses.append(f"{_format_name_list(newly_out)} ruled out")
+        if newly_doubtful:
+            clauses.append(f"{_format_name_list(newly_doubtful)} listed as doubtful")
+        if returned:
+            clauses.append(f"{_format_name_list(returned)} returned to available")
+
+        if clauses:
+            avail_score = len(newly_out) * 1.4 + len(returned) * 1.1 + len(newly_doubtful) * 0.9
+            avail_dir = "down" if (newly_out or newly_doubtful) and not returned else ("up" if returned and not newly_out else "neutral")
+            candidates.append(
+                {
+                    "key": "availability",
+                    "direction": avail_dir,
+                    "score": avail_score,
+                    "text": "Squad availability: " + "; ".join(clauses),
+                }
+            )
+
+    candidates.sort(key=lambda c: -c["score"])
+    selected = [{"key": c["key"], "direction": c["direction"], "text": c["text"]} for c in candidates[:3]]
+    quiet_week = len(selected) == 0
+
+    return {
+        "has_comparison": True,
+        "quiet_week": quiet_week,
+        "baseline_saved": True,
+        "baseline_played": cur_snap["lfc_played"],
+        "compared_to_played": prev_snap["lfc_played"],
+        "compared_to_opponent": prev_snap.get("last_lfc_opponent"),
+        "summary_text": "Little has changed since the last match." if quiet_week else None,
+        "items": selected,
+    }
 
 
 def _ordinal(n: int) -> str:
@@ -173,13 +458,27 @@ def run() -> dict[str, Any]:
         cup_clause = f" In the Carabao Cup, Liverpool are {efl['won']}W-{efl['lost']}L ({efl['status']})."
 
     phase_info = detect_season_phase(matches)
+    now_iso = utc_now_iso()
+    what_changed = _update_home_snapshots_and_what_changed(
+        season=season,
+        pl_data=pl_data,
+        pl_standings=pl_standings,
+        lfc_pl=lfc_pl,
+        last_pl=last_pl,
+        proj_data=proj_data,
+        squad_data=squad_data,
+        rolling_5_xgd=rolling_5_xgd,
+        xg_count=xg_count,
+        now_iso=now_iso,
+    )
 
     summary = {
-        "updated_at": utc_now_iso(),
+        "updated_at": now_iso,
         "updated_display": updated_display,
         "dateline_date": now_str,
         "season": season,
         "phase": phase_info,
+        "what_changed": what_changed,
         "trend": trend,
         "trend_basis": trend_basis,
         "rolling_5_xg": rolling_5_xg,
