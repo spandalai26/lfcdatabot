@@ -3,8 +3,9 @@
  * (and future E3/E4/E5/E6 match-level analytics).
  */
 
+import { renderExpectedPointsChart } from '../charts/expectedPointsChart.js';
 import { renderScorelinesChart, renderWdlBar } from '../charts/matchPreviewCharts.js';
-import { loadDataset } from '../lib/dataLoader.js';
+import { loadAllDatasets } from '../lib/dataLoader.js';
 import {
   escapeHtml,
   fmtLocalKickoff,
@@ -302,18 +303,142 @@ function renderAbsencesSection(absences) {
   `;
 }
 
-export async function renderMatches(root) {
-  const preview = await loadDataset('next_match_preview');
-  const fx = preview.fixture;
+function renderExpectedPointsSection(xptsData) {
+  if (!xptsData?.matches?.length) return '';
+  const rowsNewest = [...xptsData.matches].reverse();
+  const diff = Number(xptsData.points_diff || 0);
+  const diffSub =
+    diff >= 1.0
+      ? 'Ahead of chances created'
+      : diff <= -1.0
+        ? 'Behind chances created'
+        : 'Closely aligned with chances';
+  const vc = xptsData.verdict_counts || { lfc: 0, even: 0, opp: 0 };
+  const partialNote =
+    xptsData.matches_with_xg < xptsData.matches_played
+      ? ` (${xptsData.matches_with_xg} of ${xptsData.matches_played} matches with verified xG)`
+      : '';
 
-  if (!preview.has_next_match || !fx) {
+  return `
+    <section class="dashboard-section" id="sec-xpts">
+      <div class="section-header">
+        <h2>Expected points (xPts)</h2>
+        <p>
+          Whether Premier League results match the chances created${escapeHtml(partialNote)}.
+          Verdicts: <strong>${vc.lfc}</strong> favoured Liverpool · <strong>${vc.even}</strong> even · <strong>${vc.opp}</strong> favoured opponent.
+        </p>
+      </div>
+
+      <div class="kpi-grid xpts-kpi-grid">
+        <div class="kpi-card tone-primary">
+          <div class="kpi-label">Actual points</div>
+          <div class="kpi-value">${xptsData.actual_points_xg_scope ?? xptsData.actual_points}</div>
+          <div class="kpi-sub">${xptsData.matches_with_xg} Premier League matches</div>
+        </div>
+        <div class="kpi-card tone-teal">
+          <div class="kpi-label">Expected points (xPts)</div>
+          <div class="kpi-value">${fmtNum(xptsData.expected_points, 1)}</div>
+          <div class="kpi-sub">Poisson model from match xG</div>
+        </div>
+        <div class="kpi-card tone-${diff >= 0 ? 'teal' : 'alert'}">
+          <div class="kpi-label">Actual vs. expected</div>
+          <div class="kpi-value">${fmtSigned(diff, 1)}</div>
+          <div class="kpi-sub">${escapeHtml(diffSub)}</div>
+        </div>
+      </div>
+
+      <div class="chart-block" style="margin-top:18px;">
+        <div class="chart-title">Cumulative expected points vs. actual points</div>
+        <p class="chart-subtitle">
+          Solid <span class="pill pill-red">Actual points</span> compared with dashed
+          <span class="pill pill-teal">Expected points (xPts)</span> across the campaign. Hover any match for details.
+        </p>
+        <div class="chart-svg-wrap" id="chart-cum-xpts" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="chart-block" style="margin-bottom:14px;">
+        <div class="chart-title">Match-by-match expected points</div>
+        <p class="chart-subtitle">Newest match first. Win, draw and loss odds are derived from each match's xG and xGA using the same Poisson method as the season model.</p>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="data-table xpts-table">
+            <thead>
+              <tr>
+                <th>GW</th>
+                <th>Opponent</th>
+                <th>Venue</th>
+                <th class="num">Score</th>
+                <th class="num">xG</th>
+                <th class="num">xPts</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsNewest
+                .map(
+                  (m) => `
+                <tr>
+                  <td style="color:#64748b;">${m.matchday || '—'}</td>
+                  <td class="xpts-opp-cell">
+                    <strong>${escapeHtml(m.opponent)}</strong>
+                    ${m.note ? `<div class="match-context-note">${escapeHtml(m.note)}</div>` : ''}
+                  </td>
+                  <td><span class="venue-tag venue-${escapeHtml(m.home_away)}">${escapeHtml(m.venue)}</span></td>
+                  <td class="num">
+                    <span class="fdot fdot-${escapeHtml(m.result)}" style="margin-right:5px;">${escapeHtml(m.result)}</span>
+                    <strong>${m.gf}-${m.ga}</strong>
+                  </td>
+                  <td class="num">
+                    ${m.xg != null && m.xga != null ? `${fmtNum(m.xg, 2)}–${fmtNum(m.xga, 2)}` : '—'}
+                  </td>
+                  <td class="num"><strong>${m.xpts != null ? fmtNum(m.xpts, 2) : '—'}</strong></td>
+                  <td>
+                    ${
+                      m.verdict
+                        ? `<span class="verdict-pill verdict-${escapeHtml(m.verdict_code)}">${escapeHtml(m.verdict)}</span>`
+                        : '<span class="pill pill-gray">xG pending</span>'
+                    }
+                  </td>
+                </tr>
+              `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+        <p class="xpts-caveat">
+          <strong>Note:</strong> ${escapeHtml(xptsData.game_state_note || 'xG ignores game state. A team that leads early often stops creating.')}
+          Verdicts reflect a &plusmn;${Math.round(Number(xptsData.verdict_margin_pp || 20))} percentage-point Poisson win-probability margin.
+        </p>
+      </div>
+    </section>
+  `;
+}
+
+export async function renderMatches(root) {
+  const { next_match_preview: preview, expected_points: xptsData } = await loadAllDatasets([
+    'next_match_preview',
+    'expected_points',
+  ]);
+  const fx = preview?.fixture;
+
+  const jumpNavHtml = `
+    <nav class="section-jump-nav" aria-label="Jump to matches section">
+      <button class="jump-btn active" data-jump="sec-next-match">Next match</button>
+      <button class="jump-btn" data-jump="sec-absences">Absences</button>
+      <button class="jump-btn" data-jump="sec-xpts">Expected points (xPts)</button>
+    </nav>
+  `;
+
+  if (!preview?.has_next_match || !fx) {
     root.innerHTML = `
       <div class="section-header">
         <h1>Matches</h1>
-        <p>Next-match preview and match-level model breakdown.</p>
+        <p>Next-match preview and match-by-match expected points.</p>
       </div>
-      <div class="info-box">${escapeHtml(preview.model_note || 'No upcoming Liverpool fixtures are currently scheduled.')}</div>
+      <div class="info-box">${escapeHtml(preview?.model_note || 'No upcoming Liverpool fixtures are currently scheduled.')}</div>
+      ${renderExpectedPointsSection(xptsData)}
     `;
+    renderExpectedPointsChart(root.querySelector('#chart-cum-xpts'), xptsData);
     return;
   }
 
@@ -335,30 +460,36 @@ export async function renderMatches(root) {
     root.innerHTML = `
       <div class="section-header">
         <h1>Matches</h1>
-        <p>Next Liverpool fixture, upcoming Premier League outlook, and squad availability.</p>
+        <p>Next Liverpool fixture, upcoming Premier League outlook, squad availability, and season expected points.</p>
       </div>
+
+      ${jumpNavHtml}
 
       ${renderStaleBanner(preview.stale, preview.stale_since, preview.stale_reason)}
 
-      <section class="match-hero-card">
-        <div class="pl-section-eyebrow">Next match</div>
-        <div class="match-hero-badges">
-          <span class="comp-tag comp-${escapeHtml(fx.competition_code)}">${escapeHtml(fx.competition_code)}</span>
-          <span class="venue-tag venue-${escapeHtml(fx.lfc_venue)}">${escapeHtml(fx.venue)}</span>
-          <span class="match-hero-sub">${escapeHtml(subParts.join(' · '))}</span>
-        </div>
-        <h2 class="match-hero-title">${escapeHtml(fixtureTitle)}</h2>
-        <div class="match-hero-kickoff">${escapeHtml(kickoffLocal)} <span class="kickoff-tz-note">(your local time)</span></div>
-        <div class="info-box" style="margin:16px 0 0;">
-          <strong>League-only model:</strong> ${escapeHtml(preview.model_note || 'The prediction model covers Premier League matches only.')}
-        </div>
-      </section>
+      <div id="sec-next-match" style="scroll-margin-top:112px;">
+        <section class="match-hero-card">
+          <div class="pl-section-eyebrow">Next match</div>
+          <div class="match-hero-badges">
+            <span class="comp-tag comp-${escapeHtml(fx.competition_code)}">${escapeHtml(fx.competition_code)}</span>
+            <span class="venue-tag venue-${escapeHtml(fx.lfc_venue)}">${escapeHtml(fx.venue)}</span>
+            <span class="match-hero-sub">${escapeHtml(subParts.join(' · '))}</span>
+          </div>
+          <h2 class="match-hero-title">${escapeHtml(fixtureTitle)}</h2>
+          <div class="match-hero-kickoff">${escapeHtml(kickoffLocal)} <span class="kickoff-tz-note">(your local time)</span></div>
+          <div class="info-box" style="margin:16px 0 0;">
+            <strong>League-only model:</strong> ${escapeHtml(preview.model_note || 'The prediction model covers Premier League matches only.')}
+          </div>
+        </section>
 
-      ${plFx ? renderPlPreviewBlocks(plFx, pred, stakes, form, { isSecondary: true }) : ''}
+        ${plFx ? renderPlPreviewBlocks(plFx, pred, stakes, form, { isSecondary: true }) : ''}
+      </div>
 
-      <section class="dashboard-section" style="margin-bottom:24px;">
+      <section class="dashboard-section" id="sec-absences" style="margin-bottom:24px;">
         ${renderAbsencesSection(preview.absences)}
       </section>
+
+      ${renderExpectedPointsSection(xptsData)}
     `;
 
     if (plFx && pred) {
@@ -367,28 +498,47 @@ export async function renderMatches(root) {
     if (plFx && preview.scorelines?.length) {
       renderScorelinesChart(root.querySelector('#preview-scorelines'), preview.scorelines, plFx);
     }
-    return;
+    renderExpectedPointsChart(root.querySelector('#chart-cum-xpts'), xptsData);
+  } else {
+    root.innerHTML = `
+      <div class="section-header">
+        <h1>Matches</h1>
+        <p>Pre-match outlook, Poisson scorelines, recent xG form, absences, Top-4 stakes, and season expected points.</p>
+      </div>
+
+      ${jumpNavHtml}
+
+      ${renderStaleBanner(preview.stale, preview.stale_since, preview.stale_reason)}
+
+      <div id="sec-next-match" style="scroll-margin-top:112px;">
+        ${renderPlPreviewBlocks(fx, pred, stakes, form, { isSecondary: false })}
+      </div>
+
+      <section class="dashboard-section" id="sec-absences" style="margin-bottom:24px;">
+        ${renderAbsencesSection(preview.absences)}
+      </section>
+
+      ${renderExpectedPointsSection(xptsData)}
+    `;
+
+    if (pred) {
+      renderWdlBar(root.querySelector('#preview-wdl-bar'), pred, fx, { compact: false });
+    }
+    if (preview.scorelines?.length) {
+      renderScorelinesChart(root.querySelector('#preview-scorelines'), preview.scorelines, fx);
+    }
+    renderExpectedPointsChart(root.querySelector('#chart-cum-xpts'), xptsData);
   }
 
-  root.innerHTML = `
-    <div class="section-header">
-      <h1>Matches</h1>
-      <p>Pre-match outlook, Poisson scorelines, recent xG form, absences, and Top-4 stakes for Liverpool's next Premier League fixture.</p>
-    </div>
-
-    ${renderStaleBanner(preview.stale, preview.stale_since, preview.stale_reason)}
-
-    ${renderPlPreviewBlocks(fx, pred, stakes, form, { isSecondary: false })}
-
-    <section class="dashboard-section" style="margin-bottom:24px;">
-      ${renderAbsencesSection(preview.absences)}
-    </section>
-  `;
-
-  if (pred) {
-    renderWdlBar(root.querySelector('#preview-wdl-bar'), pred, fx, { compact: false });
-  }
-  if (preview.scorelines?.length) {
-    renderScorelinesChart(root.querySelector('#preview-scorelines'), preview.scorelines, fx);
-  }
+  // Smooth jump nav buttons
+  const jumpBtns = root.querySelectorAll('.jump-btn');
+  jumpBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetEl = root.querySelector(`#${btn.dataset.jump}`);
+      if (targetEl) {
+        jumpBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
 }

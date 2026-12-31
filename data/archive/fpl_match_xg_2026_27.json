@@ -17,7 +17,9 @@
       "xga_a": 1.88,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "2": {
       "fixture_id": 2,
@@ -33,7 +35,9 @@
       "xga_a": 3.87,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "3": {
       "fixture_id": 3,
@@ -49,7 +53,9 @@
       "xga_a": 1.12,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "4": {
       "fixture_id": 4,
@@ -65,7 +71,9 @@
       "xga_a": 1.01,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "5": {
       "fixture_id": 5,
@@ -81,7 +89,9 @@
       "xga_a": 1.8,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "6": {
       "fixture_id": 6,
@@ -97,7 +107,9 @@
       "xga_a": 0.66,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "7": {
       "fixture_id": 7,
@@ -113,7 +125,9 @@
       "xga_a": 3.77,
       "locked": true,
       "goals_h": 4,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "8": {
       "fixture_id": 8,
@@ -129,7 +143,9 @@
       "xga_a": 2.25,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "9": {
       "fixture_id": 9,
@@ -145,7 +161,9 @@
       "xga_a": 1.58,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "10": {
       "fixture_id": 10,
@@ -161,7 +179,9 @@
       "xga_a": 1.33,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "11": {
       "fixture_id": 11,
@@ -177,7 +197,9 @@
       "xga_a": 0.66,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 4
+      "goals_a": 4,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "12": {
       "fixture_id": 12,
@@ -193,7 +215,9 @@
       "xga_a": 2.16,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "13": {
       "fixture_id": 13,
@@ -209,7 +233,9 @@
       "xga_a": 1.29,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "14": {
       "fixture_id": 14,
@@ -225,7 +251,9 @@
       "xga_a": 1.75,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "15": {
       "fixture_id": 15,
@@ -241,7 +269,9 @@
       "xga_a": 1.12,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "16": {
       "fixture_id": 16,
@@ -257,7 +287,9 @@
       "xga_a": 2.93,
       "locked": true,
       "goals_h": 4,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "17": {
       "fixture_id": 17,
@@ -273,7 +305,9 @@
       "xga_a": 1.46,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "18": {
       "fixture_id": 18,
@@ -289,7 +323,9 @@
       "xga_a": 4.77,
       "locked": true,
       "goals_h": 5,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "19": {
       "fixture_id": 19,
@@ -305,7 +341,9 @@
       "xga_a": 2.02,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "20": {
       "fixture_id": 20,
@@ -321,7 +359,9 @@
       "xga_a": 0.33,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "21": {
       "fixture_id": 21,
@@ -337,7 +377,9 @@
       "xga_a": 0.75,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "22": {
       "fixture_id": 22,
@@ -353,7 +395,9 @@
       "xga_a": 1.21,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "23": {
       "fixture_id": 23,
@@ -369,7 +413,9 @@
       "xga_a": 2.19,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "24": {
       "fixture_id": 24,
@@ -385,7 +431,9 @@
       "xga_a": 3.14,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "25": {
       "fixture_id": 25,
@@ -401,7 +449,9 @@
       "xga_a": 0.57,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "26": {
       "fixture_id": 26,
@@ -417,7 +467,9 @@
       "xga_a": 2.12,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "27": {
       "fixture_id": 27,
@@ -433,7 +485,9 @@
       "xga_a": 0.71,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "28": {
       "fixture_id": 28,
@@ -449,7 +503,9 @@
       "xga_a": 0.92,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "29": {
       "fixture_id": 29,
@@ -465,7 +521,9 @@
       "xga_a": 2.05,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "30": {
       "fixture_id": 30,
@@ -481,7 +539,9 @@
       "xga_a": 1.01,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "31": {
       "fixture_id": 31,
@@ -497,7 +557,9 @@
       "xga_a": 0.82,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "32": {
       "fixture_id": 32,
@@ -513,7 +575,9 @@
       "xga_a": 1.75,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "33": {
       "fixture_id": 33,
@@ -529,7 +593,9 @@
       "xga_a": 0.91,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "34": {
       "fixture_id": 34,
@@ -545,7 +611,9 @@
       "xga_a": 0.62,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 1,
+      "red_cards_a": 0
     },
     "35": {
       "fixture_id": 35,
@@ -561,7 +629,9 @@
       "xga_a": 1.28,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "36": {
       "fixture_id": 36,
@@ -577,7 +647,9 @@
       "xga_a": 1.8,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 1,
+      "red_cards_a": 0
     },
     "37": {
       "fixture_id": 37,
@@ -593,7 +665,9 @@
       "xga_a": 0.69,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "38": {
       "fixture_id": 38,
@@ -609,7 +683,9 @@
       "xga_a": 1.33,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 5
+      "goals_a": 5,
+      "red_cards_h": 1,
+      "red_cards_a": 0
     },
     "39": {
       "fixture_id": 39,
@@ -625,7 +701,9 @@
       "xga_a": 1.0,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "40": {
       "fixture_id": 40,
@@ -641,7 +719,9 @@
       "xga_a": 2.08,
       "locked": true,
       "goals_h": 4,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "41": {
       "fixture_id": 41,
@@ -657,7 +737,9 @@
       "xga_a": 2.65,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "42": {
       "fixture_id": 42,
@@ -673,7 +755,9 @@
       "xga_a": 1.31,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "43": {
       "fixture_id": 43,
@@ -689,7 +773,9 @@
       "xga_a": 2.24,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "44": {
       "fixture_id": 44,
@@ -705,7 +791,9 @@
       "xga_a": 1.31,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "45": {
       "fixture_id": 45,
@@ -721,7 +809,9 @@
       "xga_a": 2.82,
       "locked": true,
       "goals_h": 5,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "46": {
       "fixture_id": 46,
@@ -737,7 +827,9 @@
       "xga_a": 1.44,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "47": {
       "fixture_id": 47,
@@ -753,7 +845,9 @@
       "xga_a": 1.1,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "48": {
       "fixture_id": 48,
@@ -769,7 +863,9 @@
       "xga_a": 1.56,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "49": {
       "fixture_id": 49,
@@ -785,7 +881,9 @@
       "xga_a": 0.79,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "50": {
       "fixture_id": 50,
@@ -801,7 +899,9 @@
       "xga_a": 1.62,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "51": {
       "fixture_id": 51,
@@ -817,7 +917,9 @@
       "xga_a": 2.33,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "52": {
       "fixture_id": 52,
@@ -833,7 +935,9 @@
       "xga_a": 2.28,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "53": {
       "fixture_id": 53,
@@ -849,7 +953,9 @@
       "xga_a": 1.1,
       "locked": true,
       "goals_h": 5,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "54": {
       "fixture_id": 54,
@@ -865,7 +971,9 @@
       "xga_a": 1.47,
       "locked": true,
       "goals_h": 4,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "55": {
       "fixture_id": 55,
@@ -881,7 +989,9 @@
       "xga_a": 2.41,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "56": {
       "fixture_id": 56,
@@ -897,7 +1007,9 @@
       "xga_a": 1.33,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "57": {
       "fixture_id": 57,
@@ -913,7 +1025,9 @@
       "xga_a": 1.15,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "58": {
       "fixture_id": 58,
@@ -929,7 +1043,9 @@
       "xga_a": 0.94,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 1,
+      "red_cards_a": 0
     },
     "59": {
       "fixture_id": 59,
@@ -945,7 +1061,9 @@
       "xga_a": 0.8,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "60": {
       "fixture_id": 60,
@@ -961,7 +1079,9 @@
       "xga_a": 0.72,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "61": {
       "fixture_id": 61,
@@ -977,7 +1097,9 @@
       "xga_a": 4.23,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "62": {
       "fixture_id": 62,
@@ -993,7 +1115,9 @@
       "xga_a": 0.88,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 2,
+      "red_cards_a": 0
     },
     "63": {
       "fixture_id": 63,
@@ -1009,7 +1133,9 @@
       "xga_a": 2.0,
       "locked": true,
       "goals_h": 5,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "64": {
       "fixture_id": 64,
@@ -1025,7 +1151,9 @@
       "xga_a": 0.43,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "65": {
       "fixture_id": 65,
@@ -1041,7 +1169,9 @@
       "xga_a": 1.38,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 1,
+      "red_cards_a": 0
     },
     "66": {
       "fixture_id": 66,
@@ -1057,7 +1187,9 @@
       "xga_a": 1.41,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "67": {
       "fixture_id": 67,
@@ -1073,7 +1205,9 @@
       "xga_a": 3.35,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "68": {
       "fixture_id": 68,
@@ -1089,7 +1223,9 @@
       "xga_a": 0.99,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "69": {
       "fixture_id": 69,
@@ -1105,7 +1241,9 @@
       "xga_a": 0.9,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "70": {
       "fixture_id": 70,
@@ -1121,7 +1259,9 @@
       "xga_a": 0.86,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "71": {
       "fixture_id": 71,
@@ -1137,7 +1277,9 @@
       "xga_a": 1.96,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "72": {
       "fixture_id": 72,
@@ -1153,7 +1295,9 @@
       "xga_a": 0.61,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "73": {
       "fixture_id": 73,
@@ -1169,7 +1313,9 @@
       "xga_a": 0.47,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 1,
+      "red_cards_a": 0
     },
     "74": {
       "fixture_id": 74,
@@ -1185,7 +1331,9 @@
       "xga_a": 0.51,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "75": {
       "fixture_id": 75,
@@ -1201,7 +1349,9 @@
       "xga_a": 1.59,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "76": {
       "fixture_id": 76,
@@ -1217,7 +1367,9 @@
       "xga_a": 1.57,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "77": {
       "fixture_id": 77,
@@ -1233,7 +1385,9 @@
       "xga_a": 0.46,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "78": {
       "fixture_id": 78,
@@ -1249,7 +1403,9 @@
       "xga_a": 1.2,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "79": {
       "fixture_id": 79,
@@ -1265,7 +1421,9 @@
       "xga_a": 1.17,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "80": {
       "fixture_id": 80,
@@ -1281,7 +1439,9 @@
       "xga_a": 0.83,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "81": {
       "fixture_id": 81,
@@ -1297,7 +1457,9 @@
       "xga_a": 1.83,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "82": {
       "fixture_id": 82,
@@ -1313,7 +1475,9 @@
       "xga_a": 1.29,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "83": {
       "fixture_id": 83,
@@ -1329,7 +1493,9 @@
       "xga_a": 0.46,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "84": {
       "fixture_id": 84,
@@ -1345,7 +1511,9 @@
       "xga_a": 3.01,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "85": {
       "fixture_id": 85,
@@ -1361,7 +1529,9 @@
       "xga_a": 0.69,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "86": {
       "fixture_id": 86,
@@ -1377,7 +1547,9 @@
       "xga_a": 0.78,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "87": {
       "fixture_id": 87,
@@ -1393,7 +1565,9 @@
       "xga_a": 1.05,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "88": {
       "fixture_id": 88,
@@ -1409,7 +1583,9 @@
       "xga_a": 1.64,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "89": {
       "fixture_id": 89,
@@ -1425,7 +1601,9 @@
       "xga_a": 1.29,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 1,
+      "red_cards_a": 0
     },
     "90": {
       "fixture_id": 90,
@@ -1441,7 +1619,9 @@
       "xga_a": 3.47,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "91": {
       "fixture_id": 91,
@@ -1457,7 +1637,9 @@
       "xga_a": 1.26,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "92": {
       "fixture_id": 92,
@@ -1473,7 +1655,9 @@
       "xga_a": 2.11,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "93": {
       "fixture_id": 93,
@@ -1489,7 +1673,9 @@
       "xga_a": 2.6,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "94": {
       "fixture_id": 94,
@@ -1505,7 +1691,9 @@
       "xga_a": 1.43,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "95": {
       "fixture_id": 95,
@@ -1521,7 +1709,9 @@
       "xga_a": 0.7,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "96": {
       "fixture_id": 96,
@@ -1537,7 +1727,9 @@
       "xga_a": 1.26,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "97": {
       "fixture_id": 97,
@@ -1553,7 +1745,9 @@
       "xga_a": 1.96,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "98": {
       "fixture_id": 98,
@@ -1569,7 +1763,9 @@
       "xga_a": 3.55,
       "locked": true,
       "goals_h": 4,
-      "goals_a": 4
+      "goals_a": 4,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "99": {
       "fixture_id": 99,
@@ -1585,7 +1781,9 @@
       "xga_a": 1.06,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "100": {
       "fixture_id": 100,
@@ -1601,7 +1799,9 @@
       "xga_a": 2.38,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "101": {
       "fixture_id": 101,
@@ -1617,7 +1817,9 @@
       "xga_a": 1.03,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "102": {
       "fixture_id": 102,
@@ -1633,7 +1835,9 @@
       "xga_a": 2.89,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "103": {
       "fixture_id": 103,
@@ -1649,7 +1853,9 @@
       "xga_a": 2.57,
       "locked": true,
       "goals_h": 4,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "104": {
       "fixture_id": 104,
@@ -1665,7 +1871,9 @@
       "xga_a": 0.64,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 4
+      "goals_a": 4,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "105": {
       "fixture_id": 105,
@@ -1681,7 +1889,9 @@
       "xga_a": 2.06,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "106": {
       "fixture_id": 106,
@@ -1697,7 +1907,9 @@
       "xga_a": 1.83,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "107": {
       "fixture_id": 107,
@@ -1713,7 +1925,9 @@
       "xga_a": 4.35,
       "locked": true,
       "goals_h": 4,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "108": {
       "fixture_id": 108,
@@ -1729,7 +1943,9 @@
       "xga_a": 1.87,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "109": {
       "fixture_id": 109,
@@ -1745,7 +1961,9 @@
       "xga_a": 1.71,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "110": {
       "fixture_id": 110,
@@ -1761,7 +1979,9 @@
       "xga_a": 2.65,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "111": {
       "fixture_id": 111,
@@ -1777,7 +1997,9 @@
       "xga_a": 1.95,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "112": {
       "fixture_id": 112,
@@ -1793,7 +2015,9 @@
       "xga_a": 1.73,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "113": {
       "fixture_id": 113,
@@ -1809,7 +2033,9 @@
       "xga_a": 1.14,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "114": {
       "fixture_id": 114,
@@ -1825,7 +2051,9 @@
       "xga_a": 0.71,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "115": {
       "fixture_id": 115,
@@ -1841,7 +2069,9 @@
       "xga_a": 1.6,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "116": {
       "fixture_id": 116,
@@ -1857,7 +2087,9 @@
       "xga_a": 0.83,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "117": {
       "fixture_id": 117,
@@ -1873,7 +2105,9 @@
       "xga_a": 2.82,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "118": {
       "fixture_id": 118,
@@ -1889,7 +2123,9 @@
       "xga_a": 2.39,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 4
+      "goals_a": 4,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "119": {
       "fixture_id": 119,
@@ -1905,7 +2141,9 @@
       "xga_a": 1.36,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "120": {
       "fixture_id": 120,
@@ -1921,7 +2159,9 @@
       "xga_a": 0.71,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 1,
+      "red_cards_a": 0
     },
     "121": {
       "fixture_id": 121,
@@ -1937,7 +2177,9 @@
       "xga_a": 1.66,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "122": {
       "fixture_id": 122,
@@ -1953,7 +2195,9 @@
       "xga_a": 1.46,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "123": {
       "fixture_id": 123,
@@ -1969,7 +2213,9 @@
       "xga_a": 1.41,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "124": {
       "fixture_id": 124,
@@ -1985,7 +2231,9 @@
       "xga_a": 1.83,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "125": {
       "fixture_id": 125,
@@ -2001,7 +2249,9 @@
       "xga_a": 2.12,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "126": {
       "fixture_id": 126,
@@ -2017,7 +2267,9 @@
       "xga_a": 1.96,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "127": {
       "fixture_id": 127,
@@ -2033,7 +2285,9 @@
       "xga_a": 2.68,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "128": {
       "fixture_id": 128,
@@ -2049,7 +2303,9 @@
       "xga_a": 1.03,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "129": {
       "fixture_id": 129,
@@ -2065,7 +2321,9 @@
       "xga_a": 1.97,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "130": {
       "fixture_id": 130,
@@ -2081,7 +2339,9 @@
       "xga_a": 0.49,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "131": {
       "fixture_id": 131,
@@ -2097,7 +2357,9 @@
       "xga_a": 1.96,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "132": {
       "fixture_id": 132,
@@ -2113,7 +2375,9 @@
       "xga_a": 1.46,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "133": {
       "fixture_id": 133,
@@ -2129,7 +2393,9 @@
       "xga_a": 2.22,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "134": {
       "fixture_id": 134,
@@ -2145,7 +2411,9 @@
       "xga_a": 2.76,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "135": {
       "fixture_id": 135,
@@ -2161,7 +2429,9 @@
       "xga_a": 2.57,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "136": {
       "fixture_id": 136,
@@ -2177,7 +2447,9 @@
       "xga_a": 1.14,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "137": {
       "fixture_id": 137,
@@ -2193,7 +2465,9 @@
       "xga_a": 2.21,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "138": {
       "fixture_id": 138,
@@ -2209,7 +2483,9 @@
       "xga_a": 1.28,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 1,
+      "red_cards_a": 0
     },
     "139": {
       "fixture_id": 139,
@@ -2225,7 +2501,9 @@
       "xga_a": 1.66,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "140": {
       "fixture_id": 140,
@@ -2241,7 +2519,9 @@
       "xga_a": 1.51,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "141": {
       "fixture_id": 141,
@@ -2257,7 +2537,9 @@
       "xga_a": 3.71,
       "locked": true,
       "goals_h": 4,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "142": {
       "fixture_id": 142,
@@ -2273,7 +2555,9 @@
       "xga_a": 2.05,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "143": {
       "fixture_id": 143,
@@ -2289,7 +2573,9 @@
       "xga_a": 0.87,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 6
+      "goals_a": 6,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "144": {
       "fixture_id": 144,
@@ -2305,7 +2591,9 @@
       "xga_a": 1.86,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "145": {
       "fixture_id": 145,
@@ -2321,7 +2609,9 @@
       "xga_a": 2.02,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "146": {
       "fixture_id": 146,
@@ -2337,7 +2627,9 @@
       "xga_a": 1.37,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "147": {
       "fixture_id": 147,
@@ -2353,7 +2645,9 @@
       "xga_a": 0.78,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "148": {
       "fixture_id": 148,
@@ -2369,7 +2663,9 @@
       "xga_a": 2.4,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "149": {
       "fixture_id": 149,
@@ -2385,7 +2681,9 @@
       "xga_a": 3.12,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "150": {
       "fixture_id": 150,
@@ -2401,7 +2699,9 @@
       "xga_a": 2.27,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "151": {
       "fixture_id": 151,
@@ -2417,7 +2717,9 @@
       "xga_a": 1.19,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "152": {
       "fixture_id": 152,
@@ -2433,7 +2735,9 @@
       "xga_a": 1.84,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "153": {
       "fixture_id": 153,
@@ -2449,7 +2753,9 @@
       "xga_a": 1.53,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 4
+      "goals_a": 4,
+      "red_cards_h": 1,
+      "red_cards_a": 0
     },
     "154": {
       "fixture_id": 154,
@@ -2465,7 +2771,9 @@
       "xga_a": 3.25,
       "locked": true,
       "goals_h": 4,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "155": {
       "fixture_id": 155,
@@ -2481,7 +2789,9 @@
       "xga_a": 1.4,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "156": {
       "fixture_id": 156,
@@ -2497,7 +2807,9 @@
       "xga_a": 3.93,
       "locked": true,
       "goals_h": 3,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 1
     },
     "157": {
       "fixture_id": 157,
@@ -2513,7 +2825,9 @@
       "xga_a": 1.65,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "158": {
       "fixture_id": 158,
@@ -2529,7 +2843,9 @@
       "xga_a": 2.19,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "159": {
       "fixture_id": 159,
@@ -2545,7 +2861,9 @@
       "xga_a": 2.67,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "160": {
       "fixture_id": 160,
@@ -2561,7 +2879,9 @@
       "xga_a": 1.19,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "161": {
       "fixture_id": 161,
@@ -2577,7 +2897,9 @@
       "xga_a": 1.66,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "162": {
       "fixture_id": 162,
@@ -2593,7 +2915,9 @@
       "xga_a": 1.35,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "163": {
       "fixture_id": 163,
@@ -2609,7 +2933,9 @@
       "xga_a": 0.55,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "164": {
       "fixture_id": 164,
@@ -2625,7 +2951,9 @@
       "xga_a": 1.41,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "165": {
       "fixture_id": 165,
@@ -2641,7 +2969,9 @@
       "xga_a": 0.31,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 4
+      "goals_a": 4,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "166": {
       "fixture_id": 166,
@@ -2657,7 +2987,9 @@
       "xga_a": 1.56,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "167": {
       "fixture_id": 167,
@@ -2673,7 +3005,9 @@
       "xga_a": 1.26,
       "locked": true,
       "goals_h": 0,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "168": {
       "fixture_id": 168,
@@ -2689,7 +3023,9 @@
       "xga_a": 0.62,
       "locked": true,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "169": {
       "fixture_id": 169,
@@ -2705,7 +3041,9 @@
       "xga_a": 0.97,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "170": {
       "fixture_id": 170,
@@ -2721,7 +3059,9 @@
       "xga_a": 1.34,
       "locked": true,
       "goals_h": 1,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "171": {
       "fixture_id": 171,
@@ -2737,7 +3077,9 @@
       "xga_a": 2.23,
       "locked": false,
       "goals_h": 2,
-      "goals_a": 5
+      "goals_a": 5,
+      "red_cards_h": 1,
+      "red_cards_a": 0
     },
     "172": {
       "fixture_id": 172,
@@ -2753,7 +3095,9 @@
       "xga_a": 1.08,
       "locked": false,
       "goals_h": 1,
-      "goals_a": 3
+      "goals_a": 3,
+      "red_cards_h": 1,
+      "red_cards_a": 0
     },
     "173": {
       "fixture_id": 173,
@@ -2769,7 +3113,9 @@
       "xga_a": 0.65,
       "locked": false,
       "goals_h": 0,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "174": {
       "fixture_id": 174,
@@ -2785,7 +3131,9 @@
       "xga_a": 0.85,
       "locked": false,
       "goals_h": 0,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "175": {
       "fixture_id": 175,
@@ -2801,7 +3149,9 @@
       "xga_a": 1.17,
       "locked": false,
       "goals_h": 1,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "176": {
       "fixture_id": 176,
@@ -2817,7 +3167,9 @@
       "xga_a": 0.14,
       "locked": false,
       "goals_h": 0,
-      "goals_a": 5
+      "goals_a": 5,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "177": {
       "fixture_id": 177,
@@ -2833,7 +3185,9 @@
       "xga_a": 0.15,
       "locked": false,
       "goals_h": 0,
-      "goals_a": 4
+      "goals_a": 4,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "178": {
       "fixture_id": 178,
@@ -2849,7 +3203,9 @@
       "xga_a": 1.64,
       "locked": false,
       "goals_h": 2,
-      "goals_a": 0
+      "goals_a": 0,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     },
     "179": {
       "fixture_id": 179,
@@ -2865,7 +3221,9 @@
       "xga_a": 1.63,
       "locked": false,
       "goals_h": 2,
-      "goals_a": 2
+      "goals_a": 2,
+      "red_cards_h": 1,
+      "red_cards_a": 0
     },
     "180": {
       "fixture_id": 180,
@@ -2881,7 +3239,9 @@
       "xga_a": 2.29,
       "locked": false,
       "goals_h": 1,
-      "goals_a": 1
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0
     }
   }
 }

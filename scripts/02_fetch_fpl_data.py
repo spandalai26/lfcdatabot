@@ -46,6 +46,16 @@ def _is_fixture_done(fx: dict[str, Any]) -> bool:
     return bool(fx.get("finished") or fx.get("finished_provisional"))
 
 
+def _extract_fixture_red_cards(fx: dict[str, Any]) -> tuple[int, int]:
+    """Return (home_red_cards, away_red_cards) from an FPL fixture's stats array."""
+    for st in fx.get("stats") or []:
+        if st.get("identifier") == "red_cards":
+            rc_h = sum(int(item.get("value") or 1) for item in (st.get("h") or []))
+            rc_a = sum(int(item.get("value") or 1) for item in (st.get("a") or []))
+            return rc_h, rc_a
+    return 0, 0
+
+
 def _update_match_xg_archive(
     season_label: str,
     teams: list[dict[str, Any]],
@@ -72,11 +82,17 @@ def _update_match_xg_archive(
         if not gw:
             continue
         existing = match_xg.get(fid_s)
-        # Backfill final scores on previously archived fixtures without altering locked xG
-        if existing and (existing.get("goals_h") is None or existing.get("goals_a") is None):
-            if fx.get("team_h_score") is not None and fx.get("team_a_score") is not None:
+        # Backfill final scores & red card counts on previously archived fixtures without altering locked xG
+        if existing:
+            if (existing.get("goals_h") is None or existing.get("goals_a") is None) and (
+                fx.get("team_h_score") is not None and fx.get("team_a_score") is not None
+            ):
                 existing["goals_h"] = int(fx["team_h_score"])
                 existing["goals_a"] = int(fx["team_a_score"])
+            if existing.get("red_cards_h") is None or existing.get("red_cards_a") is None:
+                rc_h, rc_a = _extract_fixture_red_cards(fx)
+                existing["red_cards_h"] = rc_h
+                existing["red_cards_a"] = rc_a
         # Re-fetch if missing OR previously saved while only provisional and now officially finished
         if not existing or (not existing.get("locked") and bool(fx.get("finished"))):
             gws_to_fetch.add(int(gw))
@@ -170,6 +186,7 @@ def _update_match_xg_archive(
                 round((ba["xgc_sum"] / ba["mins"]) * 90.0, 2) if ba["mins"] > 0 else xg_h
             )
 
+            rc_h, rc_a = _extract_fixture_red_cards(fx)
             match_xg[fid_s] = {
                 "fixture_id": fid,
                 "gw": int(fx.get("event") or gw),
@@ -180,6 +197,8 @@ def _update_match_xg_archive(
                 "team_a": team_name_by_id.get(ta, f"Team {ta}"),
                 "goals_h": int(fx["team_h_score"]) if fx.get("team_h_score") is not None else None,
                 "goals_a": int(fx["team_a_score"]) if fx.get("team_a_score") is not None else None,
+                "red_cards_h": rc_h,
+                "red_cards_a": rc_a,
                 "xg_h": xg_h,
                 "xg_a": xg_a,
                 "xga_h": xga_h,

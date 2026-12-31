@@ -1,0 +1,7 @@
+{
+  "season": "2026-27",
+  "description": "Optional per-fixture context notes for E3 expected points (keyed by FPL fixture_id). Overrides auto red-card notes when present.",
+  "notes": {
+    "171": "Villa had a man sent off before half-time"
+  }
+}

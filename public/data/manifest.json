@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T00:36:45Z",
+  "generated_at": "2026-12-31T00:55:56Z",
   "season": "2026-27",
   "phase": {
     "phase": "regular_season",
@@ -119,6 +119,13 @@
       "description": "Next Liverpool match preview, scorelines, form, absences & Top-4 stakes (E2)",
       "bytes": 10753,
       "hash": "edf2ad04e1"
+    },
+    "expected_points": {
+      "path": "./data/expected_points.json",
+      "filename": "expected_points.json",
+      "description": "Per-match and cumulative Premier League expected points (E3)",
+      "bytes": 12416,
+      "hash": "d223b34a4b"
     },
     "news_ticker": {
       "path": "./data/news_ticker.json",
