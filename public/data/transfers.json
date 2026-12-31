@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-31T14:37:34Z",
-  "rss_updated_at": "2026-12-31T14:37:34Z",
+  "updated_at": "2026-12-31T18:36:31Z",
+  "rss_updated_at": "2026-12-31T18:36:31Z",
   "rss_stale": false,
   "rss_stale_since": null,
   "availability": [
@@ -242,12 +242,32 @@
       "source": "The Guardian",
       "date": "2026-12-31",
       "display_date": "Dec 31",
+      "headline": "Five great Premier League free transfers, from Gullit to Okocha",
+      "url": "https://www.theguardian.com/football/2026/dec/31/five-great-premier-league-free-signings",
+      "is_transfer": true
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-12-31",
+      "display_date": "Dec 31",
       "headline": "January transfer window 2027: what every Premier League club wants",
       "url": "https://www.theguardian.com/football/2026/dec/31/january-transfer-window-2027-what-every-premier-league-club-wants",
       "is_transfer": true
     }
   ],
   "news": [
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-31",
+      "display_date": "Dec 31",
+      "headline": "Sutton's predictions v singer-songwriter & Spurs fan Nippa",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmx22eqvyr2do?at_medium=RSS&at_campaign=rss",
+      "is_transfer": false
+    },
     {
       "kind": "news",
       "badge": "News",
@@ -301,11 +321,21 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-30",
-      "display_date": "Dec 30",
-      "headline": "Liverpool score five as they fight back to beat 10-man Villa",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cxlyldde3g24o?at_medium=RSS&at_campaign=rss",
+      "source": "The Guardian",
+      "date": "2026-12-31",
+      "display_date": "Dec 31",
+      "headline": "Five great Premier League free transfers, from Gullit to Okocha",
+      "url": "https://www.theguardian.com/football/2026/dec/31/five-great-premier-league-free-signings",
+      "is_transfer": true
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "The Guardian",
+      "date": "2026-12-31",
+      "display_date": "Dec 31",
+      "headline": "Aston Villa launch appeal against Tyrone Mings’s red card in Liverpool game",
+      "url": "https://www.theguardian.com/football/2026/dec/31/aston-villa-appeal-tyrone-mings-red-card-liverpool-premier-league",
       "is_transfer": false
     },
     {
@@ -346,26 +376,6 @@
       "display_date": "Dec 29",
       "headline": "Premier League news: Arteta hints at playing Dowman more, Pochettino avoids the table",
       "url": "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing",
-      "is_transfer": false
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-26",
-      "display_date": "Dec 26",
-      "headline": "Hull City 1-1 Liverpool: Premier League – as it happened",
-      "url": "https://www.theguardian.com/football/live/2026/dec/26/hull-city-v-liverpool-premier-league-live",
-      "is_transfer": false
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-26",
-      "display_date": "Dec 26",
-      "headline": "Liverpool’s Iraola left fuming as Egan earns Hull point with controversial goal",
-      "url": "https://www.theguardian.com/football/2026/dec/26/hull-liverpool-premier-league-match-report",
       "is_transfer": false
     }
   ]

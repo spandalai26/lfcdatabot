@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-31T14:37:34Z",
+  "updated_at": "2026-12-31T18:36:31Z",
   "has_next_match": true,
   "is_pl": true,
   "model_available": true,
@@ -38,7 +38,7 @@
     "expected_goals_away": 0.99,
     "expected_goals_lfc": 2.08,
     "expected_goals_opp": 0.99,
-    "logged_at": "2026-12-31T14:37:34Z",
+    "logged_at": "2026-12-31T18:36:30Z",
     "status": "open",
     "model_version": "v1.0-xg-eb14",
     "from_prediction_log": true,

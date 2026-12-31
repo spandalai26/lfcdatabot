@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T14:37:34Z",
+  "updated_at": "2026-12-31T18:36:31Z",
   "rss_live": true,
   "rss_stale": false,
   "rss_stale_since": null,
@@ -40,6 +40,16 @@
       "status": "Doubtful",
       "headline": "Victor Munoz (MID): Illness - 75% chance of playing",
       "url": "#/moves"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-31",
+      "display_date": "Dec 31",
+      "headline": "Sutton's predictions v singer-songwriter & Spurs fan Nippa",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmx22eqvyr2do?at_medium=RSS&at_campaign=rss",
+      "is_transfer": false
     },
     {
       "kind": "news",
@@ -94,12 +104,12 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-30",
-      "display_date": "Dec 30",
-      "headline": "Liverpool score five as they fight back to beat 10-man Villa",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cxlyldde3g24o?at_medium=RSS&at_campaign=rss",
-      "is_transfer": false
+      "source": "The Guardian",
+      "date": "2026-12-31",
+      "display_date": "Dec 31",
+      "headline": "Five great Premier League free transfers, from Gullit to Okocha",
+      "url": "https://www.theguardian.com/football/2026/dec/31/five-great-premier-league-free-signings",
+      "is_transfer": true
     },
     {
       "kind": "news",
@@ -107,18 +117,8 @@
       "source": "The Guardian",
       "date": "2026-12-31",
       "display_date": "Dec 31",
-      "headline": "January transfer window 2027: what every Premier League club wants",
-      "url": "https://www.theguardian.com/football/2026/dec/31/january-transfer-window-2027-what-every-premier-league-club-wants",
-      "is_transfer": true
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "The Guardian",
-      "date": "2026-12-30",
-      "display_date": "Dec 30",
-      "headline": "Aston Villa 2-5 Liverpool: Premier League – as it happened",
-      "url": "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates",
+      "headline": "Aston Villa launch appeal against Tyrone Mings’s red card in Liverpool game",
+      "url": "https://www.theguardian.com/football/2026/dec/31/aston-villa-appeal-tyrone-mings-red-card-liverpool-premier-league",
       "is_transfer": false
     },
     {
