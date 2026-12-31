@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-31T06:06:51Z",
+  "updated_at": "2026-12-31T14:37:32Z",
   "last_10": [
     {
       "id": "PL-171",
@@ -19,12 +19,12 @@
       "gd": 3,
       "result": "W",
       "points": 3,
-      "xg": 3.38,
-      "xga": 2.23,
-      "table_position": null,
+      "xg": 3.28,
+      "xga": 2.24,
+      "table_position": 4,
       "difficulty": 3,
-      "cum_xg": 35.61,
-      "cum_xga": 24.31,
+      "cum_xg": 35.51,
+      "cum_xga": 24.32,
       "pl_game_number": 18,
       "cum_points": 33,
       "cum_gf": 29,

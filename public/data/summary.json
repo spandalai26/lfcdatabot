@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T06:06:53Z",
-  "updated_display": "December 31, 2026 at 06:06 UTC",
+  "updated_at": "2026-12-31T14:37:34Z",
+  "updated_display": "December 31, 2026 at 14:37 UTC",
   "dateline_date": "December 31",
   "season": "2026-27",
   "phase": {
@@ -8,7 +8,7 @@
     "label": "Regular season",
     "pl_matches_played": 18,
     "cl_active": true,
-    "detected_at": "2026-12-31T06:06:53Z"
+    "detected_at": "2026-12-31T14:37:34Z"
   },
   "what_changed": {
     "has_comparison": false,
@@ -21,12 +21,12 @@
     "items": []
   },
   "trend": "down",
-  "trend_basis": "5-match PL xGD: +2.04 vs +6.67 prior 5 (-4.63)",
-  "rolling_5_xg": 11.09,
-  "rolling_5_xga": 9.05,
-  "rolling_5_xgd": 2.04,
+  "trend_basis": "5-match PL xGD: +1.93 vs +6.67 prior 5 (-4.74)",
+  "rolling_5_xg": 10.99,
+  "rolling_5_xga": 9.06,
+  "rolling_5_xgd": 1.93,
   "prev_5_xgd": 6.67,
-  "rolling_5_xgd_delta": -4.63,
+  "rolling_5_xgd_delta": -4.74,
   "headline": "How are Liverpool doing?",
   "record_str": "9-6-3",
   "points": 33,
@@ -52,12 +52,12 @@
     "gd": 3,
     "result": "W",
     "points": 3,
-    "xg": 3.38,
-    "xga": 2.23,
-    "table_position": null,
+    "xg": 3.28,
+    "xga": 2.24,
+    "table_position": 4,
     "difficulty": 3,
-    "cum_xg": 35.61,
-    "cum_xga": 24.31,
+    "cum_xg": 35.51,
+    "cum_xga": 24.32,
     "pl_game_number": 18,
     "cum_points": 33,
     "cum_gf": 29,
@@ -128,7 +128,7 @@
     {
       "label": "Goal differential",
       "value": "+10",
-      "sub": "6th in PL · xGD +11.3",
+      "sub": "6th in PL · xGD +11.2",
       "tone": "primary"
     },
     {
@@ -140,20 +140,20 @@
     {
       "label": "Projected points",
       "value": "65",
-      "sub": "Title odds: 6.4% · Top 4: 58.0%",
+      "sub": "Title odds: 6.0% · Top 4: 57.9%",
       "tone": "primary"
     }
   ],
   "attacking_kpis": [
     {
       "label": "Expected goals (xG)",
-      "value": "35.6",
-      "sub": "1.98 xG per match"
+      "value": "35.5",
+      "sub": "1.97 xG per match"
     },
     {
       "label": "Finishing over xG",
-      "value": "-6.6",
-      "sub": "29 actual vs 35.6 xG"
+      "value": "-6.5",
+      "sub": "29 actual vs 35.5 xG"
     },
     {
       "label": "Goals / match",

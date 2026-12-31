@@ -1,9 +1,9 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-31T03:16:49Z",
+  "updated_at": "2026-12-31T14:37:34Z",
   "snapshots": [
     {
-      "recorded_at": "2026-12-31T03:16:49Z",
+      "recorded_at": "2026-12-31T14:37:34Z",
       "date": "2026-12-31",
       "lfc_played": 18,
       "last_lfc_fixture_id": 171,
@@ -15,9 +15,9 @@
       "gap_to_4th": 3,
       "fourth_pts": 33,
       "fifth_pts": 30,
-      "top4_pct": 58.0,
+      "top4_pct": 57.9,
       "model_version": "v1.0-xg-eb14",
-      "rolling_5_xgd": 2.04,
+      "rolling_5_xgd": 1.93,
       "xg_matches_count": 18,
       "availability_stale": false,
       "regular_availability": {
