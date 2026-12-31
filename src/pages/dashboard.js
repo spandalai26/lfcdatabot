@@ -549,6 +549,34 @@ function renderNextMatchTeaser(preview) {
   `;
 }
 
+function renderTop4Teaser(raceData) {
+  const cur = raceData?.current;
+  if (!cur || cur.lfc_top4_pct == null) return '';
+
+  let deltaHtml = '';
+  if (cur.change_status === 'up') {
+    deltaHtml = `<span class="top4-delta-pill is-up">&#9650; ${escapeHtml(cur.change_label)}</span>`;
+  } else if (cur.change_status === 'down') {
+    deltaHtml = `<span class="top4-delta-pill is-down">&#9660; ${escapeHtml(cur.change_label)}</span>`;
+  } else if (cur.change_status === 'steady') {
+    deltaHtml = `<span class="top4-delta-pill is-steady">Steady · ${escapeHtml(cur.change_label)}</span>`;
+  } else {
+    deltaHtml = `<span class="top4-delta-pill is-steady">${escapeHtml(cur.change_label || 'Tracking started')}</span>`;
+  }
+
+  return `
+    <section class="top4-teaser-strip" aria-label="Top-4 race summary">
+      <div class="top4-teaser-left">
+        <span class="teaser-eyebrow">Top-4 race</span>
+        <span class="top4-teaser-val">${fmtNum(cur.lfc_top4_pct, 1)}%</span>
+        <span class="top4-teaser-sub">UCL qualification odds</span>
+        ${deltaHtml}
+      </div>
+      <a href="#/matches?section=sec-top4" class="teaser-link">Top-4 race tracker &rarr;</a>
+    </section>
+  `;
+}
+
 export async function renderDashboard(root) {
   const data = await loadAllDatasets([
     'summary',
@@ -564,6 +592,7 @@ export async function renderDashboard(root) {
     'attendance',
     'projection',
     'next_match_preview',
+    'top4_race',
     'news_ticker',
   ]);
 
@@ -581,6 +610,7 @@ export async function renderDashboard(root) {
     attendance,
     projection,
     next_match_preview: previewData,
+    top4_race: top4RaceData,
     news_ticker: tickerData,
   } = data;
 
@@ -623,6 +653,7 @@ export async function renderDashboard(root) {
     ${renderTickerHtml(tickerData)}
 
     ${renderNextMatchTeaser(previewData)}
+    ${renderTop4Teaser(top4RaceData)}
 
     <nav class="section-jump-nav" aria-label="Jump to dashboard section">
       <button class="jump-btn" data-jump="sec-performance">Performance</button>

@@ -5,11 +5,13 @@
 
 import { renderExpectedPointsChart } from '../charts/expectedPointsChart.js';
 import { renderScorelinesChart, renderWdlBar } from '../charts/matchPreviewCharts.js';
+import { renderTop4HistoryChart } from '../charts/top4HistoryChart.js';
 import { loadAllDatasets } from '../lib/dataLoader.js';
 import {
   escapeHtml,
   fmtLocalKickoff,
   fmtNum,
+  fmtShortDate,
   fmtSigned,
   renderFormDots,
 } from '../lib/formatters.js';
@@ -419,18 +421,179 @@ function renderExpectedPointsSection(xptsData) {
   `;
 }
 
+function fdrBadgeClass(fdr) {
+  if (fdr == null) return 'pill-gray';
+  if (fdr <= 2.85) return 'pill-teal';
+  if (fdr >= 3.15) return 'pill-red';
+  return 'pill-gray';
+}
+
+function renderTop4RaceSection(raceData) {
+  if (!raceData?.rivals?.length) return '';
+  const cur = raceData.current || {};
+  const rivals = raceData.rivals || [];
+  const rivalMatches = raceData.remaining_rival_matches || [];
+  const lockedAbove = raceData.locked_above || [];
+
+  const changeVal =
+    cur.change_status === 'baseline'
+      ? 'Start'
+      : cur.change_status === 'steady'
+        ? 'Steady'
+        : `${fmtSigned(cur.change_pp, 1)} pts`;
+  const changeTone =
+    cur.change_status === 'up' ? 'teal' : cur.change_status === 'down' ? 'alert' : 'neutral';
+
+  const lockedAboveNote = lockedAbove.length
+    ? `Above 95%: ${lockedAbove.map((c) => `${c.team} (${fmtNum(c.top4_pct, 1)}%)`).join(', ')}. `
+    : '';
+
+  return `
+    <section class="dashboard-section" id="sec-top4">
+      <div class="section-header">
+        <h2>Top-4 race tracker</h2>
+        <p>
+          Champions League qualification race across Premier League clubs with a 5%–95% Top-4 chance (Liverpool always included).
+        </p>
+      </div>
+
+      ${renderStaleBanner(raceData.stale, raceData.stale_since, raceData.stale_reason)}
+
+      <div class="kpi-grid xpts-kpi-grid">
+        <div class="kpi-card tone-primary">
+          <div class="kpi-label">Liverpool Top-4 odds</div>
+          <div class="kpi-value">${fmtNum(cur.lfc_top4_pct, 1)}%</div>
+          <div class="kpi-sub">${cur.lfc_position != null ? `${cur.lfc_position}${cur.lfc_position === 1 ? 'st' : cur.lfc_position === 2 ? 'nd' : cur.lfc_position === 3 ? 'rd' : 'th'} · ` : ''}${cur.lfc_points ?? '—'} pts (${cur.lfc_played ?? '—'} played)</div>
+        </div>
+        <div class="kpi-card tone-${changeTone}">
+          <div class="kpi-label">Change vs. previous</div>
+          <div class="kpi-value">${escapeHtml(changeVal)}</div>
+          <div class="kpi-sub">${escapeHtml(cur.change_label || '')}</div>
+        </div>
+        <div class="kpi-card tone-neutral">
+          <div class="kpi-label">Clubs in the race</div>
+          <div class="kpi-value">${rivals.length}</div>
+          <div class="kpi-sub">${rivalMatches.length} Liverpool head-to-head left</div>
+        </div>
+      </div>
+      <p class="xpts-variance-note">
+        With ${fmtNum(raceData.trials || 3000)} simulations, odds can move by roughly &plusmn;${Math.round(Number(raceData.noise_threshold_pp || 2))} percentage points through chance alone; smaller shifts are shown as steady rather than a rise or fall.
+      </p>
+
+      <div class="chart-block" style="margin-top:18px;">
+        <div class="chart-title">Liverpool Top-4 odds over time</div>
+        <p class="chart-subtitle">
+          One point added per day after a Premier League result changes the table (skipped while stale). Model version: <span class="pill pill-gray">${escapeHtml(raceData.model_version || 'current')}</span>.
+        </p>
+        <div class="chart-svg-wrap" id="chart-top4-history" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="chart-block">
+        <div class="chart-title">Top-4 contenders (5%–95% odds)</div>
+        <p class="chart-subtitle">Current table standing, mean projected points, Top-4 probability, and average remaining FPL fixture difficulty (1 = easiest, 5 = toughest).</p>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="data-table top4-rivals-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Club</th>
+                <th class="num hide-sm">P</th>
+                <th class="num">Pts</th>
+                <th class="num">Proj.</th>
+                <th class="num">Top-4 Odds</th>
+                <th class="num">Rem. FDR</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rivals
+                .map(
+                  (c) => `
+                <tr class="${c.is_lfc ? 'is-lfc' : ''}">
+                  <td>${c.position}</td>
+                  <td class="club-cell">${escapeHtml(c.team)}</td>
+                  <td class="num hide-sm">${c.played}</td>
+                  <td class="num"><strong>${c.points}</strong></td>
+                  <td class="num">${fmtNum(c.projected_points, 1)}</td>
+                  <td class="num top4-bar-cell">
+                    <div class="bar-flex">
+                      <div class="bar-track hide-sm"><div class="bar-fill" style="width:${Math.min(100, Number(c.top4_pct || 0)).toFixed(1)}%;"></div></div>
+                      <span class="bar-val"><strong>${fmtNum(c.top4_pct, 1)}%</strong></span>
+                    </div>
+                  </td>
+                  <td class="num">
+                    <span class="pill ${fdrBadgeClass(c.remaining_fdr)}">${c.remaining_fdr != null ? fmtNum(c.remaining_fdr, 2) : '—'}</span>
+                  </td>
+                </tr>
+              `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+        <p class="chart-note">
+          ${escapeHtml(lockedAboveNote)}${raceData.below_cutoff_count || 0} clubs sit below 5%. All ${raceData.all_clubs_count || 20} Premier League clubs sum to ${fmtNum(raceData.all_clubs_top4_sum, 1)}% (400% within rounding).
+        </p>
+      </div>
+
+      ${
+        rivalMatches.length
+          ? `
+        <div class="chart-block" style="margin-bottom:10px;">
+          <div class="chart-title">Remaining Liverpool matches against Top-4 rivals</div>
+          <p class="chart-subtitle">Upcoming league head-to-head fixtures against the clubs currently in the 5%–95% Top-4 race.</p>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th class="hide-sm">GW</th>
+                  <th>Opponent</th>
+                  <th>Venue</th>
+                  <th class="num">Opp. Top-4</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rivalMatches
+                  .map(
+                    (m) => `
+                  <tr>
+                    <td><strong>${fmtShortDate(m.date)}</strong></td>
+                    <td class="hide-sm" style="color:#64748b;">GW${m.matchday || '—'}</td>
+                    <td>
+                      <strong>${escapeHtml(m.opponent)}</strong>
+                      <span class="rival-match-meta">(${m.opponent_position}th · ${m.opponent_points} pts)</span>
+                    </td>
+                    <td><span class="venue-tag venue-${escapeHtml(m.home_away)}">${escapeHtml(m.venue)}</span></td>
+                    <td class="num"><strong>${fmtNum(m.opponent_top4_pct, 1)}%</strong></td>
+                  </tr>
+                `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+          : ''
+      }
+    </section>
+  `;
+}
+
 export async function renderMatches(root) {
-  const { next_match_preview: preview, expected_points: xptsData } = await loadAllDatasets([
-    'next_match_preview',
-    'expected_points',
-  ]);
+  const {
+    next_match_preview: preview,
+    expected_points: xptsData,
+    top4_race: raceData,
+  } = await loadAllDatasets(['next_match_preview', 'expected_points', 'top4_race']);
   const fx = preview?.fixture;
 
   const jumpNavHtml = `
     <nav class="section-jump-nav" aria-label="Jump to matches section">
       <button class="jump-btn active" data-jump="sec-next-match">Next match</button>
       <button class="jump-btn" data-jump="sec-absences">Absences</button>
-      <button class="jump-btn" data-jump="sec-xpts">Expected points (xPts)</button>
+      <button class="jump-btn" data-jump="sec-xpts">Expected points</button>
+      <button class="jump-btn" data-jump="sec-top4">Top-4 race</button>
     </nav>
   `;
 
@@ -438,12 +601,14 @@ export async function renderMatches(root) {
     root.innerHTML = `
       <div class="section-header">
         <h1>Matches</h1>
-        <p>Next-match preview and match-by-match expected points.</p>
+        <p>Next-match preview, match-by-match expected points, and Top-4 race tracker.</p>
       </div>
       <div class="info-box">${escapeHtml(preview?.model_note || 'No upcoming Liverpool fixtures are currently scheduled.')}</div>
       ${renderExpectedPointsSection(xptsData)}
+      ${renderTop4RaceSection(raceData)}
     `;
     renderExpectedPointsChart(root.querySelector('#chart-cum-xpts'), xptsData);
+    renderTop4HistoryChart(root.querySelector('#chart-top4-history'), raceData);
     return;
   }
 
@@ -465,7 +630,7 @@ export async function renderMatches(root) {
     root.innerHTML = `
       <div class="section-header">
         <h1>Matches</h1>
-        <p>Next Liverpool fixture, upcoming Premier League outlook, squad availability, and season expected points.</p>
+        <p>Next Liverpool fixture, upcoming Premier League outlook, squad availability, expected points, and Top-4 race.</p>
       </div>
 
       ${jumpNavHtml}
@@ -495,6 +660,7 @@ export async function renderMatches(root) {
       </section>
 
       ${renderExpectedPointsSection(xptsData)}
+      ${renderTop4RaceSection(raceData)}
     `;
 
     if (plFx && pred) {
@@ -504,11 +670,12 @@ export async function renderMatches(root) {
       renderScorelinesChart(root.querySelector('#preview-scorelines'), preview.scorelines, plFx);
     }
     renderExpectedPointsChart(root.querySelector('#chart-cum-xpts'), xptsData);
+    renderTop4HistoryChart(root.querySelector('#chart-top4-history'), raceData);
   } else {
     root.innerHTML = `
       <div class="section-header">
         <h1>Matches</h1>
-        <p>Pre-match outlook, Poisson scorelines, recent xG form, absences, Top-4 stakes, and season expected points.</p>
+        <p>Pre-match outlook, Poisson scorelines, recent xG form, absences, Top-4 stakes, expected points, and Top-4 race tracker.</p>
       </div>
 
       ${jumpNavHtml}
@@ -524,6 +691,7 @@ export async function renderMatches(root) {
       </section>
 
       ${renderExpectedPointsSection(xptsData)}
+      ${renderTop4RaceSection(raceData)}
     `;
 
     if (pred) {
@@ -533,6 +701,7 @@ export async function renderMatches(root) {
       renderScorelinesChart(root.querySelector('#preview-scorelines'), preview.scorelines, fx);
     }
     renderExpectedPointsChart(root.querySelector('#chart-cum-xpts'), xptsData);
+    renderTop4HistoryChart(root.querySelector('#chart-top4-history'), raceData);
   }
 
   // Smooth jump nav buttons

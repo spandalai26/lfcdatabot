@@ -1,0 +1,20 @@
+{
+  "season": "2026-27",
+  "tracking_started_at": "2026-12-31T01:26:51Z",
+  "updated_at": "2026-12-31T01:26:51Z",
+  "points": [
+    {
+      "date": "2026-12-31",
+      "recorded_at": "2026-12-31T01:26:51Z",
+      "model_version": "v1.0-xg-eb14",
+      "lfc_position": 4,
+      "lfc_played": 18,
+      "lfc_points": 33,
+      "lfc_top4_pct": 58.0,
+      "lfc_title_pct": 6.4,
+      "lfc_projected_points": 65.3,
+      "total_pl_matches_played": 180,
+      "table_signature": "eaa8d8e56904"
+    }
+  ]
+}

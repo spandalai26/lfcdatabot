@@ -56,7 +56,10 @@ async function hydrateFooter() {
 async function renderRoute() {
   const app = document.getElementById('app');
   const rawHash = window.location.hash.replace(/^#/, '') || '/';
-  const route = ROUTES[rawHash] || ROUTES['/'];
+  const [pathPart, queryPart] = rawHash.split('?');
+  const route = ROUTES[pathPart] || ROUTES['/'];
+  const params = new URLSearchParams(queryPart || '');
+  const targetSection = params.get('section');
 
   document.title = route.title;
   document.querySelectorAll('[data-nav]').forEach((a) => {
@@ -72,7 +75,12 @@ async function renderRoute() {
 
   try {
     await route.render(app);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const sectionEl = targetSection ? document.getElementById(targetSection) : null;
+    if (sectionEl) {
+      sectionEl.scrollIntoView({ behavior: 'instant', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   } catch (err) {
     console.error(err);
     app.innerHTML = `

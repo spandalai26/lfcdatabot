@@ -37,6 +37,7 @@ def main() -> int:
         ("05b_update_prediction_log", False),
         ("05c_build_next_match_preview", False),
         ("05d_build_expected_points", False),
+        ("05e_build_top4_race", False),
         ("06_fetch_news_and_moves", True),
         ("07_build_summary", False),
         ("08_generate_og_image", False),

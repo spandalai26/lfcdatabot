@@ -166,6 +166,33 @@ def _build_pl_ratings(
     return ratings, avg_gpg, has_xg
 
 
+def _compute_remaining_fdr(
+    fpl_raw: dict[str, Any],
+    valid_teams: set[str],
+) -> dict[str, float | None]:
+    """Compute average remaining FPL fixture difficulty (1-5, lower = easier) per PL club."""
+    if not fpl_raw.get("live"):
+        return {}
+    teams_by_id = {int(t["id"]): normalize_team_name(t["name"]) for t in fpl_raw.get("teams", [])}
+    sums: dict[str, float] = {t: 0.0 for t in valid_teams}
+    counts: dict[str, int] = {t: 0 for t in valid_teams}
+    for fx in fpl_raw.get("fixtures") or []:
+        if fx.get("finished") or fx.get("finished_provisional"):
+            continue
+        h = teams_by_id.get(int(fx.get("team_h") or 0), "")
+        a = teams_by_id.get(int(fx.get("team_a") or 0), "")
+        if h in valid_teams and a in valid_teams and h != a:
+            dh = fx.get("team_h_difficulty")
+            da = fx.get("team_a_difficulty")
+            if dh is not None:
+                sums[h] += float(dh)
+                counts[h] += 1
+            if da is not None:
+                sums[a] += float(da)
+                counts[a] += 1
+    return {t: (round(sums[t] / counts[t], 2) if counts[t] else None) for t in valid_teams}
+
+
 def _extract_remaining_pl_fixtures_detailed(
     fpl_raw: dict[str, Any],
     valid_teams: set[str],
@@ -400,6 +427,10 @@ def run() -> dict[str, Any]:
     top4_finishes = 0
     top5_finishes = 0
     rival_title_counts: Counter[str] = Counter()
+    club_top4_counts: Counter[str] = Counter()
+    club_top5_counts: Counter[str] = Counter()
+    club_pts_sums: Counter[str] = Counter()
+    club_gd_sums: Counter[str] = Counter()
     stakes_trials: dict[str, int] = {"W": 0, "D": 0, "L": 0}
     stakes_top4: dict[str, int] = {"W": 0, "D": 0, "L": 0}
 
@@ -460,6 +491,13 @@ def run() -> dict[str, Any]:
         ranked = sorted(teams, key=lambda t: (-sim_pts[t], -sim_gd[t], -sim_gf[t], t))
         champ = ranked[0]
         rival_title_counts[champ] += 1
+        for t in ranked[:4]:
+            club_top4_counts[t] += 1
+        for t in ranked[:5]:
+            club_top5_counts[t] += 1
+        for t in teams:
+            club_pts_sums[t] += sim_pts[t]
+            club_gd_sums[t] += sim_gd[t]
         lfc_rank = ranked.index(lfc_team_name) + 1
         if lfc_rank == 1:
             title_wins += 1
@@ -493,6 +531,32 @@ def run() -> dict[str, Any]:
         {"team": team, "is_lfc": team == "Liverpool", "title_pct": round((cnt / TRIALS) * 100, 1)}
         for team, cnt in rival_title_counts.most_common(6)
     ]
+
+    # E4: Publish Top-4 odds, projected points & remaining FDR for ALL 20 Premier League clubs
+    rem_fdr_map = _compute_remaining_fdr(fpl_raw, valid_teams) if fpl_available else {}
+    club_projections = []
+    for r in standings:
+        t = r["team"]
+        club_projections.append(
+            {
+                "team": t,
+                "is_lfc": bool(r.get("is_lfc")),
+                "position": int(r["position"]),
+                "played": int(r["played"]),
+                "points": int(r["points"]),
+                "gd": int(r["gd"]),
+                "remaining_matches": max(0, 38 - int(r["played"])),
+                "projected_points": round(club_pts_sums[t] / TRIALS, 1),
+                "projected_gd": round(club_gd_sums[t] / TRIALS, 1),
+                "title_pct": round((rival_title_counts[t] / TRIALS) * 100, 1),
+                "top4_pct": round((club_top4_counts[t] / TRIALS) * 100, 1),
+                "top5_pct": round((club_top5_counts[t] / TRIALS) * 100, 1),
+                "remaining_fdr": rem_fdr_map.get(t),
+            }
+        )
+    club_projections.sort(key=lambda c: (-c["top4_pct"], -c["projected_points"], c["position"]))
+    top4_sum_all = round(sum(c["top4_pct"] for c in club_projections), 1)
+    assert abs(top4_sum_all - 400.0) <= 1.0, f"20-club top4_pct sum drifted from 400%: {top4_sum_all}"
 
     # E2: "What is at stake" — group the existing 3,000 trials by Liverpool's next PL match result
     headline_top4_pct = round((top4_finishes / TRIALS) * 100, 1)
@@ -573,6 +637,7 @@ def run() -> dict[str, Any]:
             "cl_simulated": cl_sim["cl_simulated"],
         },
         "next_pl_match_stakes": next_pl_match_stakes,
+        "club_projections": club_projections,
         "contenders": contenders,
         "points_histogram": hist,
     }

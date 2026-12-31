@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T01:21:01Z",
+  "generated_at": "2026-12-31T01:26:52Z",
   "season": "2026-27",
   "phase": {
     "phase": "regular_season",
@@ -103,8 +103,8 @@
       "path": "./data/projection.json",
       "filename": "projection.json",
       "description": "Monte Carlo season points & title/top-4 odds",
-      "bytes": 3404,
-      "hash": "fa09bef9e5"
+      "bytes": 10334,
+      "hash": "94be0a4943"
     },
     "prediction_log": {
       "path": "./data/prediction_log.json",
@@ -126,6 +126,13 @@
       "description": "Per-match and cumulative Premier League expected points (E3)",
       "bytes": 13022,
       "hash": "1208597943"
+    },
+    "top4_race": {
+      "path": "./data/top4_race.json",
+      "filename": "top4_race.json",
+      "description": "Top-4 race tracker, all-20 club odds, history & remaining rival dates (E4)",
+      "bytes": 13367,
+      "hash": "15f6393569"
     },
     "news_ticker": {
       "path": "./data/news_ticker.json",
