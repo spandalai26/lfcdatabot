@@ -29,6 +29,7 @@ DATASETS = [
     ("next_match_preview", "next_match_preview.json", "Next Liverpool match preview, scorelines, form, absences & Top-4 stakes (E2)"),
     ("expected_points", "expected_points.json", "Per-match and cumulative Premier League expected points (E3)"),
     ("top4_race", "top4_race.json", "Top-4 race tracker, all-20 club odds, history & remaining rival dates (E4)"),
+    ("model_scorecard", "model_scorecard.json", "Pre-kickoff prediction scorecard & Brier scores against frozen baseline (E5)"),
     ("news_ticker", "news_ticker.json", "Latest RSS news & squad updates for marquee"),
     ("transfers", "transfers.json", "Club signings, contracts, availability & LFC news"),
 ]

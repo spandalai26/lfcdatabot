@@ -1627,6 +1627,27 @@ a:hover {
   font-weight: 400;
 }
 
+/* ==================== Model Scorecard (E5) ==================== */
+.scorecard-notice {
+  margin: 0 0 18px;
+  padding: 11px 15px;
+  border-left: 3px solid var(--lfc-slate);
+  font-size: 0.86rem;
+  color: #334155;
+}
+
+.scorecard-subline {
+  font-size: 0.72rem;
+  color: var(--text-light);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.wdl-compact {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 /* ==================== Responsive ==================== */
 @media (max-width: 820px) {
   .two-col {

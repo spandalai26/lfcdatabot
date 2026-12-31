@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T02:43:21Z",
+  "generated_at": "2026-12-31T02:52:52Z",
   "season": "2026-27",
   "phase": {
     "phase": "regular_season",
@@ -133,6 +133,13 @@
       "description": "Top-4 race tracker, all-20 club odds, history & remaining rival dates (E4)",
       "bytes": 14628,
       "hash": "1f0671f457"
+    },
+    "model_scorecard": {
+      "path": "./data/model_scorecard.json",
+      "filename": "model_scorecard.json",
+      "description": "Pre-kickoff prediction scorecard & Brier scores against frozen baseline (E5)",
+      "bytes": 2338,
+      "hash": "2ec1699c50"
     },
     "news_ticker": {
       "path": "./data/news_ticker.json",

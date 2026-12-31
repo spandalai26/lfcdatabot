@@ -583,12 +583,151 @@ function renderTop4RaceSection(raceData) {
   `;
 }
 
+function renderScorecardSection(scorecard) {
+  const lfc = scorecard?.liverpool;
+  if (!lfc) return '';
+
+  const entriesNewest = [...(lfc.entries || [])].reverse();
+  const gradedCount = Number(lfc.graded_count || 0);
+  const minToJudge = Number(scorecard.min_matches_to_judge || 10);
+  const tooEarly = Boolean(lfc.too_early_to_judge);
+  const base = scorecard.baseline || {};
+  const allLg = scorecard.all_league;
+
+  const modelBrierTxt = lfc.model_brier != null ? fmtNum(lfc.model_brier, 3) : '—';
+  const baseBrierTxt = lfc.baseline_brier != null ? fmtNum(lfc.baseline_brier, 3) : '—';
+  const missedNote =
+    lfc.missed_count > 0 ? ` · ${lfc.missed_count} missed before kickoff (excluded)` : '';
+
+  return `
+    <section class="dashboard-section" id="sec-scorecard">
+      <div class="section-header">
+        <h2>Model scorecard</h2>
+        <p>
+          An honest pre-kickoff record of Liverpool's Premier League match predictions, graded strictly on odds locked before kickoff.
+        </p>
+      </div>
+
+      <div class="kpi-grid xpts-kpi-grid">
+        <div class="kpi-card tone-primary">
+          <div class="kpi-label">Matches graded</div>
+          <div class="kpi-value">${gradedCount}</div>
+          <div class="kpi-sub">${tooEarly ? `Too early to judge (need ${minToJudge})` : escapeHtml(lfc.verdict_label || 'Small sample record')}</div>
+        </div>
+        <div class="kpi-card tone-teal">
+          <div class="kpi-label">Model Brier score</div>
+          <div class="kpi-value">${escapeHtml(modelBrierTxt)}</div>
+          <div class="kpi-sub">Lower is better · 0 = perfect</div>
+        </div>
+        <div class="kpi-card tone-neutral">
+          <div class="kpi-label">League baseline Brier</div>
+          <div class="kpi-value">${escapeHtml(baseBrierTxt)}</div>
+          <div class="kpi-sub">Frozen ${fmtNum(base.home_win_pct, 1)} / ${fmtNum(base.draw_pct, 1)} / ${fmtNum(base.away_win_pct, 1)}%</div>
+        </div>
+      </div>
+
+      ${
+        tooEarly
+          ? `
+        <div class="info-box scorecard-notice">
+          <strong>Too early to judge (${gradedCount} of ${minToJudge} Liverpool matches graded).</strong>
+          ${escapeHtml(scorecard.record_note || 'Treat this as a public record rather than proof of accuracy.')}
+        </div>
+      `
+          : `
+        <p class="xpts-variance-note">
+          ${escapeHtml(scorecard.record_note || 'Treat this as an honest public record rather than proof of accuracy.')}
+        </p>
+      `
+      }
+
+      ${
+        entriesNewest.length
+          ? `
+        <div class="chart-block" style="margin-top:16px;margin-bottom:14px;">
+          <div class="chart-title">Graded Liverpool predictions</div>
+          <p class="chart-subtitle">Newest match first. Pre-kickoff win / draw / loss probabilities are from Liverpool's perspective${escapeHtml(missedNote)}.</p>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table class="data-table scorecard-table">
+              <thead>
+                <tr>
+                  <th>GW</th>
+                  <th>Opponent</th>
+                  <th class="hide-sm">Venue</th>
+                  <th class="num">W / D / L</th>
+                  <th class="num">Result</th>
+                  <th class="num">Brier</th>
+                  <th class="num hide-sm">Baseline</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${entriesNewest
+                  .map(
+                    (e) => `
+                  <tr>
+                    <td style="color:#64748b;">${e.gameweek || '—'}</td>
+                    <td class="xpts-opp-cell">
+                      <div>
+                        <span class="show-sm-inline xpts-ha-tag">${e.home_away === 'H' ? 'vs' : '@'}</span>
+                        <strong>${escapeHtml(e.opponent)}</strong>
+                      </div>
+                      ${
+                        e.expected_goals_lfc != null && e.expected_goals_opp != null
+                          ? `<div class="scorecard-subline">Pre-match xG ${fmtNum(e.expected_goals_lfc, 2)}–${fmtNum(e.expected_goals_opp, 2)}</div>`
+                          : ''
+                      }
+                    </td>
+                    <td class="hide-sm"><span class="venue-tag venue-${escapeHtml(e.home_away)}">${escapeHtml(e.venue)}</span></td>
+                    <td class="num">
+                      <span class="wdl-compact">${Math.round(e.lfc_win_pct)} / ${Math.round(e.lfc_draw_pct)} / ${Math.round(e.lfc_loss_pct)}%</span>
+                    </td>
+                    <td class="num">
+                      <span class="fdot fdot-${escapeHtml(e.result)}" style="margin-right:4px;">${escapeHtml(e.result)}</span>
+                      <strong>${e.gf}-${e.ga}</strong>
+                    </td>
+                    <td class="num">
+                      <strong>${fmtNum(e.model_brier, 3)}</strong>
+                      <div class="show-sm-block scorecard-subline">Base ${fmtNum(e.baseline_brier, 3)}</div>
+                    </td>
+                    <td class="num hide-sm" style="color:#64748b;">${fmtNum(e.baseline_brier, 3)}</td>
+                  </tr>
+                `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+          : '<div class="info-box">No locked pre-kickoff Liverpool matches have finished yet.</div>'
+      }
+
+      ${
+        allLg
+          ? `
+        <div class="info-box" style="margin-top:12px;">
+          <strong>All Premier League matches (${fmtNum(allLg.graded_count)} graded):</strong>
+          Model Brier <strong>${fmtNum(allLg.model_brier, 3)}</strong> vs. frozen baseline <strong>${fmtNum(allLg.baseline_brier, 3)}</strong>.
+        </div>
+      `
+          : ''
+      }
+
+      <p class="xpts-caveat">
+        ${escapeHtml(scorecard.brier_note || 'Brier score measures probability error (lower is better; 0.667 is guessing one-third each).')}
+        ${escapeHtml(base.description || '')}
+      </p>
+    </section>
+  `;
+}
+
 export async function renderMatches(root) {
   const {
     next_match_preview: preview,
     expected_points: xptsData,
     top4_race: raceData,
-  } = await loadAllDatasets(['next_match_preview', 'expected_points', 'top4_race']);
+    model_scorecard: scorecardData,
+  } = await loadAllDatasets(['next_match_preview', 'expected_points', 'top4_race', 'model_scorecard']);
   const fx = preview?.fixture;
 
   const jumpNavHtml = `
@@ -597,6 +736,7 @@ export async function renderMatches(root) {
       <button class="jump-btn" data-jump="sec-absences">Absences</button>
       <button class="jump-btn" data-jump="sec-xpts">Expected points</button>
       <button class="jump-btn" data-jump="sec-top4">Top-4 race</button>
+      <button class="jump-btn" data-jump="sec-scorecard">Scorecard</button>
     </nav>
   `;
 
@@ -604,11 +744,12 @@ export async function renderMatches(root) {
     root.innerHTML = `
       <div class="section-header">
         <h1>Matches</h1>
-        <p>Next-match preview, match-by-match expected points, and Top-4 race tracker.</p>
+        <p>Next-match preview, expected points, Top-4 race tracker, and model scorecard.</p>
       </div>
       <div class="info-box">${escapeHtml(preview?.model_note || 'No upcoming Liverpool fixtures are currently scheduled.')}</div>
       ${renderExpectedPointsSection(xptsData)}
       ${renderTop4RaceSection(raceData)}
+      ${renderScorecardSection(scorecardData)}
     `;
     renderExpectedPointsChart(root.querySelector('#chart-cum-xpts'), xptsData);
     renderTop4HistoryChart(root.querySelector('#chart-top4-history'), raceData);
@@ -633,7 +774,7 @@ export async function renderMatches(root) {
     root.innerHTML = `
       <div class="section-header">
         <h1>Matches</h1>
-        <p>Next Liverpool fixture, upcoming Premier League outlook, squad availability, expected points, and Top-4 race.</p>
+        <p>Next Liverpool fixture, upcoming Premier League outlook, squad availability, expected points, Top-4 race, and model scorecard.</p>
       </div>
 
       ${jumpNavHtml}
@@ -664,6 +805,7 @@ export async function renderMatches(root) {
 
       ${renderExpectedPointsSection(xptsData)}
       ${renderTop4RaceSection(raceData)}
+      ${renderScorecardSection(scorecardData)}
     `;
 
     if (plFx && pred) {
@@ -678,7 +820,7 @@ export async function renderMatches(root) {
     root.innerHTML = `
       <div class="section-header">
         <h1>Matches</h1>
-        <p>Pre-match outlook, Poisson scorelines, recent xG form, absences, Top-4 stakes, expected points, and Top-4 race tracker.</p>
+        <p>Pre-match outlook, Poisson scorelines, recent xG form, absences, Top-4 stakes, expected points, Top-4 race, and model scorecard.</p>
       </div>
 
       ${jumpNavHtml}
@@ -695,6 +837,7 @@ export async function renderMatches(root) {
 
       ${renderExpectedPointsSection(xptsData)}
       ${renderTop4RaceSection(raceData)}
+      ${renderScorecardSection(scorecardData)}
     `;
 
     if (pred) {
