@@ -4,6 +4,7 @@
 
 import { renderCumulativeLine } from '../charts/cumulativeLine.js';
 import { renderGoalDiffBar } from '../charts/goalDiffBar.js';
+import { renderWdlBar } from '../charts/matchPreviewCharts.js';
 import { renderPlayerSparklines } from '../charts/playerSparklines.js';
 import { renderPositionChart } from '../charts/positionChart.js';
 import { renderPointsHistogram, renderTitleOddsChart } from '../charts/projectionChart.js';
@@ -12,6 +13,7 @@ import { renderXgComparison } from '../charts/xgComparison.js';
 import { loadAllDatasets } from '../lib/dataLoader.js';
 import {
   escapeHtml,
+  fmtLocalKickoff,
   fmtNum,
   fmtShortDate,
   fmtSigned,
@@ -500,6 +502,41 @@ function renderAttendanceTable(attData) {
   `;
 }
 
+function renderNextMatchTeaser(preview) {
+  if (!preview?.has_next_match || !preview.fixture) return '';
+  const fx = preview.fixture;
+  const pred = preview.prediction;
+  const venuePrefix = fx.lfc_venue === 'H' ? 'vs' : '@';
+  const venueDetail = fx.stadium || fx.venue;
+  const kickoffLocal = fmtLocalKickoff(fx.kickoff_time);
+
+  return `
+    <section class="home-teaser-card" aria-label="Next match preview">
+      <div class="teaser-top">
+        <div class="teaser-meta">
+          <span class="teaser-eyebrow">Next match</span>
+          <span class="comp-tag comp-${escapeHtml(fx.competition_code)}">${escapeHtml(fx.competition_code)}</span>
+          <span class="venue-tag venue-${escapeHtml(fx.lfc_venue)}">${escapeHtml(venueDetail)}</span>
+        </div>
+        <a href="#/matches" class="teaser-link">Full match preview &rarr;</a>
+      </div>
+      <div class="teaser-body">
+        <div class="teaser-match-info">
+          <div class="teaser-opponent">Liverpool ${venuePrefix} ${escapeHtml(fx.opponent)}</div>
+          <div class="teaser-kickoff">${escapeHtml(kickoffLocal)}</div>
+        </div>
+        <div class="teaser-visual">
+          ${
+            preview.is_pl && pred
+              ? '<div class="chart-svg-wrap" id="home-teaser-wdl"></div>'
+              : `<div class="teaser-nonpl-note">${escapeHtml(preview.model_note || 'Model covers Premier League matches only.')}</div>`
+          }
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 export async function renderDashboard(root) {
   const data = await loadAllDatasets([
     'summary',
@@ -514,6 +551,7 @@ export async function renderDashboard(root) {
     'schedule',
     'attendance',
     'projection',
+    'next_match_preview',
     'news_ticker',
   ]);
 
@@ -530,6 +568,7 @@ export async function renderDashboard(root) {
     schedule,
     attendance,
     projection,
+    next_match_preview: previewData,
     news_ticker: tickerData,
   } = data;
 
@@ -570,6 +609,8 @@ export async function renderDashboard(root) {
     </section>
 
     ${renderTickerHtml(tickerData)}
+
+    ${renderNextMatchTeaser(previewData)}
 
     <nav class="section-jump-nav" aria-label="Jump to dashboard section">
       <button class="jump-btn" data-jump="sec-performance">Performance</button>
@@ -771,6 +812,11 @@ export async function renderDashboard(root) {
   `;
 
   // Render D3 SVG charts
+  if (previewData?.is_pl && previewData.prediction) {
+    renderWdlBar(root.querySelector('#home-teaser-wdl'), previewData.prediction, previewData.fixture, {
+      compact: true,
+    });
+  }
   const allMatches = matchesData.matches || [];
   renderGoalDiffBar(root.querySelector('#chart-gd'), allMatches);
   renderPositionChart(root.querySelector('#chart-position'), allMatches);

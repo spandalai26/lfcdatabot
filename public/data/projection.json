@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T22:36:30Z",
+  "updated_at": "2026-12-31T00:00:56Z",
   "season": "2026-27",
   "model_version": "v1.0-xg-eb14",
   "stale": false,
@@ -26,6 +26,29 @@
     "prior_games": 14,
     "xg_weight": 0.7,
     "cl_simulated": true
+  },
+  "next_pl_match_stakes": {
+    "fixture_id": 187,
+    "gameweek": 19,
+    "kickoff_time": "2027-01-02T15:00:00Z",
+    "home_team": "Liverpool",
+    "away_team": "Coventry City",
+    "lfc_venue": "H",
+    "headline_top4_pct": 58.0,
+    "top4_if_win": 62.6,
+    "top4_if_draw": 52.7,
+    "top4_if_loss": 47.5,
+    "win_swing": 4.6,
+    "draw_swing": -5.3,
+    "loss_swing": -10.5,
+    "trials_win": 1865,
+    "trials_draw": 636,
+    "trials_loss": 499,
+    "sim_win_pct": 62.2,
+    "sim_draw_pct": 21.2,
+    "sim_loss_pct": 16.6,
+    "weighted_top4_empirical_pct": 58.0,
+    "weighted_top4_analytical_pct": 58.0
   },
   "contenders": [
     {

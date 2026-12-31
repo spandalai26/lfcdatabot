@@ -7,12 +7,14 @@ import { loadDataset } from './lib/dataLoader.js';
 import { escapeHtml } from './lib/formatters.js';
 import { renderAbout } from './pages/about.js';
 import { renderDashboard } from './pages/dashboard.js';
+import { renderMatches } from './pages/matches.js';
 import { renderMoves } from './pages/moves.js';
 import { renderSquad } from './pages/squad.js';
 
 const ROUTES = {
   '': { key: 'home', render: renderDashboard, title: 'LFC Data Bot — Liverpool FC Stats, Standings & Analytics' },
   '/': { key: 'home', render: renderDashboard, title: 'LFC Data Bot — Liverpool FC Stats, Standings & Analytics' },
+  '/matches': { key: 'matches', render: renderMatches, title: 'Matches — LFC Data Bot' },
   '/squad': { key: 'squad', render: renderSquad, title: 'Squad — LFC Data Bot' },
   '/moves': { key: 'moves', render: renderMoves, title: 'Moves & News — LFC Data Bot' },
   '/about': { key: 'about', render: renderAbout, title: 'About — LFC Data Bot' },

@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-30T22:44:19Z",
+  "generated_at": "2026-12-31T00:00:58Z",
   "season": "2026-27",
   "phase": {
     "phase": "regular_season",
     "label": "Regular season",
     "pl_matches_played": 18,
     "cl_active": true,
-    "detected_at": "2026-12-30T22:36:31Z"
+    "detected_at": "2026-12-31T00:00:58Z"
   },
   "sources": {
     "premier_league": "Football-Data.org v4",
@@ -20,35 +20,35 @@
       "filename": "summary.json",
       "description": "Hero summary, dateline, and KPI cards",
       "bytes": 5053,
-      "hash": "ec2cf0bbbe"
+      "hash": "ed8337ab4f"
     },
     "pl_standings": {
       "path": "./data/pl_standings.json",
       "filename": "pl_standings.json",
       "description": "Premier League 20-club standings",
       "bytes": 6242,
-      "hash": "8f3afff829"
+      "hash": "20d97b46d1"
     },
     "cl_standings": {
       "path": "./data/cl_standings.json",
       "filename": "cl_standings.json",
       "description": "Champions League standings",
       "bytes": 11066,
-      "hash": "ae018dbd24"
+      "hash": "71e06051fe"
     },
     "domestic_cups": {
       "path": "./data/domestic_cups.json",
       "filename": "domestic_cups.json",
       "description": "Carabao Cup (EFL Cup) & FA Cup rounds and results",
       "bytes": 5818,
-      "hash": "7be05ba0d2"
+      "hash": "b1ee7b4c31"
     },
     "matches": {
       "path": "./data/matches.json",
       "filename": "matches.json",
       "description": "Match-by-match PL, CL & Cup results, GD, xG, cumulative stats",
       "bytes": 32013,
-      "hash": "a5ea215834"
+      "hash": "e7a96f332f"
     },
     "historical_seasons": {
       "path": "./data/historical_seasons.json",
@@ -62,35 +62,35 @@
       "filename": "player_attacking.json",
       "description": "Top attackers Goals, Assists, xG, xA, per-90",
       "bytes": 10071,
-      "hash": "6602ab5f04"
+      "hash": "2d73be2ff8"
     },
     "player_defending": {
       "path": "./data/player_defending.json",
       "filename": "player_defending.json",
       "description": "Defenders & goalkeepers CS, xGC, Saves, BPS",
-      "bytes": 8347,
-      "hash": "d201d7d98d"
+      "bytes": 8326,
+      "hash": "88f6ccc65c"
     },
     "player_form_xgi": {
       "path": "./data/player_form_xgi.json",
       "filename": "player_form_xgi.json",
       "description": "Rolling match-by-match xGI sparklines",
       "bytes": 13070,
-      "hash": "0449db7365"
+      "hash": "ad2a56a9c0"
     },
     "squad": {
       "path": "./data/squad.json",
       "filename": "squad.json",
       "description": "Full Liverpool FC squad & availability status",
-      "bytes": 29754,
-      "hash": "873229ad83"
+      "bytes": 29733,
+      "hash": "fe78c033b0"
     },
     "schedule": {
       "path": "./data/schedule.json",
       "filename": "schedule.json",
       "description": "Last 10 results & Next 10 fixtures across PL & CL",
       "bytes": 12494,
-      "hash": "2fb0796efc"
+      "hash": "c55ba3325a"
     },
     "attendance": {
       "path": "./data/attendance.json",
@@ -103,15 +103,22 @@
       "path": "./data/projection.json",
       "filename": "projection.json",
       "description": "Monte Carlo season points & title/top-4 odds",
-      "bytes": 2765,
-      "hash": "6de5551482"
+      "bytes": 3404,
+      "hash": "fa09bef9e5"
     },
     "prediction_log": {
       "path": "./data/prediction_log.json",
       "filename": "prediction_log.json",
       "description": "Pre-kickoff Liverpool Premier League match prediction log (E1)",
       "bytes": 13387,
-      "hash": "262a544cc9"
+      "hash": "c48c08979f"
+    },
+    "next_match_preview": {
+      "path": "./data/next_match_preview.json",
+      "filename": "next_match_preview.json",
+      "description": "Next Liverpool match preview, scorelines, form, absences & Top-4 stakes (E2)",
+      "bytes": 10309,
+      "hash": "fc18e11d63"
     },
     "news_ticker": {
       "path": "./data/news_ticker.json",

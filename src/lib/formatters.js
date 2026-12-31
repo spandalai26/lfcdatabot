@@ -33,6 +33,27 @@ export function fmtShortDate(iso) {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
 
+export function fmtLocalKickoff(utcIso) {
+  if (!utcIso) return 'Kickoff TBD';
+  const d = new Date(utcIso);
+  if (Number.isNaN(d.getTime())) return utcIso;
+  try {
+    const datePart = d.toLocaleDateString(undefined, {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    });
+    const timePart = d.toLocaleTimeString(undefined, {
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZoneName: 'short',
+    });
+    return `${datePart} · ${timePart}`;
+  } catch {
+    return utcIso.replace('T', ' ').replace('Z', ' UTC');
+  }
+}
+
 export function renderFormDots(formStr = '') {
   return `<span class="form-dots">${formStr
     .split('')

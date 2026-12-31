@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-30T22:36:29Z",
+  "updated_at": "2026-12-31T00:00:53Z",
   "source": "Official FPL API (Opta xG/xA) + ESPN Roster",
   "players": [
     {
@@ -28,7 +28,7 @@
       "xgc_per_90": 1.27,
       "saves": 0,
       "bonus": 15,
-      "bps": 490,
+      "bps": 491,
       "yellow_cards": 1,
       "red_cards": 0,
       "status": "a",

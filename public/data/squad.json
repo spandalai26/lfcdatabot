@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-30T22:36:29Z",
+  "updated_at": "2026-12-31T00:00:53Z",
   "source": "Official FPL API (Opta xG/xA) + ESPN Roster",
   "count": 34,
   "players": [
@@ -133,7 +133,7 @@
       "xgc_per_90": 1.27,
       "saves": 0,
       "bonus": 15,
-      "bps": 490,
+      "bps": 491,
       "yellow_cards": 1,
       "red_cards": 0,
       "status": "a",
@@ -239,9 +239,9 @@
       "bps": 239,
       "yellow_cards": 5,
       "red_cards": 0,
-      "status": "s",
-      "status_label": "Suspended",
-      "news": "Suspended until 2 Jan",
+      "status": "a",
+      "status_label": "Available",
+      "news": "",
       "xgi_series": [
         0.04,
         0.03,

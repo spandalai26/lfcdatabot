@@ -1,0 +1,340 @@
+/**
+ * matches.js — Dedicated Matches page (#/matches) housing E2 Next-match preview
+ * (and future E3/E4/E5/E6 match-level analytics).
+ */
+
+import {
+  renderScorelinesChart,
+  renderStakesChart,
+  renderWdlBar,
+} from '../charts/matchPreviewCharts.js';
+import { loadDataset } from '../lib/dataLoader.js';
+import {
+  escapeHtml,
+  fmtLocalKickoff,
+  fmtNum,
+  fmtSigned,
+  renderFormDots,
+} from '../lib/formatters.js';
+
+function renderStaleBanner(isStale, staleSince, reason = '') {
+  if (!isStale) return '';
+  const sinceTxt = staleSince ? ` since ${escapeHtml(staleSince.replace('T', ' ').replace('Z', ' UTC'))}` : '';
+  const detailTxt = reason ? ` — ${escapeHtml(reason)}` : ' — showing last verified snapshot';
+  return `<div class="info-box stale-banner"><strong>Stale data${sinceTxt}</strong>${detailTxt}.</div>`;
+}
+
+function renderClubFormCard(club, isLfc = false) {
+  if (!club) return '';
+  const xgdVal = club.last_5_xgd;
+  const xgdTone = xgdVal === null || xgdVal === undefined ? '#475569' : xgdVal >= 0 ? '#00857e' : '#b91c1c';
+  const rows = [...(club.last_5_matches || [])].reverse();
+
+  return `
+    <div class="form-club-card ${isLfc ? 'is-lfc' : ''}">
+      <div class="form-club-head">
+        <div>
+          <div class="form-club-name">${escapeHtml(club.team)}</div>
+          <div class="form-club-meta">
+            ${club.position != null ? `${club.position}${club.position === 1 ? 'st' : club.position === 2 ? 'nd' : club.position === 3 ? 'rd' : 'th'} in PL` : 'Premier League'}
+            ${club.points != null ? ` · ${club.points} pts (${club.played} played)` : ''}
+          </div>
+        </div>
+        <div class="form-club-xgd">
+          <div class="form-club-xgd-label">Last 5 xGD</div>
+          <div class="form-club-xgd-val" style="color:${xgdTone};">${fmtSigned(xgdVal, 2)}</div>
+        </div>
+      </div>
+
+      <div class="form-club-strip">
+        <div>
+          <span class="form-strip-label">Last 5 results:</span>
+          ${renderFormDots(club.form || '')}
+        </div>
+        <div class="form-strip-xg">
+          xG <strong>${fmtNum(club.last_5_xg, 2)}</strong> · xGA <strong>${fmtNum(club.last_5_xga, 2)}</strong>
+        </div>
+      </div>
+
+      ${
+        rows.length
+          ? `
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>GW</th>
+                <th>Opponent</th>
+                <th>Venue</th>
+                <th class="num">Score</th>
+                <th class="num">xG</th>
+                <th class="num">xGA</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows
+                .map(
+                  (m) => `
+                <tr>
+                  <td style="color:#64748b;">${m.gameweek || '—'}</td>
+                  <td><strong>${escapeHtml(m.opponent)}</strong></td>
+                  <td><span class="venue-tag venue-${escapeHtml(m.home_away)}">${m.home_away === 'H' ? 'Home' : 'Away'}</span></td>
+                  <td class="num">
+                    ${
+                      m.gf != null && m.ga != null
+                        ? `<span class="fdot fdot-${escapeHtml(m.result)}" style="margin-right:5px;">${escapeHtml(m.result)}</span><strong>${m.gf}-${m.ga}</strong>`
+                        : '—'
+                    }
+                  </td>
+                  <td class="num">${fmtNum(m.xg, 2)}</td>
+                  <td class="num">${fmtNum(m.xga, 2)}</td>
+                </tr>
+              `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      `
+          : ''
+      }
+    </div>
+  `;
+}
+
+function renderAbsencesSection(absences) {
+  const players = absences?.players || [];
+  const counts = absences?.counts || { total: 0, suspended: 0, injured: 0, doubtful: 0 };
+
+  const summaryBits = [];
+  if (counts.suspended) summaryBits.push(`${counts.suspended} suspended`);
+  if (counts.injured) summaryBits.push(`${counts.injured} injured`);
+  if (counts.doubtful) summaryBits.push(`${counts.doubtful} doubtful`);
+  const summaryText = summaryBits.length ? summaryBits.join(' · ') : 'No injured, suspended, or doubtful players reported';
+
+  return `
+    <div class="chart-block">
+      <div class="chart-header-row">
+        <div>
+          <div class="chart-title">Liverpool absences</div>
+          <p class="chart-subtitle">${escapeHtml(summaryText)} (from FPL / squad availability feed).</p>
+        </div>
+      </div>
+
+      ${
+        players.length
+          ? `
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Player</th>
+                <th>Pos</th>
+                <th>Status</th>
+                <th>Details</th>
+                <th class="num hide-sm">PL Min</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${players
+                .map(
+                  (p) => `
+                <tr>
+                  <td>
+                    ${p.shirt_number != null ? `<span class="shirt-num">${p.shirt_number}</span>` : ''}
+                    <strong>${escapeHtml(p.name)}</strong>
+                  </td>
+                  <td style="color:#64748b;">${escapeHtml(p.position)}</td>
+                  <td><span class="status-pill status-${escapeHtml(p.status)}">${escapeHtml(p.status_label)}</span></td>
+                  <td style="white-space:normal;color:#4b5563;">${escapeHtml(p.news || p.status_label)}</td>
+                  <td class="num hide-sm">${fmtNum(p.minutes)}</td>
+                </tr>
+              `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      `
+          : '<div class="info-box">All Liverpool squad players are currently listed as available.</div>'
+      }
+
+      <p class="absence-disclaimer">
+        <strong>Note:</strong> ${escapeHtml(absences?.note || 'Model odds do not adjust for absences.')}
+      </p>
+    </div>
+  `;
+}
+
+export async function renderMatches(root) {
+  const preview = await loadDataset('next_match_preview');
+  const fx = preview.fixture;
+
+  if (!preview.has_next_match || !fx) {
+    root.innerHTML = `
+      <div class="section-header">
+        <h1>Matches</h1>
+        <p>Next-match preview and match-level model breakdown.</p>
+      </div>
+      <div class="info-box">${escapeHtml(preview.model_note || 'No upcoming Liverpool fixtures are currently scheduled.')}</div>
+    `;
+    return;
+  }
+
+  const kickoffLocal = fmtLocalKickoff(fx.kickoff_time);
+  const fixtureTitle = `${fx.home_team} vs ${fx.away_team}`;
+  const subParts = [
+    fx.competition,
+    fx.is_pl || fx.competition_code === 'PL'
+      ? fx.matchday
+        ? `Matchday ${fx.matchday}`
+        : null
+      : fx.round || (fx.matchday ? `Matchday ${fx.matchday}` : null),
+    fx.stadium || fx.venue,
+  ].filter(Boolean);
+
+  // Non-Premier League fixture (Cup or Champions League)
+  if (!preview.is_pl) {
+    root.innerHTML = `
+      <div class="section-header">
+        <h1>Matches</h1>
+        <p>Next Liverpool fixture and pre-match context.</p>
+      </div>
+
+      <section class="match-hero-card">
+        <div class="match-hero-badges">
+          <span class="comp-tag comp-${escapeHtml(fx.competition_code)}">${escapeHtml(fx.competition_code)}</span>
+          <span class="venue-tag venue-${escapeHtml(fx.lfc_venue)}">${escapeHtml(fx.venue)}</span>
+          <span class="match-hero-sub">${escapeHtml(subParts.join(' · '))}</span>
+        </div>
+        <h2 class="match-hero-title">${escapeHtml(fixtureTitle)}</h2>
+        <div class="match-hero-kickoff">${escapeHtml(kickoffLocal)} <span class="kickoff-tz-note">(your local time)</span></div>
+        <div class="info-box" style="margin:16px 0 0;">
+          <strong>League-only model:</strong> ${escapeHtml(preview.model_note || 'The prediction model covers Premier League matches only.')}
+        </div>
+      </section>
+
+      ${renderAbsencesSection(preview.absences)}
+    `;
+    return;
+  }
+
+  const pred = preview.prediction;
+  const stakes = preview.stakes;
+  const form = preview.form_comparison || {};
+
+  root.innerHTML = `
+    <div class="section-header">
+      <h1>Matches</h1>
+      <p>Pre-match outlook, Poisson scorelines, recent xG form, absences, and Top-4 stakes for Liverpool's next Premier League fixture.</p>
+    </div>
+
+    ${renderStaleBanner(preview.stale, preview.stale_since, preview.stale_reason)}
+
+    <section class="match-hero-card">
+      <div class="match-hero-badges">
+        <span class="comp-tag comp-PL">PL</span>
+        <span class="venue-tag venue-${escapeHtml(fx.lfc_venue)}">${escapeHtml(fx.venue)}</span>
+        <span class="match-hero-sub">${escapeHtml(subParts.join(' · '))}</span>
+        ${pred?.model_version ? `<span class="pill pill-gray" style="margin-left:auto;">Model ${escapeHtml(pred.model_version)}</span>` : ''}
+      </div>
+
+      <h2 class="match-hero-title">${escapeHtml(fixtureTitle)}</h2>
+      <div class="match-hero-kickoff">${escapeHtml(kickoffLocal)} <span class="kickoff-tz-note">(your local time)</span></div>
+
+      ${
+        pred
+          ? `
+        <div class="wdl-wrap">
+          <div class="chart-svg-wrap" id="preview-wdl-bar"></div>
+        </div>
+
+        <div class="xg-strip">
+          <div class="xg-side ${fx.lfc_venue === 'H' ? 'is-lfc' : ''}">
+            <div class="xg-side-label">${escapeHtml(fx.home_team)} expected goals</div>
+            <div class="xg-side-val">${fmtNum(pred.expected_goals_home, 2)} <span>xG</span></div>
+          </div>
+          <div class="xg-divider" aria-hidden="true">vs</div>
+          <div class="xg-side ${fx.lfc_venue === 'A' ? 'is-lfc' : ''}">
+            <div class="xg-side-label">${escapeHtml(fx.away_team)} expected goals</div>
+            <div class="xg-side-val">${fmtNum(pred.expected_goals_away, 2)} <span>xG</span></div>
+          </div>
+        </div>
+
+        <p class="absence-disclaimer" style="margin-top:12px;">
+          ${escapeHtml(pred.absence_disclaimer || 'Odds do not adjust for player absences.')}
+          ${pred.logged_at ? ` · Pre-kickoff log synced (${escapeHtml(pred.status || 'open')}).` : ''}
+        </p>
+      `
+          : '<div class="info-box" style="margin-top:14px;">Pre-kickoff model odds are currently unavailable for this fixture.</div>'
+      }
+    </section>
+
+    <section class="dashboard-section" style="border-top:0;padding-top:4px;margin-bottom:36px;">
+      <div class="two-col">
+        <div class="preview-panel">
+          <div class="subsection-title" style="margin-top:0;">Most likely scorelines</div>
+          <p class="chart-subtitle">Top 5 exact scorelines (${escapeHtml(fx.home_team)}–${escapeHtml(fx.away_team)}) under the same Poisson expected goals.</p>
+          <div class="chart-svg-wrap" id="preview-scorelines" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="preview-panel">
+          <div class="subsection-title" style="margin-top:0;">What is at stake: Top-4 odds</div>
+          ${
+            stakes
+              ? `
+            <p class="chart-subtitle">
+              Liverpool's Champions League Top-4 probability after each result (current headline: <strong>${fmtNum(stakes.headline_top4_pct, 1)}%</strong>).
+            </p>
+            <div class="stakes-grid">
+              <div class="stake-pill win">
+                <div class="stake-pill-lbl">Win</div>
+                <div class="stake-pill-val">${fmtNum(stakes.top4_if_win, 1)}%</div>
+                <div class="stake-pill-delta">${fmtSigned(stakes.win_swing, 1)} pts</div>
+              </div>
+              <div class="stake-pill draw">
+                <div class="stake-pill-lbl">Draw</div>
+                <div class="stake-pill-val">${fmtNum(stakes.top4_if_draw, 1)}%</div>
+                <div class="stake-pill-delta">${fmtSigned(stakes.draw_swing, 1)} pts</div>
+              </div>
+              <div class="stake-pill loss">
+                <div class="stake-pill-lbl">Loss</div>
+                <div class="stake-pill-val">${fmtNum(stakes.top4_if_loss, 1)}%</div>
+                <div class="stake-pill-delta">${fmtSigned(stakes.loss_swing, 1)} pts</div>
+              </div>
+            </div>
+            <div class="chart-svg-wrap" id="preview-stakes"></div>
+            <p class="chart-note">${escapeHtml(stakes.note || 'Grouped from the existing 3,000 season simulations by this match result.')}</p>
+          `
+              : '<div class="info-box" style="margin-top:12px;">Top-4 stakes will appear once the season simulation includes this fixture.</div>'
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" style="margin-bottom:36px;">
+      <div class="section-header">
+        <h2>Last five Premier League matches and xG difference</h2>
+        <p>Recent league results (oldest &rarr; newest) and five-match Opta expected goal difference for both clubs.</p>
+      </div>
+      <div class="two-col">
+        ${renderClubFormCard(form.liverpool, true)}
+        ${renderClubFormCard(form.opponent, false)}
+      </div>
+    </section>
+
+    <section class="dashboard-section" style="margin-bottom:24px;">
+      ${renderAbsencesSection(preview.absences)}
+    </section>
+  `;
+
+  if (pred) {
+    renderWdlBar(root.querySelector('#preview-wdl-bar'), pred, fx, { compact: false });
+  }
+  if (preview.scorelines?.length) {
+    renderScorelinesChart(root.querySelector('#preview-scorelines'), preview.scorelines, fx);
+  }
+  if (stakes) {
+    renderStakesChart(root.querySelector('#preview-stakes'), stakes);
+  }
+}

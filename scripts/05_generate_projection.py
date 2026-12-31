@@ -166,27 +166,39 @@ def _build_pl_ratings(
     return ratings, avg_gpg, has_xg
 
 
-def _extract_remaining_pl_fixtures(
+def _extract_remaining_pl_fixtures_detailed(
     fpl_raw: dict[str, Any],
     valid_teams: set[str],
-) -> list[tuple[str, str]]:
-    """Extract all remaining unplayed (home_team, away_team) Premier League fixtures.
+) -> list[tuple[int, str, str, str, int | None]]:
+    """Extract remaining unplayed (fixture_id, kickoff_time, home_team, away_team, gameweek) PL fixtures.
 
     Excludes both `finished` and `finished_provisional` matches so recently completed
     games are not re-simulated while FPL finalizes bonus/Opta stats.
+    Preserves FPL fixture order so RNG draws stay deterministic across runs.
     """
     if not fpl_raw.get("live"):
         return []
     teams_by_id = {int(t["id"]): normalize_team_name(t["name"]) for t in fpl_raw.get("teams", [])}
-    rem: list[tuple[str, str]] = []
+    rem: list[tuple[int, str, str, str, int | None]] = []
     for fx in fpl_raw.get("fixtures") or []:
         if fx.get("finished") or fx.get("finished_provisional"):
             continue
         h = teams_by_id.get(int(fx.get("team_h") or 0), "")
         a = teams_by_id.get(int(fx.get("team_a") or 0), "")
         if h in valid_teams and a in valid_teams and h != a:
-            rem.append((h, a))
+            fid = int(fx.get("id") or 0)
+            kickoff = str(fx.get("kickoff_time") or "")
+            gw = int(fx["event"]) if fx.get("event") is not None else None
+            rem.append((fid, kickoff, h, a, gw))
     return rem
+
+
+def _extract_remaining_pl_fixtures(
+    fpl_raw: dict[str, Any],
+    valid_teams: set[str],
+) -> list[tuple[str, str]]:
+    """Extract all remaining unplayed (home_team, away_team) Premier League fixtures."""
+    return [(h, a) for _, _, h, a, _ in _extract_remaining_pl_fixtures_detailed(fpl_raw, valid_teams)]
 
 
 def _verify_schedule_integrity(
@@ -339,7 +351,8 @@ def run() -> dict[str, Any]:
         return existing_proj
 
     ratings, avg_gpg, uses_xg = _build_pl_ratings(standings, fpl_raw)
-    rem_pl_fixtures = _extract_remaining_pl_fixtures(fpl_raw, valid_teams) if fpl_available else []
+    rem_pl_detailed = _extract_remaining_pl_fixtures_detailed(fpl_raw, valid_teams) if fpl_available else []
+    rem_pl_fixtures = [(h, a) for _, _, h, a, _ in rem_pl_detailed]
     uses_real_fixtures = bool(rem_pl_fixtures) and remaining > 0
 
     # Also refuse to downgrade to random-opponent or non-xG fallback when a verified real-fixture projection exists
@@ -373,6 +386,13 @@ def run() -> dict[str, Any]:
     elif remaining == 0:
         schedule_verified = True
 
+    lfc_team_name = lfc_row["team"]
+    next_lfc_pl_fx: tuple[int, str, str, str, int | None] | None = None
+    if uses_real_fixtures:
+        lfc_rem_fx = [fx for fx in rem_pl_detailed if fx[2] == lfc_team_name or fx[3] == lfc_team_name]
+        if lfc_rem_fx:
+            next_lfc_pl_fx = min(lfc_rem_fx, key=lambda fx: (fx[1] or "9999-99-99", fx[0]))
+
     rng = random.Random(SEED)
     lfc_final_pts: list[int] = []
     lfc_final_gd: list[int] = []
@@ -380,6 +400,8 @@ def run() -> dict[str, Any]:
     top4_finishes = 0
     top5_finishes = 0
     rival_title_counts: Counter[str] = Counter()
+    stakes_trials: dict[str, int] = {"W": 0, "D": 0, "L": 0}
+    stakes_top4: dict[str, int] = {"W": 0, "D": 0, "L": 0}
 
     base_pts = {r["team"]: r["points"] for r in standings}
     base_gd = {r["team"]: r["gd"] for r in standings}
@@ -390,12 +412,18 @@ def run() -> dict[str, Any]:
         sim_pts = dict(base_pts)
         sim_gd = dict(base_gd)
         sim_gf = dict(base_gf)
+        next_lfc_outcome: str | None = None
 
         if uses_real_fixtures:
-            for h, a in rem_pl_fixtures:
+            for fid, _, h, a, _ in rem_pl_detailed:
                 lam_h, lam_a = match_lambdas(ratings, avg_gpg, h, a)
                 hg = _poisson(lam_h, rng)
                 ag = _poisson(lam_a, rng)
+                if next_lfc_pl_fx is not None and fid == next_lfc_pl_fx[0]:
+                    if h == lfc_team_name:
+                        next_lfc_outcome = "W" if hg > ag else ("D" if hg == ag else "L")
+                    else:
+                        next_lfc_outcome = "W" if ag > hg else ("D" if hg == ag else "L")
                 sim_gf[h] += hg
                 sim_gf[a] += ag
                 sim_gd[h] += hg - ag
@@ -432,15 +460,19 @@ def run() -> dict[str, Any]:
         ranked = sorted(teams, key=lambda t: (-sim_pts[t], -sim_gd[t], -sim_gf[t], t))
         champ = ranked[0]
         rival_title_counts[champ] += 1
-        lfc_rank = ranked.index(lfc_row["team"]) + 1
+        lfc_rank = ranked.index(lfc_team_name) + 1
         if lfc_rank == 1:
             title_wins += 1
         if lfc_rank <= 4:
             top4_finishes += 1
         if lfc_rank <= 5:
             top5_finishes += 1
-        lfc_final_pts.append(sim_pts[lfc_row["team"]])
-        lfc_final_gd.append(sim_gd[lfc_row["team"]])
+        if next_lfc_outcome is not None:
+            stakes_trials[next_lfc_outcome] += 1
+            if lfc_rank <= 4:
+                stakes_top4[next_lfc_outcome] += 1
+        lfc_final_pts.append(sim_pts[lfc_team_name])
+        lfc_final_gd.append(sim_gd[lfc_team_name])
 
     lfc_final_pts.sort()
     avg_pts = round(sum(lfc_final_pts) / TRIALS, 1)
@@ -462,6 +494,52 @@ def run() -> dict[str, Any]:
         for team, cnt in rival_title_counts.most_common(6)
     ]
 
+    # E2: "What is at stake" — group the existing 3,000 trials by Liverpool's next PL match result
+    headline_top4_pct = round((top4_finishes / TRIALS) * 100, 1)
+    next_pl_match_stakes: dict[str, Any] | None = None
+    if next_lfc_pl_fx is not None and sum(stakes_trials.values()) == TRIALS:
+        nfid, nkick, nh, na, ngw = next_lfc_pl_fx
+        lfc_is_home = nh == lfc_team_name
+        lam_h, lam_a = match_lambdas(ratings, avg_gpg, nh, na)
+        p_h, p_d, p_a = exact_poisson_probs(lam_h, lam_a)
+        p_win = p_h if lfc_is_home else p_a
+        p_draw = p_d
+        p_loss = p_a if lfc_is_home else p_h
+
+        top4_w = round((stakes_top4["W"] / stakes_trials["W"]) * 100, 1) if stakes_trials["W"] else None
+        top4_d = round((stakes_top4["D"] / stakes_trials["D"]) * 100, 1) if stakes_trials["D"] else None
+        top4_l = round((stakes_top4["L"] / stakes_trials["L"]) * 100, 1) if stakes_trials["L"] else None
+
+        weighted_emp = round(((stakes_top4["W"] + stakes_top4["D"] + stakes_top4["L"]) / TRIALS) * 100, 1)
+        weighted_ana = (
+            round((p_win * top4_w + p_draw * top4_d + p_loss * top4_l) / 100.0, 1)
+            if (top4_w is not None and top4_d is not None and top4_l is not None)
+            else None
+        )
+        next_pl_match_stakes = {
+            "fixture_id": nfid,
+            "gameweek": ngw,
+            "kickoff_time": nkick,
+            "home_team": nh,
+            "away_team": na,
+            "lfc_venue": "H" if lfc_is_home else "A",
+            "headline_top4_pct": headline_top4_pct,
+            "top4_if_win": top4_w,
+            "top4_if_draw": top4_d,
+            "top4_if_loss": top4_l,
+            "win_swing": round(top4_w - headline_top4_pct, 1) if top4_w is not None else None,
+            "draw_swing": round(top4_d - headline_top4_pct, 1) if top4_d is not None else None,
+            "loss_swing": round(top4_l - headline_top4_pct, 1) if top4_l is not None else None,
+            "trials_win": stakes_trials["W"],
+            "trials_draw": stakes_trials["D"],
+            "trials_loss": stakes_trials["L"],
+            "sim_win_pct": round((stakes_trials["W"] / TRIALS) * 100, 1),
+            "sim_draw_pct": round((stakes_trials["D"] / TRIALS) * 100, 1),
+            "sim_loss_pct": round((stakes_trials["L"] / TRIALS) * 100, 1),
+            "weighted_top4_empirical_pct": weighted_emp,
+            "weighted_top4_analytical_pct": weighted_ana,
+        }
+
     # Genuine 3,000-trial Monte Carlo over remaining Champions League League Phase fixtures
     cl_sim = _simulate_cl_league_phase(cl_standings, fd_raw, random.Random(SEED + 7))
 
@@ -480,7 +558,7 @@ def run() -> dict[str, Any]:
         "median_points": p50,
         "p90_points": p90,
         "title_pct": round((title_wins / TRIALS) * 100, 1),
-        "top4_pct": round((top4_finishes / TRIALS) * 100, 1),
+        "top4_pct": headline_top4_pct,
         "top5_ucl_pct": round((top5_finishes / TRIALS) * 100, 1),
         "cl_simulated": cl_sim["cl_simulated"],
         "cl_top8_pct": cl_sim["cl_top8_pct"],
@@ -494,6 +572,7 @@ def run() -> dict[str, Any]:
             "xg_weight": 0.70 if uses_xg else 0.0,
             "cl_simulated": cl_sim["cl_simulated"],
         },
+        "next_pl_match_stakes": next_pl_match_stakes,
         "contenders": contenders,
         "points_histogram": hist,
     }
