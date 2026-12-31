@@ -1494,12 +1494,35 @@ a:hover {
 
 /* ==================== Expected Points / xPts (E3) ==================== */
 .xpts-kpi-grid {
-  margin: 14px 0 22px;
+  margin: 14px 0 10px;
+}
+
+.xpts-variance-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0 0 22px;
+  line-height: 1.45;
 }
 
 .xpts-table td.xpts-opp-cell {
   white-space: normal;
-  min-width: 140px;
+  min-width: 120px;
+}
+
+.show-sm-block,
+.show-sm-inline {
+  display: none;
+}
+
+.xpts-ha-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 3px;
+}
+
+.xpts-mobile-verdict {
+  margin-top: 4px;
 }
 
 .match-context-note {
@@ -1598,6 +1621,20 @@ a:hover {
   }
   .hide-sm {
     display: none;
+  }
+  .show-sm-block {
+    display: block;
+  }
+  .show-sm-inline {
+    display: inline;
+  }
+  .xpts-table td.xpts-opp-cell {
+    min-width: 0;
+  }
+  .xpts-table .verdict-pill {
+    font-size: 0.67rem;
+    padding: 1px 6px;
+    white-space: normal;
   }
   .data-table {
     font-size: 0.8rem;

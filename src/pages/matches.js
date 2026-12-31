@@ -308,11 +308,12 @@ function renderExpectedPointsSection(xptsData) {
   const rowsNewest = [...xptsData.matches].reverse();
   const diff = Number(xptsData.points_diff || 0);
   const diffSub =
-    diff >= 1.0
+    diff > 5.0
       ? 'Ahead of chances created'
-      : diff <= -1.0
+      : diff < -5.0
         ? 'Behind chances created'
-        : 'Closely aligned with chances';
+        : 'In line with chances';
+  const diffTone = diff > 5.0 ? 'teal' : diff < -5.0 ? 'alert' : 'neutral';
   const vc = xptsData.verdict_counts || { lfc: 0, even: 0, opp: 0 };
   const partialNote =
     xptsData.matches_with_xg < xptsData.matches_played
@@ -340,18 +341,21 @@ function renderExpectedPointsSection(xptsData) {
           <div class="kpi-value">${fmtNum(xptsData.expected_points, 1)}</div>
           <div class="kpi-sub">Poisson model from match xG</div>
         </div>
-        <div class="kpi-card tone-${diff >= 0 ? 'teal' : 'alert'}">
+        <div class="kpi-card tone-${diffTone}">
           <div class="kpi-label">Actual vs. expected</div>
           <div class="kpi-value">${fmtSigned(diff, 1)}</div>
           <div class="kpi-sub">${escapeHtml(diffSub)}</div>
         </div>
       </div>
+      <p class="xpts-variance-note">
+        Normal finishing and goalkeeper luck moves a season total by roughly &plusmn;5 points, so gaps within 5 points are treated as in line with chances.
+      </p>
 
       <div class="chart-block" style="margin-top:18px;">
         <div class="chart-title">Cumulative expected points vs. actual points</div>
         <p class="chart-subtitle">
           Solid <span class="pill pill-red">Actual points</span> compared with dashed
-          <span class="pill pill-teal">Expected points (xPts)</span> across the campaign. Hover any match for details.
+          <span class="pill pill-teal">Expected points (xPts)</span> across the same verified-xG matches. Hover any match for details.
         </p>
         <div class="chart-svg-wrap" id="chart-cum-xpts" style="margin-top:8px;"></div>
       </div>
@@ -365,42 +369,43 @@ function renderExpectedPointsSection(xptsData) {
               <tr>
                 <th>GW</th>
                 <th>Opponent</th>
-                <th>Venue</th>
+                <th class="hide-sm">Venue</th>
                 <th class="num">Score</th>
                 <th class="num">xG</th>
                 <th class="num">xPts</th>
-                <th>Verdict</th>
+                <th class="hide-sm">Verdict</th>
               </tr>
             </thead>
             <tbody>
               ${rowsNewest
-                .map(
-                  (m) => `
+                .map((m) => {
+                  const verdictBadge = m.verdict
+                    ? `<span class="verdict-pill verdict-${escapeHtml(m.verdict_code)}">${escapeHtml(m.verdict)}</span>`
+                    : '<span class="pill pill-gray">xG pending</span>';
+                  return `
                 <tr>
                   <td style="color:#64748b;">${m.matchday || '—'}</td>
                   <td class="xpts-opp-cell">
-                    <strong>${escapeHtml(m.opponent)}</strong>
+                    <div>
+                      <span class="show-sm-inline xpts-ha-tag">${m.home_away === 'H' ? 'vs' : '@'}</span>
+                      <strong>${escapeHtml(m.opponent)}</strong>
+                    </div>
+                    <div class="show-sm-block xpts-mobile-verdict">${verdictBadge}</div>
                     ${m.note ? `<div class="match-context-note">${escapeHtml(m.note)}</div>` : ''}
                   </td>
-                  <td><span class="venue-tag venue-${escapeHtml(m.home_away)}">${escapeHtml(m.venue)}</span></td>
+                  <td class="hide-sm"><span class="venue-tag venue-${escapeHtml(m.home_away)}">${escapeHtml(m.venue)}</span></td>
                   <td class="num">
-                    <span class="fdot fdot-${escapeHtml(m.result)}" style="margin-right:5px;">${escapeHtml(m.result)}</span>
+                    <span class="fdot fdot-${escapeHtml(m.result)}" style="margin-right:4px;">${escapeHtml(m.result)}</span>
                     <strong>${m.gf}-${m.ga}</strong>
                   </td>
                   <td class="num">
                     ${m.xg != null && m.xga != null ? `${fmtNum(m.xg, 2)}–${fmtNum(m.xga, 2)}` : '—'}
                   </td>
                   <td class="num"><strong>${m.xpts != null ? fmtNum(m.xpts, 2) : '—'}</strong></td>
-                  <td>
-                    ${
-                      m.verdict
-                        ? `<span class="verdict-pill verdict-${escapeHtml(m.verdict_code)}">${escapeHtml(m.verdict)}</span>`
-                        : '<span class="pill pill-gray">xG pending</span>'
-                    }
-                  </td>
+                  <td class="hide-sm">${verdictBadge}</td>
                 </tr>
-              `
-                )
+              `;
+                })
                 .join('')}
             </tbody>
           </table>

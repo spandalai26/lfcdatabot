@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T00:55:56Z",
+  "generated_at": "2026-12-31T01:21:01Z",
   "season": "2026-27",
   "phase": {
     "phase": "regular_season",
@@ -124,8 +124,8 @@
       "path": "./data/expected_points.json",
       "filename": "expected_points.json",
       "description": "Per-match and cumulative Premier League expected points (E3)",
-      "bytes": 12416,
-      "hash": "d223b34a4b"
+      "bytes": 13022,
+      "hash": "1208597943"
     },
     "news_ticker": {
       "path": "./data/news_ticker.json",

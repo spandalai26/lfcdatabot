@@ -10,9 +10,15 @@ export function renderExpectedPointsChart(container, xptsData) {
   container.innerHTML = '';
 
   const rows = (xptsData?.matches || []).filter(
-    (m) => m.cum_xpts !== null && m.cum_xpts !== undefined
+    (m) =>
+      m.xpts !== null &&
+      m.xpts !== undefined &&
+      m.cum_xpts !== null &&
+      m.cum_xpts !== undefined
   );
   if (!rows.length) return;
+
+  const actualOf = (d) => (d.cum_points_xg_scope != null ? d.cum_points_xg_scope : d.cum_points);
 
   const isCompact = (container.clientWidth || 760) < 520;
   const width = isCompact ? 420 : 760;
@@ -33,7 +39,7 @@ export function renderExpectedPointsChart(container, xptsData) {
 
   const maxGame = Math.max(d3.max(rows, (d) => d.pl_game_number) || rows.length, 5);
   const maxVal = Math.max(
-    d3.max(rows, (d) => Math.max(d.cum_points || 0, d.cum_xpts || 0)) || 10,
+    d3.max(rows, (d) => Math.max(actualOf(d) || 0, d.cum_xpts || 0)) || 10,
     10
   );
 
@@ -82,7 +88,7 @@ export function renderExpectedPointsChart(container, xptsData) {
     .area()
     .x((d) => x(d.pl_game_number))
     .y0((d) => y(d.cum_xpts))
-    .y1((d) => y(d.cum_points));
+    .y1((d) => y(actualOf(d)));
 
   g.append('path')
     .datum(rows)
@@ -98,7 +104,7 @@ export function renderExpectedPointsChart(container, xptsData) {
   const lineActual = d3
     .line()
     .x((d) => x(d.pl_game_number))
-    .y((d) => y(d.cum_points));
+    .y((d) => y(actualOf(d)));
 
   // Cumulative xPts line (dashed Shankly Teal)
   g.append('path')
@@ -134,18 +140,19 @@ export function renderExpectedPointsChart(container, xptsData) {
     .data(rows)
     .join('circle')
     .attr('cx', (d) => x(d.pl_game_number))
-    .attr('cy', (d) => y(d.cum_points))
+    .attr('cy', (d) => y(actualOf(d)))
     .attr('r', 4)
     .attr('fill', '#c8102e')
     .attr('stroke', '#fff')
     .attr('stroke-width', 1.4)
     .style('cursor', 'pointer')
     .on('mousemove', (event, d) => {
-      const cumDiff = Number(d.cum_points) - Number(d.cum_xpts);
+      const actCum = actualOf(d);
+      const cumDiff = Number(actCum) - Number(d.cum_xpts);
       const lines = [
         `Result: ${d.gf}-${d.ga} (${d.result}) · xG ${Number(d.xg).toFixed(2)}–${Number(d.xga).toFixed(2)}`,
         `Match xPts: ${Number(d.xpts).toFixed(2)} vs ${d.points} actual`,
-        `Season total: ${d.cum_points} actual vs ${Number(d.cum_xpts).toFixed(1)} xPts (${fmtSigned(cumDiff, 1)})`,
+        `Cumulative (xG matches): ${actCum} actual vs ${Number(d.cum_xpts).toFixed(1)} xPts (${fmtSigned(cumDiff, 1)})`,
         `Verdict: ${d.verdict}`,
       ];
       if (d.note) {
@@ -155,10 +162,14 @@ export function renderExpectedPointsChart(container, xptsData) {
     })
     .on('mouseleave', hideTooltip);
 
-  // Direct end-of-line labels with collision avoidance
+  // Direct end-of-line labels using pipeline totals (avoids JS float rounding drift like 30.95 -> 30.9)
   const last = rows[rows.length - 1];
+  const finalActual = xptsData.actual_points_xg_scope ?? actualOf(last);
+  const finalExpected =
+    xptsData.expected_points != null ? Number(xptsData.expected_points) : Number(last.cum_xpts);
+
   const lx = x(last.pl_game_number) + 8;
-  const yAct = y(last.cum_points);
+  const yAct = y(actualOf(last));
   let yExp = y(last.cum_xpts);
   if (Math.abs(yAct - yExp) < 15) {
     yExp = yAct + (yExp >= yAct ? 15 : -15);
@@ -170,7 +181,7 @@ export function renderExpectedPointsChart(container, xptsData) {
     .attr('font-size', isCompact ? '10.5px' : '11.5px')
     .attr('font-weight', '700')
     .attr('fill', '#c8102e')
-    .text(`Actual ${last.cum_points}`);
+    .text(`Actual ${finalActual}`);
 
   g.append('text')
     .attr('x', lx)
@@ -178,5 +189,5 @@ export function renderExpectedPointsChart(container, xptsData) {
     .attr('font-size', isCompact ? '10.5px' : '11.5px')
     .attr('font-weight', '700')
     .attr('fill', '#00857e')
-    .text(`xPts ${Number(last.cum_xpts).toFixed(1)}`);
+    .text(`xPts ${finalExpected.toFixed(1)}`);
 }
