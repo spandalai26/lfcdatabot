@@ -1176,6 +1176,36 @@ a:hover {
   padding: 10px 14px;
 }
 
+.teaser-next-pl-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--text-main);
+}
+
+.teaser-next-pl-odds {
+  margin-left: auto;
+  color: var(--lfc-red);
+}
+
+.pl-section-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.match-hero-card.is-secondary-pl {
+  border-top-color: var(--lfc-teal);
+}
+
 .wdl-legend {
   display: flex;
   flex-wrap: wrap;
@@ -1363,9 +1393,25 @@ a:hover {
   margin-top: 2px;
 }
 .stake-pill-delta {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-muted);
+  margin-top: 2px;
+}
+.stake-pill-trials {
+  font-size: 0.71rem;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.xg-behind-note {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-left: 3px solid var(--lfc-gold);
+  background: var(--lfc-gold-soft);
+  border-radius: 4px;
+  font-size: 0.78rem;
+  color: #78350f;
 }
 
 .form-club-card {
@@ -1482,6 +1528,9 @@ a:hover {
   }
   .teaser-opponent {
     font-size: 1.15rem;
+  }
+  .wdl-in-label {
+    display: none;
   }
   .dashboard-section {
     margin-bottom: 34px;

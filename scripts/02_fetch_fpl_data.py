@@ -72,6 +72,11 @@ def _update_match_xg_archive(
         if not gw:
             continue
         existing = match_xg.get(fid_s)
+        # Backfill final scores on previously archived fixtures without altering locked xG
+        if existing and (existing.get("goals_h") is None or existing.get("goals_a") is None):
+            if fx.get("team_h_score") is not None and fx.get("team_a_score") is not None:
+                existing["goals_h"] = int(fx["team_h_score"])
+                existing["goals_a"] = int(fx["team_a_score"])
         # Re-fetch if missing OR previously saved while only provisional and now officially finished
         if not existing or (not existing.get("locked") and bool(fx.get("finished"))):
             gws_to_fetch.add(int(gw))
@@ -173,6 +178,8 @@ def _update_match_xg_archive(
                 "team_a_id": ta,
                 "team_h": team_name_by_id.get(th, f"Team {th}"),
                 "team_a": team_name_by_id.get(ta, f"Team {ta}"),
+                "goals_h": int(fx["team_h_score"]) if fx.get("team_h_score") is not None else None,
+                "goals_a": int(fx["team_a_score"]) if fx.get("team_a_score") is not None else None,
                 "xg_h": xg_h,
                 "xg_a": xg_a,
                 "xga_h": xga_h,

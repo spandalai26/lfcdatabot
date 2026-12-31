@@ -3,11 +3,7 @@
  * (and future E3/E4/E5/E6 match-level analytics).
  */
 
-import {
-  renderScorelinesChart,
-  renderStakesChart,
-  renderWdlBar,
-} from '../charts/matchPreviewCharts.js';
+import { renderScorelinesChart, renderWdlBar } from '../charts/matchPreviewCharts.js';
 import { loadDataset } from '../lib/dataLoader.js';
 import {
   escapeHtml,
@@ -29,6 +25,9 @@ function renderClubFormCard(club, isLfc = false) {
   const xgdVal = club.last_5_xgd;
   const xgdTone = xgdVal === null || xgdVal === undefined ? '#475569' : xgdVal >= 0 ? '#00857e' : '#b91c1c';
   const rows = [...(club.last_5_matches || [])].reverse();
+  const gwTag = club.xg_range_label ? ` (${club.xg_range_label})` : '';
+  const behind = Number(club.xg_matches_behind || 0);
+  const behindNoun = behind === 1 ? 'result' : 'results';
 
   return `
     <div class="form-club-card ${isLfc ? 'is-lfc' : ''}">
@@ -41,20 +40,26 @@ function renderClubFormCard(club, isLfc = false) {
           </div>
         </div>
         <div class="form-club-xgd">
-          <div class="form-club-xgd-label">Last 5 xGD</div>
+          <div class="form-club-xgd-label">Last 5 xGD${escapeHtml(gwTag)}</div>
           <div class="form-club-xgd-val" style="color:${xgdTone};">${fmtSigned(xgdVal, 2)}</div>
         </div>
       </div>
 
       <div class="form-club-strip">
         <div>
-          <span class="form-strip-label">Last 5 results:</span>
+          <span class="form-strip-label">Last 5 results (oldest &rarr; newest):</span>
           ${renderFormDots(club.form || '')}
         </div>
         <div class="form-strip-xg">
           xG <strong>${fmtNum(club.last_5_xg, 2)}</strong> · xGA <strong>${fmtNum(club.last_5_xga, 2)}</strong>
         </div>
       </div>
+
+      ${
+        behind > 0
+          ? `<div class="xg-behind-note">xG and match table cover ${escapeHtml(club.xg_range_label || 'archived matches')} (excludes ${behind} newer ${behindNoun} while FPL xG is unavailable).</div>`
+          : ''
+      }
 
       ${
         rows.length
@@ -102,6 +107,135 @@ function renderClubFormCard(club, isLfc = false) {
   `;
 }
 
+function renderStakesPanel(stakes) {
+  if (!stakes) {
+    return '<div class="info-box" style="margin-top:12px;">Top-4 stakes will appear once the season simulation includes this fixture.</div>';
+  }
+
+  const headline = Math.round(Number(stakes.headline_top4_pct || 0));
+  const winPct = Math.round(Number(stakes.top4_if_win || 0));
+  const drawPct = Math.round(Number(stakes.top4_if_draw || 0));
+  const lossPct = Math.round(Number(stakes.top4_if_loss || 0));
+
+  const winDelta = winPct - headline;
+  const drawDelta = drawPct - headline;
+  const lossDelta = lossPct - headline;
+
+  return `
+    <p class="chart-subtitle">
+      Liverpool's Champions League Top-4 odds after each result (current: <strong>${headline}%</strong>).
+    </p>
+    <div class="stakes-grid">
+      <div class="stake-pill win">
+        <div class="stake-pill-lbl">Win</div>
+        <div class="stake-pill-val">${winPct}%</div>
+        <div class="stake-pill-delta">${fmtSigned(winDelta)} pts</div>
+        <div class="stake-pill-trials">${fmtNum(stakes.trials_win)} sims</div>
+      </div>
+      <div class="stake-pill draw">
+        <div class="stake-pill-lbl">Draw</div>
+        <div class="stake-pill-val">${drawPct}%</div>
+        <div class="stake-pill-delta">${fmtSigned(drawDelta)} pts</div>
+        <div class="stake-pill-trials">${fmtNum(stakes.trials_draw)} sims</div>
+      </div>
+      <div class="stake-pill loss">
+        <div class="stake-pill-lbl">Loss</div>
+        <div class="stake-pill-val">${lossPct}%</div>
+        <div class="stake-pill-delta">${fmtSigned(lossDelta)} pts</div>
+        <div class="stake-pill-trials">${fmtNum(stakes.trials_loss)} sims</div>
+      </div>
+    </div>
+    <p class="chart-note">
+      ${escapeHtml(stakes.note || 'Grouped from the existing 3,000 season simulations by this match result.')}
+      Rounded to whole percentage points to reflect simulation sample size.
+    </p>
+  `;
+}
+
+function renderPlPreviewBlocks(plFx, pred, stakes, form, options = {}) {
+  const isSecondary = Boolean(options.isSecondary);
+  const kickoffLocal = fmtLocalKickoff(plFx.kickoff_time);
+  const fixtureTitle = `${plFx.home_team} vs ${plFx.away_team}`;
+  const subParts = [
+    plFx.competition,
+    plFx.matchday ? `Matchday ${plFx.matchday}` : null,
+    plFx.stadium || plFx.venue,
+  ].filter(Boolean);
+
+  const statusNote =
+    pred?.status === 'locked'
+      ? 'Prediction locked at kickoff.'
+      : 'Prediction updates until kickoff.';
+
+  return `
+    <section class="match-hero-card${isSecondary ? ' is-secondary-pl' : ''}">
+      ${isSecondary ? '<div class="pl-section-eyebrow">Next Premier League match</div>' : ''}
+      <div class="match-hero-badges">
+        <span class="comp-tag comp-PL">PL</span>
+        <span class="venue-tag venue-${escapeHtml(plFx.lfc_venue)}">${escapeHtml(plFx.venue)}</span>
+        <span class="match-hero-sub">${escapeHtml(subParts.join(' · '))}</span>
+        ${pred?.model_version ? `<span class="pill pill-gray" style="margin-left:auto;">Model ${escapeHtml(pred.model_version)}</span>` : ''}
+      </div>
+
+      <h2 class="match-hero-title">${escapeHtml(fixtureTitle)}</h2>
+      <div class="match-hero-kickoff">${escapeHtml(kickoffLocal)} <span class="kickoff-tz-note">(your local time)</span></div>
+
+      ${
+        pred
+          ? `
+        <div class="wdl-wrap">
+          <div class="chart-svg-wrap" id="preview-wdl-bar"></div>
+        </div>
+
+        <div class="xg-strip">
+          <div class="xg-side ${plFx.lfc_venue === 'H' ? 'is-lfc' : ''}">
+            <div class="xg-side-label">${escapeHtml(plFx.home_team)} expected goals</div>
+            <div class="xg-side-val">${fmtNum(pred.expected_goals_home, 2)} <span>xG</span></div>
+          </div>
+          <div class="xg-divider" aria-hidden="true">vs</div>
+          <div class="xg-side ${plFx.lfc_venue === 'A' ? 'is-lfc' : ''}">
+            <div class="xg-side-label">${escapeHtml(plFx.away_team)} expected goals</div>
+            <div class="xg-side-val">${fmtNum(pred.expected_goals_away, 2)} <span>xG</span></div>
+          </div>
+        </div>
+
+        <p class="absence-disclaimer" style="margin-top:12px;">
+          ${escapeHtml(pred.absence_disclaimer || 'Odds do not adjust for player absences.')}
+          ${statusNote ? ` · ${escapeHtml(statusNote)}` : ''}
+        </p>
+      `
+          : '<div class="info-box" style="margin-top:14px;">Pre-kickoff model odds are currently unavailable for this fixture.</div>'
+      }
+    </section>
+
+    <section class="dashboard-section" style="border-top:0;padding-top:4px;margin-bottom:36px;">
+      <div class="two-col">
+        <div class="preview-panel">
+          <div class="subsection-title" style="margin-top:0;">Most likely scorelines</div>
+          <p class="chart-subtitle">Top 5 exact scorelines (${escapeHtml(plFx.home_team)}–${escapeHtml(plFx.away_team)}) under the same Poisson expected goals.</p>
+          <div class="chart-svg-wrap" id="preview-scorelines" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="preview-panel">
+          <div class="subsection-title" style="margin-top:0;">What is at stake: Top-4 odds</div>
+          ${renderStakesPanel(stakes)}
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" style="margin-bottom:36px;">
+      <div class="section-header">
+        <h2>Last five Premier League matches and xG difference</h2>
+        <p>Recent league results and five-match Opta expected goal difference for both clubs.</p>
+      </div>
+      <div class="two-col">
+        ${renderClubFormCard(form?.liverpool, true)}
+        ${renderClubFormCard(form?.opponent, false)}
+      </div>
+    </section>
+  `;
+}
+
 function renderAbsencesSection(absences) {
   const players = absences?.players || [];
   const counts = absences?.counts || { total: 0, suspended: 0, injured: 0, doubtful: 0 };
@@ -120,6 +254,8 @@ function renderAbsencesSection(absences) {
           <p class="chart-subtitle">${escapeHtml(summaryText)} (from FPL / squad availability feed).</p>
         </div>
       </div>
+
+      ${renderStaleBanner(absences?.stale, absences?.stale_since, 'FPL availability feed unavailable — showing last verified injury news')}
 
       ${
         players.length
@@ -181,27 +317,31 @@ export async function renderMatches(root) {
     return;
   }
 
-  const kickoffLocal = fmtLocalKickoff(fx.kickoff_time);
-  const fixtureTitle = `${fx.home_team} vs ${fx.away_team}`;
-  const subParts = [
-    fx.competition,
-    fx.is_pl || fx.competition_code === 'PL'
-      ? fx.matchday
-        ? `Matchday ${fx.matchday}`
-        : null
-      : fx.round || (fx.matchday ? `Matchday ${fx.matchday}` : null),
-    fx.stadium || fx.venue,
-  ].filter(Boolean);
+  const pred = preview.prediction;
+  const stakes = preview.stakes;
+  const form = preview.form_comparison || {};
 
-  // Non-Premier League fixture (Cup or Champions League)
+  // Non-Premier League next fixture (Cup or Champions League): keep at top, add next PL match below
   if (!preview.is_pl) {
+    const kickoffLocal = fmtLocalKickoff(fx.kickoff_time);
+    const fixtureTitle = `${fx.home_team} vs ${fx.away_team}`;
+    const subParts = [
+      fx.competition,
+      fx.round || (fx.matchday ? `Matchday ${fx.matchday}` : null),
+      fx.stadium || fx.venue,
+    ].filter(Boolean);
+    const plFx = preview.next_pl_fixture;
+
     root.innerHTML = `
       <div class="section-header">
         <h1>Matches</h1>
-        <p>Next Liverpool fixture and pre-match context.</p>
+        <p>Next Liverpool fixture, upcoming Premier League outlook, and squad availability.</p>
       </div>
 
+      ${renderStaleBanner(preview.stale, preview.stale_since, preview.stale_reason)}
+
       <section class="match-hero-card">
+        <div class="pl-section-eyebrow">Next match</div>
         <div class="match-hero-badges">
           <span class="comp-tag comp-${escapeHtml(fx.competition_code)}">${escapeHtml(fx.competition_code)}</span>
           <span class="venue-tag venue-${escapeHtml(fx.lfc_venue)}">${escapeHtml(fx.venue)}</span>
@@ -214,14 +354,21 @@ export async function renderMatches(root) {
         </div>
       </section>
 
-      ${renderAbsencesSection(preview.absences)}
+      ${plFx ? renderPlPreviewBlocks(plFx, pred, stakes, form, { isSecondary: true }) : ''}
+
+      <section class="dashboard-section" style="margin-bottom:24px;">
+        ${renderAbsencesSection(preview.absences)}
+      </section>
     `;
+
+    if (plFx && pred) {
+      renderWdlBar(root.querySelector('#preview-wdl-bar'), pred, plFx, { compact: false });
+    }
+    if (plFx && preview.scorelines?.length) {
+      renderScorelinesChart(root.querySelector('#preview-scorelines'), preview.scorelines, plFx);
+    }
     return;
   }
-
-  const pred = preview.prediction;
-  const stakes = preview.stakes;
-  const form = preview.form_comparison || {};
 
   root.innerHTML = `
     <div class="section-header">
@@ -231,97 +378,7 @@ export async function renderMatches(root) {
 
     ${renderStaleBanner(preview.stale, preview.stale_since, preview.stale_reason)}
 
-    <section class="match-hero-card">
-      <div class="match-hero-badges">
-        <span class="comp-tag comp-PL">PL</span>
-        <span class="venue-tag venue-${escapeHtml(fx.lfc_venue)}">${escapeHtml(fx.venue)}</span>
-        <span class="match-hero-sub">${escapeHtml(subParts.join(' · '))}</span>
-        ${pred?.model_version ? `<span class="pill pill-gray" style="margin-left:auto;">Model ${escapeHtml(pred.model_version)}</span>` : ''}
-      </div>
-
-      <h2 class="match-hero-title">${escapeHtml(fixtureTitle)}</h2>
-      <div class="match-hero-kickoff">${escapeHtml(kickoffLocal)} <span class="kickoff-tz-note">(your local time)</span></div>
-
-      ${
-        pred
-          ? `
-        <div class="wdl-wrap">
-          <div class="chart-svg-wrap" id="preview-wdl-bar"></div>
-        </div>
-
-        <div class="xg-strip">
-          <div class="xg-side ${fx.lfc_venue === 'H' ? 'is-lfc' : ''}">
-            <div class="xg-side-label">${escapeHtml(fx.home_team)} expected goals</div>
-            <div class="xg-side-val">${fmtNum(pred.expected_goals_home, 2)} <span>xG</span></div>
-          </div>
-          <div class="xg-divider" aria-hidden="true">vs</div>
-          <div class="xg-side ${fx.lfc_venue === 'A' ? 'is-lfc' : ''}">
-            <div class="xg-side-label">${escapeHtml(fx.away_team)} expected goals</div>
-            <div class="xg-side-val">${fmtNum(pred.expected_goals_away, 2)} <span>xG</span></div>
-          </div>
-        </div>
-
-        <p class="absence-disclaimer" style="margin-top:12px;">
-          ${escapeHtml(pred.absence_disclaimer || 'Odds do not adjust for player absences.')}
-          ${pred.logged_at ? ` · Pre-kickoff log synced (${escapeHtml(pred.status || 'open')}).` : ''}
-        </p>
-      `
-          : '<div class="info-box" style="margin-top:14px;">Pre-kickoff model odds are currently unavailable for this fixture.</div>'
-      }
-    </section>
-
-    <section class="dashboard-section" style="border-top:0;padding-top:4px;margin-bottom:36px;">
-      <div class="two-col">
-        <div class="preview-panel">
-          <div class="subsection-title" style="margin-top:0;">Most likely scorelines</div>
-          <p class="chart-subtitle">Top 5 exact scorelines (${escapeHtml(fx.home_team)}–${escapeHtml(fx.away_team)}) under the same Poisson expected goals.</p>
-          <div class="chart-svg-wrap" id="preview-scorelines" style="margin-top:12px;"></div>
-        </div>
-
-        <div class="preview-panel">
-          <div class="subsection-title" style="margin-top:0;">What is at stake: Top-4 odds</div>
-          ${
-            stakes
-              ? `
-            <p class="chart-subtitle">
-              Liverpool's Champions League Top-4 probability after each result (current headline: <strong>${fmtNum(stakes.headline_top4_pct, 1)}%</strong>).
-            </p>
-            <div class="stakes-grid">
-              <div class="stake-pill win">
-                <div class="stake-pill-lbl">Win</div>
-                <div class="stake-pill-val">${fmtNum(stakes.top4_if_win, 1)}%</div>
-                <div class="stake-pill-delta">${fmtSigned(stakes.win_swing, 1)} pts</div>
-              </div>
-              <div class="stake-pill draw">
-                <div class="stake-pill-lbl">Draw</div>
-                <div class="stake-pill-val">${fmtNum(stakes.top4_if_draw, 1)}%</div>
-                <div class="stake-pill-delta">${fmtSigned(stakes.draw_swing, 1)} pts</div>
-              </div>
-              <div class="stake-pill loss">
-                <div class="stake-pill-lbl">Loss</div>
-                <div class="stake-pill-val">${fmtNum(stakes.top4_if_loss, 1)}%</div>
-                <div class="stake-pill-delta">${fmtSigned(stakes.loss_swing, 1)} pts</div>
-              </div>
-            </div>
-            <div class="chart-svg-wrap" id="preview-stakes"></div>
-            <p class="chart-note">${escapeHtml(stakes.note || 'Grouped from the existing 3,000 season simulations by this match result.')}</p>
-          `
-              : '<div class="info-box" style="margin-top:12px;">Top-4 stakes will appear once the season simulation includes this fixture.</div>'
-          }
-        </div>
-      </div>
-    </section>
-
-    <section class="dashboard-section" style="margin-bottom:36px;">
-      <div class="section-header">
-        <h2>Last five Premier League matches and xG difference</h2>
-        <p>Recent league results (oldest &rarr; newest) and five-match Opta expected goal difference for both clubs.</p>
-      </div>
-      <div class="two-col">
-        ${renderClubFormCard(form.liverpool, true)}
-        ${renderClubFormCard(form.opponent, false)}
-      </div>
-    </section>
+    ${renderPlPreviewBlocks(fx, pred, stakes, form, { isSecondary: false })}
 
     <section class="dashboard-section" style="margin-bottom:24px;">
       ${renderAbsencesSection(preview.absences)}
@@ -333,8 +390,5 @@ export async function renderMatches(root) {
   }
   if (preview.scorelines?.length) {
     renderScorelinesChart(root.querySelector('#preview-scorelines'), preview.scorelines, fx);
-  }
-  if (stakes) {
-    renderStakesChart(root.querySelector('#preview-stakes'), stakes);
   }
 }

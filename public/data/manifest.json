@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T00:00:58Z",
+  "generated_at": "2026-12-31T00:36:45Z",
   "season": "2026-27",
   "phase": {
     "phase": "regular_season",
@@ -117,8 +117,8 @@
       "path": "./data/next_match_preview.json",
       "filename": "next_match_preview.json",
       "description": "Next Liverpool match preview, scorelines, form, absences & Top-4 stakes (E2)",
-      "bytes": 10309,
-      "hash": "fc18e11d63"
+      "bytes": 10753,
+      "hash": "edf2ad04e1"
     },
     "news_ticker": {
       "path": "./data/news_ticker.json",

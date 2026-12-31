@@ -506,9 +506,21 @@ function renderNextMatchTeaser(preview) {
   if (!preview?.has_next_match || !preview.fixture) return '';
   const fx = preview.fixture;
   const pred = preview.prediction;
+  const nextPl = preview.next_pl_fixture;
   const venuePrefix = fx.lfc_venue === 'H' ? 'vs' : '@';
   const venueDetail = fx.stadium || fx.venue;
   const kickoffLocal = fmtLocalKickoff(fx.kickoff_time);
+
+  const nextPlStrip =
+    !preview.is_pl && nextPl && pred
+      ? `
+        <div class="teaser-next-pl-strip">
+          <span class="comp-tag comp-PL">PL</span>
+          <span>Next league match: <strong>Liverpool ${nextPl.lfc_venue === 'H' ? 'vs' : '@'} ${escapeHtml(nextPl.opponent)}</strong> (${escapeHtml(fmtLocalKickoff(nextPl.kickoff_time))})</span>
+          <span class="teaser-next-pl-odds">Liverpool win <strong>${pred.lfc_win_pct.toFixed(1)}%</strong></span>
+        </div>
+      `
+      : '';
 
   return `
     <section class="home-teaser-card" aria-label="Next match preview">
@@ -529,7 +541,7 @@ function renderNextMatchTeaser(preview) {
           ${
             preview.is_pl && pred
               ? '<div class="chart-svg-wrap" id="home-teaser-wdl"></div>'
-              : `<div class="teaser-nonpl-note">${escapeHtml(preview.model_note || 'Model covers Premier League matches only.')}</div>`
+              : `<div class="teaser-nonpl-note">${escapeHtml(preview.model_note || 'Model covers Premier League matches only.')}</div>${nextPlStrip}`
           }
         </div>
       </div>

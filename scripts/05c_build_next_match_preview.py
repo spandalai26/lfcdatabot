@@ -5,17 +5,21 @@ Output:
 
 Rules (per Enhancements spec E2):
   - Covers Liverpool's immediate next fixture across all competitions.
-  - If the next fixture is a cup or Champions League tie, publishes the fixture details
-    and sets `is_pl = False` with an explicit note that the model covers Premier League
-    matches only.
+  - If the next fixture is a cup or Champions League tie, publishes that fixture at the top
+    with an explicit note that the model covers Premier League matches only, AND also
+    includes the next upcoming Premier League match with its odds, scorelines, form, and
+    Top-4 stakes so odds never disappear during cup stretches.
   - For Premier League matches, pulls win/draw/loss probabilities and expected goals
     directly from `public/data/prediction_log.json` joined by `fixture_id` so the preview
     and E1 log never disagree.
   - Computes the most likely exact scorelines from the same Poisson expected goals.
   - Computes last 5 Premier League results and last-5 xG difference for BOTH clubs from
-    `pl_standings.json` and `data/archive/fpl_match_xg_<season>.json`.
-  - Lists Liverpool's injured, suspended, and doubtful players from `squad.json`, and
-    explicitly states that the model odds do not adjust for absences.
+    `pl_standings.json` and `data/archive/fpl_match_xg_<season>.json` (which archives
+    final scores alongside xG so scores stay intact during an FPL outage), and labels
+    the exact gameweeks covered by the xG figures.
+  - Lists Liverpool's injured, suspended, and doubtful players from `squad.json` (preserving
+    its `stale` / `stale_since` metadata), and explicitly states that model odds do not
+    adjust for absences.
   - Includes "What is at stake" Top-4 odds after a win, draw, and loss directly from the
     grouped 3,000-trial simulation in `projection.json` (`next_pl_match_stakes`).
 """
@@ -79,18 +83,67 @@ def _top_poisson_scorelines(
     return out
 
 
+def _format_gw_range(gws: list[int]) -> str:
+    """Format a chronological list of gameweeks concisely (e.g. 'GW14-18' or 'GW14, 16-18')."""
+    ordered = [g for g in gws if g]
+    if not ordered:
+        return ""
+    uniq = sorted(set(ordered))
+    if len(uniq) == 1:
+        return f"GW{uniq[0]}"
+    runs: list[tuple[int, int]] = []
+    start = prev = uniq[0]
+    for g in uniq[1:]:
+        if g == prev + 1:
+            prev = g
+        else:
+            runs.append((start, prev))
+            start = prev = g
+    runs.append((start, prev))
+    parts = [f"{a}–{b}" if a != b else str(a) for a, b in runs]
+    return f"GW{', '.join(parts)}"
+
+
+def _build_fixture_info(match_obj: dict[str, Any]) -> dict[str, Any]:
+    comp_code = match_obj.get("competition_code") or ""
+    is_pl = comp_code == "PL"
+    is_home = match_obj.get("home_away") == "H"
+    opponent = normalize_team_name(match_obj.get("opponent") or "")
+    home_team = "Liverpool" if is_home else opponent
+    away_team = opponent if is_home else "Liverpool"
+    stadium = PL_STADIUMS.get(home_team, (None, None, None))[0] if is_pl else ("Anfield" if is_home else None)
+
+    return {
+        "id": match_obj.get("id"),
+        "fixture_id": match_obj.get("fixture_id"),
+        "competition": match_obj.get("competition") or comp_code,
+        "competition_code": comp_code,
+        "matchday": match_obj.get("matchday"),
+        "round": match_obj.get("round"),
+        "date": match_obj.get("date"),
+        "kickoff_time": match_obj.get("utc_date") or "",
+        "home_team": home_team,
+        "away_team": away_team,
+        "opponent": opponent,
+        "venue": match_obj.get("venue") or ("Home" if is_home else "Away"),
+        "lfc_venue": "H" if is_home else "A",
+        "stadium": stadium,
+        "difficulty": match_obj.get("difficulty"),
+    }
+
+
 def _club_recent_form(
     team: str,
     pl_standings: list[dict[str, Any]],
     match_xg_archive: dict[str, dict[str, Any]],
     fpl_raw: dict[str, Any],
 ) -> dict[str, Any]:
-    """Build last-5 PL results, last-5 xG/xGA/xGD, and table context for any Premier League club."""
+    """Build last-5 PL results, last-5 xG/xGA/xGD, and coverage metadata for any PL club."""
     row = next((r for r in pl_standings if normalize_team_name(r.get("team", "")) == team), None)
 
-    # Index finished FPL fixtures by fixture_id for exact scores when available
+    # Index finished FPL fixtures by fixture_id for scores when live
     fpl_scores: dict[int, tuple[int, int]] = {}
-    if fpl_raw.get("live"):
+    if fpl_raw.get("live") and not fpl_raw.get("fetch_failed"):
         for fx in fpl_raw.get("fixtures") or []:
             if (fx.get("finished") or fx.get("finished_provisional")) and fx.get("team_h_score") is not None:
                 fpl_scores[int(fx["id"])] = (int(fx["team_h_score"]), int(fx["team_a_score"]))
@@ -106,7 +159,12 @@ def _club_recent_form(
         opp = ta if is_home else th
         xg = round(float(rec.get("xg_h" if is_home else "xg_a") or 0.0), 2)
         xga = round(float(rec.get("xga_h" if is_home else "xga_a") or 0.0), 2)
+
+        # Prefer archived final scores (always available even during an FPL outage), else live FPL
         score = fpl_scores.get(fid)
+        if score is None and rec.get("goals_h") is not None and rec.get("goals_a") is not None:
+            score = (int(rec["goals_h"]), int(rec["goals_a"]))
+
         gf = (score[0] if is_home else score[1]) if score else None
         ga = (score[1] if is_home else score[0]) if score else None
         res = ("W" if gf > ga else ("D" if gf == ga else "L")) if (gf is not None and ga is not None) else None
@@ -133,6 +191,19 @@ def _club_recent_form(
     last5_xga = round(sum(g["xga"] for g in last5), 2) if last5 else None
     last5_xgd = round(last5_xg - last5_xga, 2) if (last5_xg is not None and last5_xga is not None) else None
 
+    gws = [g["gameweek"] for g in last5 if g.get("gameweek")]
+    gw_range = _format_gw_range(gws)
+    played_total = int(row.get("played") or 0) if row else len(xg_games)
+    xg_matches_behind = max(0, played_total - len(xg_games))
+
+    if gw_range and xg_matches_behind > 0:
+        noun = "result" if xg_matches_behind == 1 else "results"
+        xg_coverage_label = f"{gw_range} (excludes {xg_matches_behind} newer {noun})"
+    elif gw_range:
+        xg_coverage_label = gw_range
+    else:
+        xg_coverage_label = f"Last {len(last5)} matches" if last5 else ""
+
     # Prefer standings form string (already chronological oldest -> newest), fallback to derived results
     form_str = (row.get("form") if row else "") or "".join(g["result"] for g in last5 if g.get("result"))
 
@@ -147,6 +218,12 @@ def _club_recent_form(
         "last_5_xg": last5_xg,
         "last_5_xga": last5_xga,
         "last_5_xgd": last5_xgd,
+        "xg_from_gw": gws[0] if gws else None,
+        "xg_through_gw": gws[-1] if gws else None,
+        "xg_range_label": gw_range,
+        "xg_games_archived": len(xg_games),
+        "xg_matches_behind": xg_matches_behind,
+        "xg_coverage_label": xg_coverage_label,
         "last_5_matches": last5,
     }
 
@@ -180,108 +257,38 @@ def _extract_lfc_absences(squad_data: dict[str, Any]) -> dict[str, Any]:
         "injured": sum(1 for a in absences if a["status"] == "i"),
         "doubtful": sum(1 for a in absences if a["status"] == "d"),
     }
+    is_stale = bool(squad_data.get("stale"))
+    stale_since = squad_data.get("stale_since") or (squad_data.get("updated_at") if is_stale else None)
     return {
         "counts": counts,
         "players": absences,
         "note": "Model odds and expected goals are team-level ratings and do not adjust for individual player absences.",
         "source": squad_data.get("source", "Official FPL API"),
-        "stale": bool(squad_data.get("stale")),
+        "stale": is_stale,
+        "stale_since": stale_since,
     }
 
 
-def run() -> dict[str, Any]:
-    matches_data = read_json(PUBLIC_DATA_DIR / "matches.json", {}) or {}
-    pl_data = read_json(PUBLIC_DATA_DIR / "pl_standings.json", {}) or {}
-    proj_data = read_json(PUBLIC_DATA_DIR / "projection.json", {}) or {}
-    pred_log_data = read_json(PUBLIC_DATA_DIR / "prediction_log.json", {}) or {}
-    squad_data = read_json(PUBLIC_DATA_DIR / "squad.json", {}) or {}
-    fpl_raw = read_json(RAW_DIR / "fpl_raw.json", {}) or {}
-
-    season_label = pl_data.get("season") or matches_data.get("season") or format_season_label(get_season_start_year())
-    slug = season_label.replace("-", "_")
-    match_xg_doc = read_json(ARCHIVE_DIR / f"fpl_match_xg_{slug}.json", {}) or {}
-    match_xg_archive = dict(match_xg_doc.get("fixtures") or {})
-
-    pl_standings = pl_data.get("standings") or []
-    all_matches = matches_data.get("matches") or []
-    upcoming = [m for m in all_matches if m.get("status") != "FINISHED"]
-    upcoming.sort(key=lambda m: (m.get("utc_date") or m.get("date") or "9999-99-99", m.get("id") or ""))
-
-    absences = _extract_lfc_absences(squad_data)
-
-    if not upcoming:
-        payload: dict[str, Any] = {
-            "season": season_label,
-            "updated_at": utc_now_iso(),
-            "has_next_match": False,
-            "is_pl": False,
-            "model_available": False,
-            "model_note": "No upcoming fixtures scheduled for this season.",
-            "fixture": None,
-            "prediction": None,
-            "scorelines": [],
-            "form_comparison": None,
-            "stakes": None,
-            "absences": absences,
-        }
-        write_json(PUBLIC_DATA_DIR / "next_match_preview.json", payload)
-        print("[05c_build_next_match_preview] No upcoming fixtures found")
-        return payload
-
-    nxt = upcoming[0]
-    comp_code = nxt.get("competition_code") or ""
-    is_pl = comp_code == "PL"
-    is_home = nxt.get("home_away") == "H"
-    opponent = normalize_team_name(nxt.get("opponent") or "")
-    home_team = "Liverpool" if is_home else opponent
-    away_team = opponent if is_home else "Liverpool"
-    stadium = PL_STADIUMS.get(home_team, (None, None, None))[0] if is_pl else ("Anfield" if is_home else None)
-
-    fixture_info: dict[str, Any] = {
-        "id": nxt.get("id"),
-        "fixture_id": nxt.get("fixture_id"),
-        "competition": nxt.get("competition") or comp_code,
-        "competition_code": comp_code,
-        "matchday": nxt.get("matchday"),
-        "round": nxt.get("round"),
-        "date": nxt.get("date"),
-        "kickoff_time": nxt.get("utc_date") or "",
-        "home_team": home_team,
-        "away_team": away_team,
-        "opponent": opponent,
-        "venue": nxt.get("venue") or ("Home" if is_home else "Away"),
-        "lfc_venue": "H" if is_home else "A",
-        "stadium": stadium,
-        "difficulty": nxt.get("difficulty"),
-    }
-
-    # Non-PL fixture (Champions League / Carabao Cup / FA Cup): show fixture and state league-only rule
-    if not is_pl:
-        payload = {
-            "season": season_label,
-            "updated_at": utc_now_iso(),
-            "has_next_match": True,
-            "is_pl": False,
-            "model_available": False,
-            "model_note": "The prediction model covers Premier League matches only. No win/draw/loss odds or Top-4 stakes are generated for cup or Champions League ties.",
-            "fixture": fixture_info,
-            "prediction": None,
-            "scorelines": [],
-            "form_comparison": {
-                "liverpool": _club_recent_form("Liverpool", pl_standings, match_xg_archive, fpl_raw),
-                "opponent": None,
-            },
-            "stakes": None,
-            "absences": absences,
-        }
-        write_json(PUBLIC_DATA_DIR / "next_match_preview.json", payload)
-        print(
-            f"[05c_build_next_match_preview] Next fixture is {comp_code} vs {opponent} — league-only model note published"
+def _build_pl_preview_blocks(
+    pl_match: dict[str, Any] | None,
+    pl_standings: list[dict[str, Any]],
+    proj_data: dict[str, Any],
+    pred_log_data: dict[str, Any],
+    match_xg_archive: dict[str, dict[str, Any]],
+    fpl_raw: dict[str, Any],
+) -> tuple[dict[str, Any] | None, list[dict[str, Any]], dict[str, Any] | None, dict[str, Any] | None]:
+    """Build (prediction, scorelines, form_comparison, stakes) for Liverpool's next PL fixture."""
+    if not pl_match:
+        return (
+            None,
+            [],
+            {"liverpool": _club_recent_form("Liverpool", pl_standings, match_xg_archive, fpl_raw), "opponent": None},
+            None,
         )
-        return payload
 
-    # Premier League match: join with prediction_log.json strictly by fixture_id
-    fid = nxt.get("fixture_id")
+    is_home = pl_match.get("home_away") == "H"
+    opponent = normalize_team_name(pl_match.get("opponent") or "")
+    fid = pl_match.get("fixture_id")
     log_entries = pred_log_data.get("entries") or []
     log_entry = next((e for e in log_entries if fid is not None and e.get("fixture_id") == fid), None)
 
@@ -290,9 +297,19 @@ def run() -> dict[str, Any]:
     if log_entry and log_entry.get("home_win_pct") is not None:
         exp_h = float(log_entry["expected_goals_home"])
         exp_a = float(log_entry["expected_goals_away"])
-        lfc_win = float(log_entry.get("lfc_win_pct") if log_entry.get("lfc_win_pct") is not None else (log_entry["home_win_pct"] if is_home else log_entry["away_win_pct"]))
-        lfc_draw = float(log_entry.get("lfc_draw_pct") if log_entry.get("lfc_draw_pct") is not None else log_entry["draw_pct"])
-        lfc_loss = float(log_entry.get("lfc_loss_pct") if log_entry.get("lfc_loss_pct") is not None else (log_entry["away_win_pct"] if is_home else log_entry["home_win_pct"]))
+        lfc_win = float(
+            log_entry.get("lfc_win_pct")
+            if log_entry.get("lfc_win_pct") is not None
+            else (log_entry["home_win_pct"] if is_home else log_entry["away_win_pct"])
+        )
+        lfc_draw = float(
+            log_entry.get("lfc_draw_pct") if log_entry.get("lfc_draw_pct") is not None else log_entry["draw_pct"]
+        )
+        lfc_loss = float(
+            log_entry.get("lfc_loss_pct")
+            if log_entry.get("lfc_loss_pct") is not None
+            else (log_entry["away_win_pct"] if is_home else log_entry["home_win_pct"])
+        )
 
         prediction_block = {
             "fixture_id": fid,
@@ -331,17 +348,86 @@ def run() -> dict[str, Any]:
         "opponent": _club_recent_form(opponent, pl_standings, match_xg_archive, fpl_raw),
     }
 
+    return prediction_block, scorelines, form_comparison, stakes_block
+
+
+def run() -> dict[str, Any]:
+    matches_data = read_json(PUBLIC_DATA_DIR / "matches.json", {}) or {}
+    pl_data = read_json(PUBLIC_DATA_DIR / "pl_standings.json", {}) or {}
+    proj_data = read_json(PUBLIC_DATA_DIR / "projection.json", {}) or {}
+    pred_log_data = read_json(PUBLIC_DATA_DIR / "prediction_log.json", {}) or {}
+    squad_data = read_json(PUBLIC_DATA_DIR / "squad.json", {}) or {}
+    fpl_raw = read_json(RAW_DIR / "fpl_raw.json", {}) or {}
+
+    season_label = pl_data.get("season") or matches_data.get("season") or format_season_label(get_season_start_year())
+    slug = season_label.replace("-", "_")
+    match_xg_doc = read_json(ARCHIVE_DIR / f"fpl_match_xg_{slug}.json", {}) or {}
+    match_xg_archive = dict(match_xg_doc.get("fixtures") or {})
+
+    pl_standings = pl_data.get("standings") or []
+    all_matches = matches_data.get("matches") or []
+    upcoming = [m for m in all_matches if m.get("status") != "FINISHED"]
+    upcoming.sort(key=lambda m: (m.get("utc_date") or m.get("date") or "9999-99-99", m.get("id") or ""))
+
+    absences = _extract_lfc_absences(squad_data)
+
+    if not upcoming:
+        payload: dict[str, Any] = {
+            "season": season_label,
+            "updated_at": utc_now_iso(),
+            "has_next_match": False,
+            "is_pl": False,
+            "model_available": False,
+            "model_note": "No upcoming fixtures scheduled for this season.",
+            "stale": bool(proj_data.get("stale")),
+            "stale_since": proj_data.get("stale_since"),
+            "stale_reason": proj_data.get("stale_reason"),
+            "fixture": None,
+            "next_pl_fixture": None,
+            "prediction": None,
+            "scorelines": [],
+            "form_comparison": None,
+            "stakes": None,
+            "absences": absences,
+        }
+        write_json(PUBLIC_DATA_DIR / "next_match_preview.json", payload)
+        print("[05c_build_next_match_preview] No upcoming fixtures found")
+        return payload
+
+    nxt = upcoming[0]
+    next_pl = next((m for m in upcoming if m.get("competition_code") == "PL"), None)
+
+    fixture_info = _build_fixture_info(nxt)
+    is_pl = fixture_info["competition_code"] == "PL"
+    next_pl_fixture = None if is_pl else (_build_fixture_info(next_pl) if next_pl else None)
+
+    prediction_block, scorelines, form_comparison, stakes_block = _build_pl_preview_blocks(
+        pl_match=nxt if is_pl else next_pl,
+        pl_standings=pl_standings,
+        proj_data=proj_data,
+        pred_log_data=pred_log_data,
+        match_xg_archive=match_xg_archive,
+        fpl_raw=fpl_raw,
+    )
+
+    model_note = (
+        "Odds and expected goals are team-level Poisson ratings and do not adjust for individual absences."
+        if is_pl
+        else "The prediction model covers Premier League matches only. No win/draw/loss odds or Top-4 stakes are generated for cup or Champions League ties."
+    )
+
     payload = {
         "season": season_label,
         "updated_at": utc_now_iso(),
         "has_next_match": True,
-        "is_pl": True,
+        "is_pl": is_pl,
         "model_available": prediction_block is not None,
-        "model_note": "Odds and expected goals are team-level Poisson ratings and do not adjust for individual absences.",
+        "model_note": model_note,
         "stale": bool(proj_data.get("stale")),
         "stale_since": proj_data.get("stale_since"),
         "stale_reason": proj_data.get("stale_reason"),
         "fixture": fixture_info,
+        "next_pl_fixture": next_pl_fixture,
         "prediction": prediction_block,
         "scorelines": scorelines,
         "form_comparison": form_comparison,
@@ -350,14 +436,28 @@ def run() -> dict[str, Any]:
     }
 
     write_json(PUBLIC_DATA_DIR / "next_match_preview.json", payload)
-    print(
-        f"[05c_build_next_match_preview] Built PL preview for #{fid} {home_team} vs {away_team} | "
-        f"LFC W/D/L={prediction_block['lfc_win_pct']}/{prediction_block['lfc_draw_pct']}/{prediction_block['lfc_loss_pct']}% | "
-        f"Top-4 stakes={stakes_block['top4_if_win'] if stakes_block else None}/"
-        f"{stakes_block['top4_if_draw'] if stakes_block else None}/"
-        f"{stakes_block['top4_if_loss'] if stakes_block else None}% | "
-        f"Absences={absences['counts']['total']}"
-    )
+    if is_pl:
+        print(
+            f"[05c_build_next_match_preview] Built PL preview for #{fixture_info['fixture_id']} "
+            f"{fixture_info['home_team']} vs {fixture_info['away_team']} | "
+            f"LFC W/D/L={prediction_block['lfc_win_pct'] if prediction_block else None}/"
+            f"{prediction_block['lfc_draw_pct'] if prediction_block else None}/"
+            f"{prediction_block['lfc_loss_pct'] if prediction_block else None}% | "
+            f"Top-4 stakes={stakes_block['top4_if_win'] if stakes_block else None}/"
+            f"{stakes_block['top4_if_draw'] if stakes_block else None}/"
+            f"{stakes_block['top4_if_loss'] if stakes_block else None}% | "
+            f"Absences={absences['counts']['total']}"
+        )
+    else:
+        pl_desc = (
+            f" + next PL #{next_pl_fixture['fixture_id']} vs {next_pl_fixture['opponent']}"
+            if next_pl_fixture
+            else ""
+        )
+        print(
+            f"[05c_build_next_match_preview] Next fixture is {fixture_info['competition_code']} "
+            f"vs {fixture_info['opponent']}{pl_desc} | Absences={absences['counts']['total']}"
+        )
     return payload
 
 

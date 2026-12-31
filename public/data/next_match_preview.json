@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-31T00:00:57Z",
+  "updated_at": "2026-12-31T00:36:45Z",
   "has_next_match": true,
   "is_pl": true,
   "model_available": true,
@@ -25,6 +25,7 @@
     "stadium": "Anfield",
     "difficulty": 2
   },
+  "next_pl_fixture": null,
   "prediction": {
     "fixture_id": 187,
     "home_win_pct": 62.5,
@@ -107,6 +108,12 @@
       "last_5_xg": 11.09,
       "last_5_xga": 9.05,
       "last_5_xgd": 2.04,
+      "xg_from_gw": 14,
+      "xg_through_gw": 18,
+      "xg_range_label": "GW14–18",
+      "xg_games_archived": 18,
+      "xg_matches_behind": 0,
+      "xg_coverage_label": "GW14–18",
       "last_5_matches": [
         {
           "fixture_id": 134,
@@ -186,6 +193,12 @@
       "last_5_xg": 5.73,
       "last_5_xga": 11.9,
       "last_5_xgd": -6.17,
+      "xg_from_gw": 14,
+      "xg_through_gw": 18,
+      "xg_range_label": "GW14–18",
+      "xg_games_archived": 18,
+      "xg_matches_behind": 0,
+      "xg_coverage_label": "GW14–18",
       "last_5_matches": [
         {
           "fixture_id": 137,
@@ -392,6 +405,7 @@
     ],
     "note": "Model odds and expected goals are team-level ratings and do not adjust for individual player absences.",
     "source": "Official FPL API (Opta xG/xA) + ESPN Roster",
-    "stale": false
+    "stale": false,
+    "stale_since": null
   }
 }
