@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-31T02:52:51Z",
+  "updated_at": "2026-12-31T03:09:42Z",
   "model_version": "v1.0-xg-eb14",
   "baseline": {
     "sample_size": 173,
@@ -17,6 +17,18 @@
   "model_brier": 0.546,
   "baseline_brier": 0.734,
   "brier_diff": -0.188,
+  "by_version": [
+    {
+      "model_version": "v1.0-xg-eb14",
+      "graded_count": 7,
+      "model_brier": 0.546,
+      "baseline_brier": 0.734,
+      "brier_diff": -0.188,
+      "verdict_threshold": 0.17,
+      "too_early_to_judge": true,
+      "verdict_label": "Too early to judge"
+    }
+  ],
   "entries": [
     {
       "fixture_id": 172,

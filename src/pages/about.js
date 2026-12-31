@@ -22,6 +22,16 @@ export async function renderAbout(root) {
         Vite + D3.js static site to GitHub Pages with zero external database or AWS S3 required.
       </div>
 
+      <div class="info-box">
+        <div class="subsection-title" style="margin-top:0;">How the model works</div>
+        <ul style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+          <li><strong>Team ratings:</strong> Each Premier League club's attack and defense ratings blend per-match Opta xG/xGA (70%) with actual goals (30%), continuously shrunk toward FPL squad-strength priors (14-match prior weight) with home/away adjustments.</li>
+          <li><strong>Simulations &amp; previews:</strong> 3,000 seeded Poisson Monte Carlo trials simulate the actual remaining Premier League schedule to produce projected points, Top-4 odds for all 20 clubs (<a href="#/matches?section=sec-top4">Top-4 race</a>), and next-match Top-4 stakes (grouped directly from the same 3,000 trials). <a href="#/matches?section=sec-xpts">Expected points (xPts)</a> applies the same Poisson method to each finished match's xG and xGA.</li>
+          <li><strong>Locked pre-kickoff predictions:</strong> Pre-match odds for every upcoming Premier League fixture refresh until kickoff and lock immutably once a match begins. The <a href="#/matches?section=sec-scorecard">Model scorecard</a> grades only locked pre-kickoff predictions using Brier score against frozen pre-tracking league outcome rates (41.6% home, 30.1% draw, 28.3% away).</li>
+          <li><strong>Known limits:</strong> Match odds cover Premier League games only (cup and Champions League ties are listed without odds). Team-level ratings do not adjust for individual player absences, xG ignores game state (such as red cards or protecting a lead), and 3,000 simulations carry roughly &plusmn;2 percentage points of sampling noise.</li>
+        </ul>
+      </div>
+
       <div class="two-col">
         <div class="info-box">
           <div class="subsection-title" style="margin-top:0;">Current pipeline status &amp; refresh schedule</div>

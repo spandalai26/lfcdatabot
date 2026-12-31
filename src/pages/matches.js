@@ -492,7 +492,7 @@ function renderTop4RaceSection(raceData) {
 
       <div class="chart-block">
         <div class="chart-title">Top-4 contenders (5%–95% odds)</div>
-        <p class="chart-subtitle">Current table standing, mean projected points, Top-4 finish odds, and remaining opponents' average points per game.</p>
+        <p class="chart-subtitle">Current table standing, mean projected points, and Top-4 finish odds.</p>
         <div class="table-wrap" style="margin-top:10px;">
           <table class="data-table top4-rivals-table">
             <thead>
@@ -503,7 +503,6 @@ function renderTop4RaceSection(raceData) {
                 <th class="num">Pts</th>
                 <th class="num">Proj.</th>
                 <th class="num">Top-4 Odds</th>
-                <th class="num">Opp. PPG</th>
               </tr>
             </thead>
             <tbody>
@@ -522,7 +521,6 @@ function renderTop4RaceSection(raceData) {
                       <span class="bar-val"><strong>${fmtNum(c.top4_pct, 1)}%</strong></span>
                     </div>
                   </td>
-                  <td class="num">${c.remaining_opp_ppg != null ? fmtNum(c.remaining_opp_ppg, 2) : '—'}</td>
                 </tr>
               `
                 )
@@ -531,7 +529,7 @@ function renderTop4RaceSection(raceData) {
           </table>
         </div>
         <p class="chart-note">
-          ${escapeHtml(lockedAboveNote)}${raceData.below_cutoff_count || 0} clubs sit below 5%. Opp. PPG = average points per game of each club's remaining league opponents.
+          ${escapeHtml(lockedAboveNote)}${raceData.below_cutoff_count || 0} clubs sit below 5%.
         </p>
       </div>
 
@@ -593,11 +591,50 @@ function renderScorecardSection(scorecard) {
   const tooEarly = Boolean(lfc.too_early_to_judge);
   const base = scorecard.baseline || {};
   const allLg = scorecard.all_league;
+  const byVersion = lfc.by_version || [];
+  const hasMultiVersion = byVersion.length > 1;
 
   const modelBrierTxt = lfc.model_brier != null ? fmtNum(lfc.model_brier, 3) : '—';
   const baseBrierTxt = lfc.baseline_brier != null ? fmtNum(lfc.baseline_brier, 3) : '—';
   const missedNote =
     lfc.missed_count > 0 ? ` · ${lfc.missed_count} missed before kickoff (excluded)` : '';
+
+  const versionBreakdownHtml = hasMultiVersion
+    ? `
+      <div class="chart-block" style="margin-top:14px;margin-bottom:16px;">
+        <div class="chart-title">Averages by model version</div>
+        <p class="chart-subtitle">Tracked separately so model updates are never blended into a single average.</p>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Model version</th>
+                <th class="num">Graded</th>
+                <th class="num">Model Brier</th>
+                <th class="num">Baseline</th>
+                <th class="hide-sm">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${byVersion
+                .map(
+                  (v) => `
+                <tr>
+                  <td><code>${escapeHtml(v.model_version)}</code></td>
+                  <td class="num">${v.graded_count}</td>
+                  <td class="num"><strong>${v.model_brier != null ? fmtNum(v.model_brier, 3) : '—'}</strong></td>
+                  <td class="num" style="color:#64748b;">${v.baseline_brier != null ? fmtNum(v.baseline_brier, 3) : '—'}</td>
+                  <td class="hide-sm">${escapeHtml(v.verdict_label || '')}</td>
+                </tr>
+              `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `
+    : '';
 
   return `
     <section class="dashboard-section" id="sec-scorecard">
@@ -612,10 +649,10 @@ function renderScorecardSection(scorecard) {
         <div class="kpi-card tone-primary">
           <div class="kpi-label">Matches graded</div>
           <div class="kpi-value">${gradedCount}</div>
-          <div class="kpi-sub">${tooEarly ? `Too early to judge (need ${minToJudge})` : escapeHtml(lfc.verdict_label || 'Small sample record')}</div>
+          <div class="kpi-sub">${tooEarly ? `Too early to judge (need ${minToJudge})` : escapeHtml(lfc.verdict_label || 'No clear difference yet')}</div>
         </div>
         <div class="kpi-card tone-teal">
-          <div class="kpi-label">Model Brier score</div>
+          <div class="kpi-label">${hasMultiVersion ? 'Combined model Brier' : 'Model Brier score'}</div>
           <div class="kpi-value">${escapeHtml(modelBrierTxt)}</div>
           <div class="kpi-sub">Lower is better · 0 = perfect</div>
         </div>
@@ -631,15 +668,17 @@ function renderScorecardSection(scorecard) {
           ? `
         <div class="info-box scorecard-notice">
           <strong>Too early to judge (${gradedCount} of ${minToJudge} Liverpool matches graded).</strong>
-          ${escapeHtml(scorecard.record_note || 'Treat this as a public record rather than proof of accuracy.')}
+          ${escapeHtml(scorecard.record_note || "This record covers Liverpool's last 21 league matches of the season.")}
         </div>
       `
           : `
         <p class="xpts-variance-note">
-          ${escapeHtml(scorecard.record_note || 'Treat this as an honest public record rather than proof of accuracy.')}
+          ${escapeHtml(scorecard.record_note || "This record covers Liverpool's last 21 league matches of the season.")}
         </p>
       `
       }
+
+      ${versionBreakdownHtml}
 
       ${
         entriesNewest.length
@@ -654,7 +693,7 @@ function renderScorecardSection(scorecard) {
                   <th>GW</th>
                   <th>Opponent</th>
                   <th class="hide-sm">Venue</th>
-                  <th class="num">W / D / L</th>
+                  <th class="num hide-sm">W / D / L</th>
                   <th class="num">Result</th>
                   <th class="num">Brier</th>
                   <th class="num hide-sm">Baseline</th>
@@ -671,14 +710,15 @@ function renderScorecardSection(scorecard) {
                         <span class="show-sm-inline xpts-ha-tag">${e.home_away === 'H' ? 'vs' : '@'}</span>
                         <strong>${escapeHtml(e.opponent)}</strong>
                       </div>
+                      <div class="show-sm-block scorecard-subline">W/D/L ${Math.round(e.lfc_win_pct)}/${Math.round(e.lfc_draw_pct)}/${Math.round(e.lfc_loss_pct)}%</div>
                       ${
                         e.expected_goals_lfc != null && e.expected_goals_opp != null
-                          ? `<div class="scorecard-subline">Pre-match xG ${fmtNum(e.expected_goals_lfc, 2)}–${fmtNum(e.expected_goals_opp, 2)}</div>`
+                          ? `<div class="scorecard-subline">xG ${fmtNum(e.expected_goals_lfc, 2)}–${fmtNum(e.expected_goals_opp, 2)}</div>`
                           : ''
                       }
                     </td>
                     <td class="hide-sm"><span class="venue-tag venue-${escapeHtml(e.home_away)}">${escapeHtml(e.venue)}</span></td>
-                    <td class="num">
+                    <td class="num hide-sm">
                       <span class="wdl-compact">${Math.round(e.lfc_win_pct)} / ${Math.round(e.lfc_draw_pct)} / ${Math.round(e.lfc_loss_pct)}%</span>
                     </td>
                     <td class="num">

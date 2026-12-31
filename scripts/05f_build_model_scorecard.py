@@ -22,6 +22,7 @@ Rules (per Enhancements spec E5):
 
 from __future__ import annotations
 
+import math
 from datetime import datetime, timezone
 from typing import Any
 
@@ -48,6 +49,54 @@ BASELINE_PROBS = (
 
 MIN_LFC_TO_JUDGE = 10
 MIN_ALL_LEAGUE_TO_PUBLISH = 100
+BRIER_SIG_NUMERATOR = 0.45  # Require gap >= 0.45 / sqrt(n) (~0.14 at 10 matches, ~0.10 at 20)
+
+
+def _verdict_for_sample(
+    graded_count: int,
+    brier_diff: float | None,
+    min_to_judge: int = MIN_LFC_TO_JUDGE,
+) -> tuple[bool, float | None, str]:
+    """Return (too_early, significance_threshold, verdict_label)."""
+    if graded_count <= 0 or brier_diff is None:
+        return True, None, "Too early to judge"
+    threshold = round(BRIER_SIG_NUMERATOR / math.sqrt(graded_count), 3)
+    if graded_count < min_to_judge:
+        return True, threshold, "Too early to judge"
+    if brier_diff <= -threshold:
+        return False, threshold, "Lower error than baseline"
+    if brier_diff >= threshold:
+        return False, threshold, "Higher error than baseline"
+    return False, threshold, "No clear difference yet"
+
+
+def _summarize_by_version(
+    graded: list[dict[str, Any]],
+    min_to_judge: int = MIN_LFC_TO_JUDGE,
+) -> list[dict[str, Any]]:
+    """Compute separate Brier averages for each model_version in order of appearance."""
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for g in graded:
+        ver = str(g.get("model_version") or "unknown")
+        groups.setdefault(ver, []).append(g)
+
+    out: list[dict[str, Any]] = []
+    for ver, items in groups.items():
+        m_brier, b_brier, diff = _summarize_graded(items)
+        too_early, threshold, label = _verdict_for_sample(len(items), diff, min_to_judge)
+        out.append(
+            {
+                "model_version": ver,
+                "graded_count": len(items),
+                "model_brier": m_brier,
+                "baseline_brier": b_brier,
+                "brier_diff": diff,
+                "verdict_threshold": threshold,
+                "too_early_to_judge": too_early,
+                "verdict_label": label,
+            }
+        )
+    return out
 
 
 def _parse_utc(iso_str: str | None) -> datetime | None:
@@ -221,16 +270,8 @@ def run() -> dict[str, Any]:
 
     lfc_graded.sort(key=lambda g: (g["kickoff_time"] or g["date"] or "9999-99-99", g["fixture_id"]))
     lfc_model_brier, lfc_base_brier, lfc_brier_diff = _summarize_graded(lfc_graded)
-    lfc_too_early = len(lfc_graded) < MIN_LFC_TO_JUDGE
-
-    if lfc_too_early:
-        lfc_verdict = "Too early to judge"
-    elif lfc_brier_diff is not None and lfc_brier_diff < -0.01:
-        lfc_verdict = "Lower error than baseline (small sample)"
-    elif lfc_brier_diff is not None and lfc_brier_diff > 0.01:
-        lfc_verdict = "Higher error than baseline (small sample)"
-    else:
-        lfc_verdict = "Close to baseline (small sample)"
+    lfc_too_early, lfc_threshold, lfc_verdict = _verdict_for_sample(len(lfc_graded), lfc_brier_diff, MIN_LFC_TO_JUDGE)
+    lfc_by_version = _summarize_by_version(lfc_graded, MIN_LFC_TO_JUDGE)
 
     # 3. Grade ALL Premier League locked predictions in background archive
     #    (Liverpool from matches.json; all other clubs from fpl_match_xg_<season>.json by fixture_id)
@@ -260,6 +301,7 @@ def run() -> dict[str, Any]:
 
     league_graded.sort(key=lambda g: (g["kickoff_time"] or g["date"] or "9999-99-99", g["fixture_id"]))
     lg_model_brier, lg_base_brier, lg_brier_diff = _summarize_graded(league_graded)
+    lg_by_version = _summarize_by_version(league_graded, MIN_ALL_LEAGUE_TO_PUBLISH)
     now_iso = utc_now_iso()
 
     baseline_meta = {
@@ -287,6 +329,7 @@ def run() -> dict[str, Any]:
         "model_brier": lg_model_brier,
         "baseline_brier": lg_base_brier,
         "brier_diff": lg_brier_diff,
+        "by_version": lg_by_version,
         "entries": league_graded,
     }
     write_json(ARCHIVE_DIR / f"model_scorecard_league_{slug}.json", league_archive_payload)
@@ -298,6 +341,7 @@ def run() -> dict[str, Any]:
             "model_brier": lg_model_brier,
             "baseline_brier": lg_base_brier,
             "brier_diff": lg_brier_diff,
+            "by_version": lg_by_version,
             "calibration_ready": True,
         }
         if len(league_graded) >= MIN_ALL_LEAGUE_TO_PUBLISH
@@ -313,7 +357,7 @@ def run() -> dict[str, Any]:
         "all_league_min_to_publish": MIN_ALL_LEAGUE_TO_PUBLISH,
         "baseline": baseline_meta,
         "record_note": (
-            "Only 21 Liverpool league matches remain from the start of tracking, so treat this as "
+            "This record covers Liverpool's last 21 league matches of the season, so treat it as "
             "an honest public record rather than proof of model accuracy."
         ),
         "brier_note": (
@@ -325,10 +369,12 @@ def run() -> dict[str, Any]:
             "missed_count": lfc_missed,
             "locked_pending_count": lfc_locked_pending,
             "too_early_to_judge": lfc_too_early,
+            "verdict_threshold": lfc_threshold,
             "verdict_label": lfc_verdict,
             "model_brier": lfc_model_brier,
             "baseline_brier": lfc_base_brier,
             "brier_diff": lfc_brier_diff,
+            "by_version": lfc_by_version,
             "entries": lfc_graded,
         },
         "all_league": all_league_public,
