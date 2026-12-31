@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T22:36:31Z",
+  "updated_at": "2026-12-31T06:06:53Z",
   "rss_live": true,
   "rss_stale": false,
   "rss_stale_since": null,
@@ -9,19 +9,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-30",
-      "display_date": "Suspended",
-      "player": "Milos Kerkez",
-      "position": "DEF",
-      "status": "Suspended",
-      "headline": "Milos Kerkez (DEF): Suspended until 2 Jan",
-      "url": "#/moves"
-    },
-    {
-      "kind": "status",
-      "badge": "Squad",
-      "source": "Squad Report",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "display_date": "Doubtful",
       "player": "Virgil van Dijk",
       "position": "DEF",
@@ -33,13 +21,65 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "display_date": "Doubtful",
       "player": "Bradley Barcola",
       "position": "MID",
       "status": "Doubtful",
       "headline": "Bradley Barcola (MID): Leg injury - 75% chance of playing",
       "url": "#/moves"
+    },
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2026-12-31",
+      "display_date": "Doubtful",
+      "player": "Victor Munoz",
+      "position": "MID",
+      "status": "Doubtful",
+      "headline": "Victor Munoz (MID): Illness - 75% chance of playing",
+      "url": "#/moves"
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-31",
+      "display_date": "Dec 31",
+      "headline": "A sliding doors moment - so will the real Liverpool now stand up?",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cmp331yd7r5lo?at_medium=RSS&at_campaign=rss",
+      "is_transfer": false
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-30",
+      "display_date": "Dec 30",
+      "headline": "How Alisson and Nyoni inspired Liverpool's comeback win over Villa",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cq999pnzr3r7o?at_medium=RSS&at_campaign=rss",
+      "is_transfer": false
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-30",
+      "display_date": "Dec 30",
+      "headline": "Andoni Iraola post-match interview - Aston Villa 2-5 Liverpool",
+      "url": "https://www.bbc.co.uk/sport/football/videos/c6y88933j152o?at_medium=RSS&at_campaign=rss",
+      "is_transfer": false
+    },
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2026-12-30",
+      "display_date": "Dec 30",
+      "headline": "Liverpool score five as they fight back to beat 10-man Villa",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cxlyldde3g24o?at_medium=RSS&at_campaign=rss",
+      "is_transfer": false
     },
     {
       "kind": "news",
@@ -64,50 +104,10 @@
     {
       "kind": "news",
       "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-28",
-      "display_date": "Dec 28",
-      "headline": "Note to self: NEVER touch Szoboszlai's hair",
-      "url": "https://www.bbc.co.uk/sport/videos/cm788wp33l9lo?at_medium=RSS&at_campaign=rss",
-      "is_transfer": false
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-26",
-      "display_date": "Dec 26",
-      "headline": "Gomez incident leaves Liverpool fan frustrated and confused",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cj2005vl6n1do?at_medium=RSS&at_campaign=rss",
-      "is_transfer": false
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-26",
-      "display_date": "Dec 26",
-      "headline": "I was fouled and didn't ask for treatment - Gomez",
-      "url": "https://www.bbc.co.uk/sport/football/videos/cqr77vdypyx1o?at_medium=RSS&at_campaign=rss",
-      "is_transfer": false
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-26",
-      "display_date": "Dec 26",
-      "headline": "Referee made 'lot of mistakes in a row' - Liverpool angry at Hull goal",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cxj00r620qvjo?at_medium=RSS&at_campaign=rss",
-      "is_transfer": false
-    },
-    {
-      "kind": "news",
-      "badge": "News",
       "source": "The Guardian",
       "date": "2026-12-30",
       "display_date": "Dec 30",
-      "headline": "Aston Villa 2-5 Liverpool: Premier League – live reaction",
+      "headline": "Aston Villa 2-5 Liverpool: Premier League – as it happened",
       "url": "https://www.theguardian.com/football/live/2026/dec/30/aston-villa-v-liverpool-premier-league-live-score-updates",
       "is_transfer": false
     },
@@ -117,7 +117,7 @@
       "source": "The Guardian",
       "date": "2026-12-30",
       "display_date": "Dec 30",
-      "headline": "Chiesa leads stunning Liverpool comeback victory as Mings red costs Aston Villa",
+      "headline": "Liverpool show no mercy with five-goal fightback as Mings red costs Aston Villa",
       "url": "https://www.theguardian.com/football/2026/dec/30/aston-villa-liverpool-premier-league-match-report",
       "is_transfer": false
     },

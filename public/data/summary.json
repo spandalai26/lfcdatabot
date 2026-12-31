@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T03:26:49Z",
-  "updated_display": "December 31, 2026 at 03:26 UTC",
+  "updated_at": "2026-12-31T06:06:53Z",
+  "updated_display": "December 31, 2026 at 06:06 UTC",
   "dateline_date": "December 31",
   "season": "2026-27",
   "phase": {
@@ -8,7 +8,7 @@
     "label": "Regular season",
     "pl_matches_played": 18,
     "cl_active": true,
-    "detected_at": "2026-12-31T03:26:49Z"
+    "detected_at": "2026-12-31T06:06:53Z"
   },
   "what_changed": {
     "has_comparison": false,
@@ -163,12 +163,12 @@
     {
       "label": "Top scorer (PL)",
       "value": "Isak (7)",
-      "sub": "10.1 xG · 0.45/90"
+      "sub": "10.2 xG · 0.45/90"
     },
     {
       "label": "Top creator (PL)",
       "value": "Wirtz (10)",
-      "sub": "4.8 xA · 0.30/90"
+      "sub": "4.7 xA · 0.29/90"
     },
     {
       "label": "Anfield / Away pts",
