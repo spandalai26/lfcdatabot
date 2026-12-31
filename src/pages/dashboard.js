@@ -554,7 +554,9 @@ function renderTop4Teaser(raceData) {
   if (!cur || cur.lfc_top4_pct == null) return '';
 
   let deltaHtml = '';
-  if (cur.change_status === 'up') {
+  if (cur.change_status === 'model_updated') {
+    deltaHtml = `<span class="top4-delta-pill is-steady">Model updated</span>`;
+  } else if (cur.change_status === 'up') {
     deltaHtml = `<span class="top4-delta-pill is-up">&#9650; ${escapeHtml(cur.change_label)}</span>`;
   } else if (cur.change_status === 'down') {
     deltaHtml = `<span class="top4-delta-pill is-down">&#9660; ${escapeHtml(cur.change_label)}</span>`;
@@ -569,7 +571,7 @@ function renderTop4Teaser(raceData) {
       <div class="top4-teaser-left">
         <span class="teaser-eyebrow">Top-4 race</span>
         <span class="top4-teaser-val">${fmtNum(cur.lfc_top4_pct, 1)}%</span>
-        <span class="top4-teaser-sub">UCL qualification odds</span>
+        <span class="top4-teaser-sub">Top-4 finish odds</span>
         ${deltaHtml}
       </div>
       <a href="#/matches?section=sec-top4" class="teaser-link">Top-4 race tracker &rarr;</a>

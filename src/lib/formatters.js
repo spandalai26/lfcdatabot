@@ -26,6 +26,15 @@ export function fmtSigned(n, decimals = 0) {
   return `${prefix}${fmtNum(num, decimals)}`;
 }
 
+export function fmtOrdinal(n) {
+  if (n === null || n === undefined || Number.isNaN(Number(n))) return '—';
+  const num = Number(n);
+  const mod100 = num % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${num}th`;
+  const suffix = { 1: 'st', 2: 'nd', 3: 'rd' }[num % 10] || 'th';
+  return `${num}${suffix}`;
+}
+
 export function fmtShortDate(iso) {
   if (!iso) return 'TBD';
   const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);

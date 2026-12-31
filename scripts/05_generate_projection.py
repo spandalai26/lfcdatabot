@@ -166,31 +166,44 @@ def _build_pl_ratings(
     return ratings, avg_gpg, has_xg
 
 
-def _compute_remaining_fdr(
+def _compute_remaining_schedule_metrics(
     fpl_raw: dict[str, Any],
-    valid_teams: set[str],
-) -> dict[str, float | None]:
-    """Compute average remaining FPL fixture difficulty (1-5, lower = easier) per PL club."""
+    standings: list[dict[str, Any]],
+) -> tuple[dict[str, float | None], dict[str, float | None]]:
+    """Compute per-club average remaining FPL FDR (1-5) and remaining opponents' average PPG."""
+    valid_teams = {r["team"] for r in standings}
     if not fpl_raw.get("live"):
-        return {}
+        return {}, {}
+    ppg_by_team = {
+        r["team"]: (int(r["points"]) / int(r["played"])) if int(r.get("played") or 0) > 0 else 0.0
+        for r in standings
+    }
     teams_by_id = {int(t["id"]): normalize_team_name(t["name"]) for t in fpl_raw.get("teams", [])}
-    sums: dict[str, float] = {t: 0.0 for t in valid_teams}
-    counts: dict[str, int] = {t: 0 for t in valid_teams}
+    fdr_sums: dict[str, float] = {t: 0.0 for t in valid_teams}
+    fdr_counts: dict[str, int] = {t: 0 for t in valid_teams}
+    ppg_sums: dict[str, float] = {t: 0.0 for t in valid_teams}
+    ppg_counts: dict[str, int] = {t: 0 for t in valid_teams}
     for fx in fpl_raw.get("fixtures") or []:
         if fx.get("finished") or fx.get("finished_provisional"):
             continue
         h = teams_by_id.get(int(fx.get("team_h") or 0), "")
         a = teams_by_id.get(int(fx.get("team_a") or 0), "")
         if h in valid_teams and a in valid_teams and h != a:
+            ppg_sums[h] += ppg_by_team[a]
+            ppg_counts[h] += 1
+            ppg_sums[a] += ppg_by_team[h]
+            ppg_counts[a] += 1
             dh = fx.get("team_h_difficulty")
             da = fx.get("team_a_difficulty")
             if dh is not None:
-                sums[h] += float(dh)
-                counts[h] += 1
+                fdr_sums[h] += float(dh)
+                fdr_counts[h] += 1
             if da is not None:
-                sums[a] += float(da)
-                counts[a] += 1
-    return {t: (round(sums[t] / counts[t], 2) if counts[t] else None) for t in valid_teams}
+                fdr_sums[a] += float(da)
+                fdr_counts[a] += 1
+    fdr_map = {t: (round(fdr_sums[t] / fdr_counts[t], 2) if fdr_counts[t] else None) for t in valid_teams}
+    opp_ppg_map = {t: (round(ppg_sums[t] / ppg_counts[t], 2) if ppg_counts[t] else None) for t in valid_teams}
+    return fdr_map, opp_ppg_map
 
 
 def _extract_remaining_pl_fixtures_detailed(
@@ -532,8 +545,8 @@ def run() -> dict[str, Any]:
         for team, cnt in rival_title_counts.most_common(6)
     ]
 
-    # E4: Publish Top-4 odds, projected points & remaining FDR for ALL 20 Premier League clubs
-    rem_fdr_map = _compute_remaining_fdr(fpl_raw, valid_teams) if fpl_available else {}
+    # E4: Publish Top-4 odds, projected points & remaining schedule strength for ALL 20 PL clubs
+    rem_fdr_map, rem_opp_ppg_map = _compute_remaining_schedule_metrics(fpl_raw, standings) if fpl_available else ({}, {})
     club_projections = []
     for r in standings:
         t = r["team"]
@@ -552,6 +565,7 @@ def run() -> dict[str, Any]:
                 "top4_pct": round((club_top4_counts[t] / TRIALS) * 100, 1),
                 "top5_pct": round((club_top5_counts[t] / TRIALS) * 100, 1),
                 "remaining_fdr": rem_fdr_map.get(t),
+                "remaining_opp_ppg": rem_opp_ppg_map.get(t),
             }
         )
     club_projections.sort(key=lambda c: (-c["top4_pct"], -c["projected_points"], c["position"]))

@@ -11,6 +11,7 @@ import {
   escapeHtml,
   fmtLocalKickoff,
   fmtNum,
+  fmtOrdinal,
   fmtShortDate,
   fmtSigned,
   renderFormDots,
@@ -38,7 +39,7 @@ function renderClubFormCard(club, isLfc = false) {
         <div>
           <div class="form-club-name">${escapeHtml(club.team)}</div>
           <div class="form-club-meta">
-            ${club.position != null ? `${club.position}${club.position === 1 ? 'st' : club.position === 2 ? 'nd' : club.position === 3 ? 'rd' : 'th'} in PL` : 'Premier League'}
+            ${club.position != null ? `${fmtOrdinal(club.position)} in PL` : 'Premier League'}
             ${club.points != null ? ` · ${club.points} pts (${club.played} played)` : ''}
           </div>
         </div>
@@ -421,26 +422,22 @@ function renderExpectedPointsSection(xptsData) {
   `;
 }
 
-function fdrBadgeClass(fdr) {
-  if (fdr == null) return 'pill-gray';
-  if (fdr <= 2.85) return 'pill-teal';
-  if (fdr >= 3.15) return 'pill-red';
-  return 'pill-gray';
-}
-
 function renderTop4RaceSection(raceData) {
   if (!raceData?.rivals?.length) return '';
   const cur = raceData.current || {};
   const rivals = raceData.rivals || [];
   const rivalMatches = raceData.remaining_rival_matches || [];
   const lockedAbove = raceData.locked_above || [];
+  const historyLen = (raceData.history || []).length;
 
-  const changeVal =
-    cur.change_status === 'baseline'
-      ? 'Start'
-      : cur.change_status === 'steady'
-        ? 'Steady'
-        : `${fmtSigned(cur.change_pp, 1)} pts`;
+  let changeVal = 'Start';
+  if (cur.change_status === 'model_updated') {
+    changeVal = 'Model updated';
+  } else if (cur.change_status === 'steady') {
+    changeVal = 'Steady';
+  } else if (cur.change_status === 'up' || cur.change_status === 'down') {
+    changeVal = `${fmtSigned(cur.change_pp, 1)} pts`;
+  }
   const changeTone =
     cur.change_status === 'up' ? 'teal' : cur.change_status === 'down' ? 'alert' : 'neutral';
 
@@ -453,7 +450,7 @@ function renderTop4RaceSection(raceData) {
       <div class="section-header">
         <h2>Top-4 race tracker</h2>
         <p>
-          Champions League qualification race across Premier League clubs with a 5%–95% Top-4 chance (Liverpool always included).
+          Premier League top-4 finish race across clubs with a 5%–95% chance (Liverpool always included).
         </p>
       </div>
 
@@ -463,10 +460,10 @@ function renderTop4RaceSection(raceData) {
         <div class="kpi-card tone-primary">
           <div class="kpi-label">Liverpool Top-4 odds</div>
           <div class="kpi-value">${fmtNum(cur.lfc_top4_pct, 1)}%</div>
-          <div class="kpi-sub">${cur.lfc_position != null ? `${cur.lfc_position}${cur.lfc_position === 1 ? 'st' : cur.lfc_position === 2 ? 'nd' : cur.lfc_position === 3 ? 'rd' : 'th'} · ` : ''}${cur.lfc_points ?? '—'} pts (${cur.lfc_played ?? '—'} played)</div>
+          <div class="kpi-sub">${cur.lfc_position != null ? `${fmtOrdinal(cur.lfc_position)} · ` : ''}${cur.lfc_points ?? '—'} pts (${cur.lfc_played ?? '—'} played)</div>
         </div>
         <div class="kpi-card tone-${changeTone}">
-          <div class="kpi-label">Change vs. previous</div>
+          <div class="kpi-label">Since prior gameweek</div>
           <div class="kpi-value">${escapeHtml(changeVal)}</div>
           <div class="kpi-sub">${escapeHtml(cur.change_label || '')}</div>
         </div>
@@ -486,11 +483,16 @@ function renderTop4RaceSection(raceData) {
           One point added per day after a Premier League result changes the table (skipped while stale). Model version: <span class="pill pill-gray">${escapeHtml(raceData.model_version || 'current')}</span>.
         </p>
         <div class="chart-svg-wrap" id="chart-top4-history" style="margin-top:8px;"></div>
+        ${
+          historyLen <= 1
+            ? '<p class="chart-note">Starting point recorded — the trend line will build after each Premier League matchday.</p>'
+            : ''
+        }
       </div>
 
       <div class="chart-block">
         <div class="chart-title">Top-4 contenders (5%–95% odds)</div>
-        <p class="chart-subtitle">Current table standing, mean projected points, Top-4 probability, and average remaining FPL fixture difficulty (1 = easiest, 5 = toughest).</p>
+        <p class="chart-subtitle">Current table standing, mean projected points, Top-4 finish odds, and remaining opponents' average points per game.</p>
         <div class="table-wrap" style="margin-top:10px;">
           <table class="data-table top4-rivals-table">
             <thead>
@@ -501,7 +503,7 @@ function renderTop4RaceSection(raceData) {
                 <th class="num">Pts</th>
                 <th class="num">Proj.</th>
                 <th class="num">Top-4 Odds</th>
-                <th class="num">Rem. FDR</th>
+                <th class="num">Opp. PPG</th>
               </tr>
             </thead>
             <tbody>
@@ -520,9 +522,7 @@ function renderTop4RaceSection(raceData) {
                       <span class="bar-val"><strong>${fmtNum(c.top4_pct, 1)}%</strong></span>
                     </div>
                   </td>
-                  <td class="num">
-                    <span class="pill ${fdrBadgeClass(c.remaining_fdr)}">${c.remaining_fdr != null ? fmtNum(c.remaining_fdr, 2) : '—'}</span>
-                  </td>
+                  <td class="num">${c.remaining_opp_ppg != null ? fmtNum(c.remaining_opp_ppg, 2) : '—'}</td>
                 </tr>
               `
                 )
@@ -531,7 +531,7 @@ function renderTop4RaceSection(raceData) {
           </table>
         </div>
         <p class="chart-note">
-          ${escapeHtml(lockedAboveNote)}${raceData.below_cutoff_count || 0} clubs sit below 5%. All ${raceData.all_clubs_count || 20} Premier League clubs sum to ${fmtNum(raceData.all_clubs_top4_sum, 1)}% (400% within rounding).
+          ${escapeHtml(lockedAboveNote)}${raceData.below_cutoff_count || 0} clubs sit below 5%. Opp. PPG = average points per game of each club's remaining league opponents.
         </p>
       </div>
 
@@ -540,7 +540,9 @@ function renderTop4RaceSection(raceData) {
           ? `
         <div class="chart-block" style="margin-bottom:10px;">
           <div class="chart-title">Remaining Liverpool matches against Top-4 rivals</div>
-          <p class="chart-subtitle">Upcoming league head-to-head fixtures against the clubs currently in the 5%–95% Top-4 race.</p>
+          <p class="chart-subtitle">
+            ${escapeHtml(raceData.run_in_note || 'Upcoming league head-to-head fixtures against the clubs currently in the 5%–95% Top-4 race.')}
+          </p>
           <div class="table-wrap" style="margin-top:10px;">
             <table class="data-table">
               <thead>
@@ -561,7 +563,7 @@ function renderTop4RaceSection(raceData) {
                     <td class="hide-sm" style="color:#64748b;">GW${m.matchday || '—'}</td>
                     <td>
                       <strong>${escapeHtml(m.opponent)}</strong>
-                      <span class="rival-match-meta">(${m.opponent_position}th · ${m.opponent_points} pts)</span>
+                      <span class="rival-match-meta">(${fmtOrdinal(m.opponent_position)} · ${m.opponent_points} pts)</span>
                     </td>
                     <td><span class="venue-tag venue-${escapeHtml(m.home_away)}">${escapeHtml(m.venue)}</span></td>
                     <td class="num"><strong>${fmtNum(m.opponent_top4_pct, 1)}%</strong></td>
@@ -572,6 +574,7 @@ function renderTop4RaceSection(raceData) {
               </tbody>
             </table>
           </div>
+          <p class="chart-note">${escapeHtml(raceData.tv_schedule_note || 'Dates are provisional and may move for television broadcasts.')}</p>
         </div>
       `
           : ''

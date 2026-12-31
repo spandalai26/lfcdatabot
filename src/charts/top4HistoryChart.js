@@ -8,7 +8,7 @@
  */
 
 import * as d3 from 'd3';
-import { fmtShortDate, hideTooltip, showTooltip } from '../lib/formatters.js';
+import { fmtOrdinal, fmtShortDate, hideTooltip, showTooltip } from '../lib/formatters.js';
 
 export function renderTop4HistoryChart(container, raceData) {
   if (!container) return;
@@ -115,7 +115,7 @@ export function renderTop4HistoryChart(container, raceData) {
       .on('mousemove', (event) => {
         showTooltip(event, `Starting point · ${fmtShortDate(p0.date)}`, [
           `Top-4 odds: ${p0.val.toFixed(1)}%`,
-          `Table: ${p0.lfc_position}th · ${p0.lfc_points} pts (${p0.lfc_played} played)`,
+          `Table: ${fmtOrdinal(p0.lfc_position)} · ${p0.lfc_points} pts (${p0.lfc_played} played)`,
           `Model: ${p0.model_version || 'current'}`,
         ]);
       })
@@ -123,19 +123,12 @@ export function renderTop4HistoryChart(container, raceData) {
 
     g.append('text')
       .attr('x', cx + 14)
-      .attr('y', cy - 6)
+      .attr('y', cy + 5)
       .attr('font-family', "'Roboto Slab', Georgia, serif")
       .attr('font-size', isCompact ? '13px' : '14px')
       .attr('font-weight', '700')
       .attr('fill', '#c8102e')
       .text(`${p0.val.toFixed(1)}%`);
-
-    g.append('text')
-      .attr('x', cx + 14)
-      .attr('y', cy + 12)
-      .attr('font-size', isCompact ? '10.5px' : '11.5px')
-      .attr('fill', '#64748b')
-      .text(`Starting point (${fmtShortDate(p0.date)}) — line builds after each matchday result`);
 
     g.append('text')
       .attr('x', cx)
@@ -231,7 +224,7 @@ export function renderTop4HistoryChart(container, raceData) {
     .on('mousemove', (event, d) => {
       showTooltip(event, fmtShortDate(d.date), [
         `Top-4 odds: ${d.val.toFixed(1)}%`,
-        `Table: ${d.lfc_position}th · ${d.lfc_points} pts (${d.lfc_played} played)`,
+        `Table: ${fmtOrdinal(d.lfc_position)} · ${d.lfc_points} pts (${d.lfc_played} played)`,
         `Projected points: ${Number(d.lfc_projected_points || 0).toFixed(1)}`,
         `Model: ${d.model_version || '—'}`,
       ]);
