@@ -17,7 +17,6 @@ REGULAR_MINUTES_SHARE_PCT = 25.0
 MIN_POS_CHANGE = 1
 MIN_GAP_CHANGE = 2
 MIN_TOP4_CHANGE_PP = 2.0  # Strictly > 2.0 percentage points
-MIN_XGD_CHANGE = 1.5
 
 
 def _write_if_changed(path, payload: dict[str, Any]) -> bool:
@@ -165,20 +164,20 @@ def _update_home_snapshots_and_what_changed(
             "items": [],
         }
 
-    candidates: list[dict[str, Any]] = []
+    pos_item: dict[str, Any] | None = None
+    ruled_out_item: dict[str, Any] | None = None
+    other_candidates: list[dict[str, Any]] = []
 
-    # 1. League position (min >= 1 place)
+    # 1. League position (min >= 1 place) — ALWAYS shown first when it changes
     pos_delta = int(prev_snap["position"]) - int(cur_snap["position"])  # + = climbed up
     if abs(pos_delta) >= MIN_POS_CHANGE:
         verb = "Climbed" if pos_delta > 0 else "Dropped"
-        candidates.append(
-            {
-                "key": "position",
-                "direction": "up" if pos_delta > 0 else "down",
-                "score": abs(pos_delta) * 1.2,
-                "text": f"{verb} from {_ordinal(prev_snap['position'])} to {_ordinal(cur_snap['position'])} in the Premier League",
-            }
-        )
+        pos_item = {
+            "key": "position",
+            "direction": "up" if pos_delta > 0 else "down",
+            "score": abs(pos_delta) * 1.2,
+            "text": f"{verb} from {_ordinal(prev_snap['position'])} to {_ordinal(cur_snap['position'])} in the Premier League",
+        }
 
     # 2. Gap to 4th (min >= 2 pts, or crossed the Top-4 cutline)
     prev_gap = int(prev_snap.get("gap_to_4th") or 0)
@@ -194,7 +193,7 @@ def _update_home_snapshots_and_what_changed(
         else:
             behind = abs(cur_gap)
             gap_txt = f"Now {behind} {'point' if behind == 1 else 'points'} behind 4th place"
-        candidates.append(
+        other_candidates.append(
             {
                 "key": "gap_to_4th",
                 "direction": "up" if gap_delta > 0 else ("down" if gap_delta < 0 else "neutral"),
@@ -213,7 +212,7 @@ def _update_home_snapshots_and_what_changed(
         top4_delta = round(cur_snap["top4_pct"] - float(prev_snap["top4_pct"]), 1)
         if abs(top4_delta) > MIN_TOP4_CHANGE_PP:
             verb = "rose" if top4_delta > 0 else "fell"
-            candidates.append(
+            other_candidates.append(
                 {
                     "key": "top4_odds",
                     "direction": "up" if top4_delta > 0 else "down",
@@ -222,21 +221,8 @@ def _update_home_snapshots_and_what_changed(
                 }
             )
 
-    # 4. Five-match xG difference (min >= 1.5 xGD, only when new xG arrived)
-    if cur_snap["xg_matches_count"] > int(prev_snap.get("xg_matches_count") or 0):
-        xgd_delta = round(cur_snap["rolling_5_xgd"] - float(prev_snap.get("rolling_5_xgd") or 0.0), 2)
-        if abs(xgd_delta) >= MIN_XGD_CHANGE:
-            verb = "improved" if xgd_delta > 0 else "dropped"
-            candidates.append(
-                {
-                    "key": "rolling_5_xgd",
-                    "direction": "up" if xgd_delta > 0 else "down",
-                    "score": abs(xgd_delta) / 1.5,
-                    "text": f"Five-match xG difference {verb} to {cur_snap['rolling_5_xgd']:+.2f} (from {float(prev_snap['rolling_5_xgd']):+.2f})",
-                }
-            )
-
-    # 5. Regular-minutes player availability (only when neither snapshot is stale)
+    # 4. Regular-minutes player availability (only when neither snapshot is stale)
+    #    A regular player being ruled out gets a reserved slot so injuries are never crowded out.
     if not cur_snap["availability_stale"] and not bool(prev_snap.get("availability_stale")):
         prev_reg = prev_snap.get("regular_availability") or {}
         cur_reg = cur_snap["regular_availability"]
@@ -245,7 +231,6 @@ def _update_home_snapshots_and_what_changed(
         newly_doubtful: list[str] = []
         returned: list[str] = []
         for pid in all_pids:
-            # Only consider players who qualify as regular-minutes in either snapshot
             p_prev = prev_reg.get(pid)
             p_cur = cur_reg.get(pid)
             if not p_prev or not p_cur:
@@ -272,18 +257,35 @@ def _update_home_snapshots_and_what_changed(
 
         if clauses:
             avail_score = len(newly_out) * 1.4 + len(returned) * 1.1 + len(newly_doubtful) * 0.9
-            avail_dir = "down" if (newly_out or newly_doubtful) and not returned else ("up" if returned and not newly_out else "neutral")
-            candidates.append(
-                {
-                    "key": "availability",
-                    "direction": avail_dir,
-                    "score": avail_score,
-                    "text": "Squad availability: " + "; ".join(clauses),
-                }
+            avail_dir = (
+                "down"
+                if (newly_out or newly_doubtful) and not returned
+                else ("up" if returned and not newly_out else "neutral")
             )
+            avail_item = {
+                "key": "availability",
+                "direction": avail_dir,
+                "score": avail_score,
+                "text": "Squad availability: " + "; ".join(clauses),
+            }
+            if newly_out:
+                ruled_out_item = avail_item
+            else:
+                other_candidates.append(avail_item)
 
-    candidates.sort(key=lambda c: -c["score"])
-    selected = [{"key": c["key"], "direction": c["direction"], "text": c["text"]} for c in candidates[:3]]
+    # Selection: position always first, reserved slot for a regular ruled out, fill remaining up to 3 by score
+    other_candidates.sort(key=lambda c: -c["score"])
+    chosen: list[dict[str, Any]] = []
+    if pos_item is not None:
+        chosen.append(pos_item)
+    if ruled_out_item is not None:
+        chosen.append(ruled_out_item)
+    for c in other_candidates:
+        if len(chosen) >= 3:
+            break
+        chosen.append(c)
+
+    selected = [{"key": c["key"], "direction": c["direction"], "text": c["text"]} for c in chosen[:3]]
     quiet_week = len(selected) == 0
 
     return {
@@ -293,7 +295,7 @@ def _update_home_snapshots_and_what_changed(
         "baseline_played": cur_snap["lfc_played"],
         "compared_to_played": prev_snap["lfc_played"],
         "compared_to_opponent": prev_snap.get("last_lfc_opponent"),
-        "summary_text": "Little has changed since the last match." if quiet_week else None,
+        "summary_text": "Little has changed since the last league match." if quiet_week else None,
         "items": selected,
     }
 

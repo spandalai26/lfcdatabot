@@ -41,16 +41,16 @@ export async function renderSquad(root) {
             <tr>
               <th data-sort="shirt_number" style="cursor:pointer;">#</th>
               <th>Player</th>
-              <th>Pos</th>
-              <th>Status</th>
+              <th class="hide-sm">Pos</th>
+              <th class="hide-sm">Status</th>
               <th class="num" data-sort="minutes" style="cursor:pointer;">Min ▾</th>
               <th class="num" data-sort="goals" style="cursor:pointer;">G</th>
               <th class="num" data-sort="assists" style="cursor:pointer;">A</th>
               <th class="num" data-sort="xg" style="cursor:pointer;">xG</th>
-              <th class="num" data-sort="xa" style="cursor:pointer;">xA</th>
-              <th class="num" data-sort="xgi_per_90" style="cursor:pointer;">xGI/90</th>
-              <th class="num" data-sort="clean_sheets" style="cursor:pointer;">CS</th>
-              <th class="num" data-sort="bps" style="cursor:pointer;">BPS</th>
+              <th class="num hide-sm" data-sort="xa" style="cursor:pointer;">xA</th>
+              <th class="num hide-sm" data-sort="xgi_per_90" style="cursor:pointer;">xGI/90</th>
+              <th class="num hide-sm" data-sort="clean_sheets" style="cursor:pointer;">CS</th>
+              <th class="num hide-sm" data-sort="bps" style="cursor:pointer;">BPS</th>
             </tr>
           </thead>
           <tbody id="squad-tbody"></tbody>
@@ -82,20 +82,23 @@ export async function renderSquad(root) {
             (p) => `
           <tr>
             <td>${p.shirt_number != null ? `<span class="shirt-num" style="margin-right:0;">${p.shirt_number}</span>` : '<span style="color:#cbd5e1;">—</span>'}</td>
-            <td>
+            <td class="xpts-opp-cell">
               <strong>${escapeHtml(p.name)}</strong>
-              ${p.news ? `<div style="font-size:0.74rem;color:#92600a;">${escapeHtml(p.news)}</div>` : ''}
+              <div class="show-sm-block scorecard-subline">
+                ${escapeHtml(p.position)} · <span class="status-pill status-${escapeHtml(p.status || 'a')}" style="font-size:0.66rem;padding:1px 6px;">${escapeHtml(p.status_label || 'Available')}</span>
+              </div>
+              ${p.news ? `<div style="font-size:0.74rem;color:#92600a;white-space:normal;">${escapeHtml(p.news)}</div>` : ''}
             </td>
-            <td><span class="venue-tag">${escapeHtml(p.position)}</span></td>
-            <td><span class="status-pill status-${escapeHtml(p.status || 'a')}">${escapeHtml(p.status_label || 'Available')}</span></td>
+            <td class="hide-sm"><span class="venue-tag">${escapeHtml(p.position)}</span></td>
+            <td class="hide-sm"><span class="status-pill status-${escapeHtml(p.status || 'a')}">${escapeHtml(p.status_label || 'Available')}</span></td>
             <td class="num">${fmtNum(p.minutes)}</td>
             <td class="num"><strong>${p.goals}</strong></td>
             <td class="num">${p.assists}</td>
             <td class="num">${fmtNum(p.xg, 2)}</td>
-            <td class="num">${fmtNum(p.xa, 2)}</td>
-            <td class="num">${fmtNum(p.xgi_per_90, 2)}</td>
-            <td class="num">${p.clean_sheets}</td>
-            <td class="num">${p.bps}</td>
+            <td class="num hide-sm">${fmtNum(p.xa, 2)}</td>
+            <td class="num hide-sm">${fmtNum(p.xgi_per_90, 2)}</td>
+            <td class="num hide-sm">${p.clean_sheets}</td>
+            <td class="num hide-sm">${p.bps}</td>
           </tr>
         `
           )

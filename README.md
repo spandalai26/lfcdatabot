@@ -10,9 +10,9 @@ Tracks Liverpool FC across the **Premier League**, **UEFA Champions League**, **
 
 ## Architecture
 
-- **Frontend (`src/`):** Lightweight static web app built with **Vite 6 + Vanilla JS (ES Modules) + D3.js v7** rendering responsive inline SVGs, shaded heatmap tables, mobile quick-jump navigation & compact standings tables, Open Graph preview cards, and an editorial light theme in Liverpool Red (`#C8102E`) and Shankly Teal (`#00B2A9`).
+- **Frontend (`src/`):** Lightweight static web app built with **Vite 6 + Vanilla JS (ES Modules) + D3.js v7** across Home (`#/`), Matches (`#/matches` — next-match preview, absence impact, expected points, Top-4 race tracker, and model scorecard), Squad (`#/squad`), Moves (`#/moves`), and About (`#/about`), styled in Liverpool Red (`#C8102E`) and Shankly Teal (`#00B2A9`).
 - **Data Pipeline (`scripts/`):** Numbered Python 3.12+ ETL scripts (`00_` through `99_publish_manifest.py`) writing static JSON datasets into `public/data/` indexed by `public/data/manifest.json` — **zero AWS S3, database, or heavy Python stack required** (only `requests`, `python-dotenv`, and stdlib).
-- **Failure-Safe Publishing:** When an upstream feed (Football-Data.org, FPL, or RSS) fails or sources are transiently out of sync (`played + remaining != 38`), the pipeline **never publishes invented headlines, goal-estimated xG, or degraded random-opponent odds** — it preserves the last verified snapshot and marks it `stale: true` with `stale_since` banners in the UI.
+- **Failure-Safe Publishing & Pre-Deploy Checks:** When an upstream feed (Football-Data.org, FPL, or RSS) fails or sources are transiently out of sync (`played + remaining != 38`), the pipeline **never publishes invented headlines, goal-estimated xG, or degraded random-opponent odds** — it preserves the last verified snapshot and marks it `stale: true` with `stale_since` banners in the UI. Before every GitHub Pages deploy, the workflow runs `scripts/verify_data.py` (data invariants) and `scripts/check_mobile_layout.mjs` (Playwright 390px mobile table-overflow check across every route).
 - **Automation (`.github/workflows/fetch.yml`):** Automated GitHub Actions workflow that fetches fresh stats, commits updated JSON + `public/og-card.png` + immutable archives, builds `./dist`, and deploys to **GitHub Pages**.
 
 ### Data Sources
@@ -23,7 +23,7 @@ Tracks Liverpool FC across the **Premier League**, **UEFA Champions League**, **
 | **Football-Data.org v4** (`api.football-data.org/v4/`, Team ID `64`) | Free API token | Official Premier League (`PL`) & UEFA Champions League (`CL`) standings, full CL League Phase fixture list, and Liverpool matches |
 | **ESPN Soccer API** (`site.api.espn.com`, Team ID `364`) | Free & keyless | Official squad shirt numbers plus Carabao Cup (`eng.league_cup`) & FA Cup (`eng.fa`) rounds, scores, shootout notes, and upcoming draws |
 | **BBC Sport / The Guardian / ESPN RSS** | Free & keyless | `LATEST` homepage ticker marquee, live headlines, and word-boundary-filtered Transfer Window Watch |
-| **Verified Archives (`data/archive/`)** | Committed | 31 real Premier League seasons (`1995-96`–`2025-26` from `football-data.co.uk`), immutable per-match `fpl_match_xg_2026_27.json`, verified `lfc_transfers_2026_27.json`, and `lfc_squad_baseline_2026_27.json` for automatic mid-season squad-addition detection |
+| **Verified Archives (`data/archive/`)** | Committed | 31 real Premier League seasons (`1995-96`–`2025-26` from `football-data.co.uk`), immutable per-match `fpl_match_xg_2026_27.json` (xG, final scores & red cards), `match_notes_2026_27.json`, pre-kickoff `prediction_log_2026_27.json`, append-only `top4_history_2026_27.json`, background `model_scorecard_league_2026_27.json`, pre-matchday `home_snapshots_2026_27.json`, verified `lfc_transfers_2026_27.json`, and `lfc_squad_baseline_2026_27.json` |
 
 ---
 
@@ -93,9 +93,16 @@ Open `http://localhost:5173` in your browser.
 - `02b_fetch_espn_cups_and_roster.py` — Pulls official squad shirt numbers plus Carabao Cup & FA Cup results and upcoming ties from ESPN
 - `03_build_standings_and_matches.py` — Unifies PL/CL standings (chronological oldest → newest Form dots), domestic cups, archived per-match Opta xG (zero goal-estimated xG), schedule, and static stadium attendance benchmarks (`attendance.json`)
 - `04_build_player_stats.py` — Builds attacking & defending heatmap tables, rolling `xGI` sparklines, and full active squad with shirt numbers (preserving last-good data on FPL outage)
-- `05_generate_projection.py` — 3,000-trial seeded Poisson Monte Carlo using per-match Opta xG/xGA (70%) + goals (30%), continuous 14-match Empirical-Bayes shrinkage, and real remaining PL & CL fixtures (with hard `played + remaining == 38` sync guard and outage preservation)
+- `05_generate_projection.py` — 3,000-trial seeded Poisson Monte Carlo using per-match Opta xG/xGA (70%) + goals (30%), continuous 14-match Empirical-Bayes shrinkage, and real remaining PL & CL fixtures; publishes all-20 club Top-4 odds and grouped next-match Top-4 stakes (with hard `played + remaining == 38` sync guard and outage preservation)
+- `05b_update_prediction_log.py` — Logs pre-kickoff Poisson predictions for all Premier League matches in `data/archive/prediction_log_<season>.json` and publishes Liverpool's entries to `public/data/prediction_log.json`, locking immutably at kickoff and reopening postponed ties under the same `fixture_id`
+- `05c_build_next_match_preview.py` — Builds `public/data/next_match_preview.json` (next fixture, bridge to next PL odds during cup weeks, top scorelines, both clubs' last-5 form & xGD, split Out vs. Doubtful absence impact, and Top-4 stakes)
+- `05d_build_expected_points.py` — Builds `public/data/expected_points.json` (per-match & cumulative Poisson xPts, verdicts, and red-card/manual context notes)
+- `05e_build_top4_race.py` — Maintains append-only daily `data/archive/top4_history_<season>.json` and builds `public/data/top4_race.json` (5%–95% rivals table, prior-gameweek change with ±2 pt noise threshold, and remaining rival dates)
+- `05f_build_model_scorecard.py` — Grades locked pre-kickoff predictions via Brier score against a frozen 173-match league baseline into `public/data/model_scorecard.json` and background `data/archive/model_scorecard_league_<season>.json`
 - `06_fetch_news_and_moves.py` — Pulls live RSS headlines (zero fabricated fallbacks), word-boundary transfer filtering, verified transfers, live FPL departures, and baseline-diffed `"Added to squad"` / `"Loan Return"` auto-detection
-- `07_build_summary.py` — Generates hero dateline summary, block-over-block 5-match xGD trend direction, and KPI card grids
+- `07_build_summary.py` — Generates hero dateline summary, `"What changed since the last league match"` from `data/archive/home_snapshots_<season>.json`, block-over-block 5-match xGD trend direction, and KPI card grids
 - `08_generate_og_image.py` — Pure-stdlib generator rendering a live `1200×630` Open Graph preview card (`public/og-card.png`)
 - `99_publish_manifest.py` — Publishes `public/data/manifest.json` with SHA-256 cache-busting hashes
+- `verify_data.py` — Pre-deploy Python data integrity check across E1–E6 datasets (`npm run check:data`)
+- `check_mobile_layout.mjs` — Headless Chromium Playwright check verifying zero table overflows at `390px` viewport across all routes (`npm run check:mobile`)
 - `run_pipeline.py` — Orchestrator executing `00_` through `99_`

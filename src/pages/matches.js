@@ -291,8 +291,8 @@ function renderAbsencesSection(absences) {
                 <th>Player</th>
                 <th class="hide-sm">Pos</th>
                 <th>Status</th>
-                <th class="num">% Min</th>
-                <th class="num">xG+xA/90</th>
+                <th class="num hide-sm">% Min</th>
+                <th class="num hide-sm">xG+xA/90</th>
                 <th class="hide-sm">Details</th>
               </tr>
             </thead>
@@ -306,6 +306,9 @@ function renderAbsencesSection(absences) {
                     : p.xgi_per_90 != null
                       ? `<strong>${fmtNum(p.xgi_per_90, 2)}</strong>`
                       : '—';
+                  const mobileMetricTxt = p.minutes_only
+                    ? `${minShareTxt} of min · Min only`
+                    : `${minShareTxt} of min · ${p.xgi_per_90 != null ? `${fmtNum(p.xgi_per_90, 2)} xG+xA/90` : '—'}`;
                   return `
                 <tr>
                   <td class="xpts-opp-cell">
@@ -313,12 +316,13 @@ function renderAbsencesSection(absences) {
                       ${p.shirt_number != null ? `<span class="shirt-num">${p.shirt_number}</span>` : ''}
                       <strong>${escapeHtml(p.name)}</strong>
                     </div>
+                    <div class="show-sm-block absence-mobile-metrics">${escapeHtml(mobileMetricTxt)}</div>
                     <div class="show-sm-block scorecard-subline">${escapeHtml(p.position)} · ${escapeHtml(p.news || p.status_label)}</div>
                   </td>
                   <td class="hide-sm" style="color:#64748b;">${escapeHtml(p.position)}</td>
                   <td><span class="status-pill status-${escapeHtml(p.status)}">${escapeHtml(p.status_label)}</span></td>
-                  <td class="num"><strong>${minShareTxt}</strong></td>
-                  <td class="num">${xgi90Cell}</td>
+                  <td class="num hide-sm"><strong>${minShareTxt}</strong></td>
+                  <td class="num hide-sm">${xgi90Cell}</td>
                   <td class="hide-sm" style="white-space:normal;color:#4b5563;">${escapeHtml(p.news || p.status_label)}</td>
                 </tr>
               `;

@@ -9,12 +9,15 @@
     "build": "vite build",
     "preview": "vite preview",
     "data:update": "python scripts/run_pipeline.py",
-    "data:seed": "python scripts/run_pipeline.py --offline"
+    "data:seed": "python scripts/run_pipeline.py --offline",
+    "check:data": "python scripts/verify_data.py",
+    "check:mobile": "node scripts/check_mobile_layout.mjs"
   },
   "dependencies": {
     "d3": "^7.9.0"
   },
   "devDependencies": {
+    "playwright": "^1.52.0",
     "vite": "^6.2.0"
   }
 }

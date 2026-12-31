@@ -593,6 +593,9 @@ a:hover {
   gap: 24px;
   align-items: start;
 }
+.two-col > * {
+  min-width: 0;
+}
 
 /* Callout strip under rolling form chart (mirrors dodgersdata.bot) */
 .form-callouts {
@@ -1701,6 +1704,27 @@ a:hover {
   font-style: italic;
 }
 
+.absence-mobile-metrics {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #334155;
+  margin-top: 3px;
+}
+
+.hero-standing-line {
+  max-width: 720px;
+  margin: 0 auto 12px;
+  font-size: 1.06rem;
+  line-height: 1.5;
+  color: #374151;
+}
+
+.hero-standing-line .dateline {
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: 0.02em;
+}
+
 .hero-changes {
   max-width: 720px;
   margin: 0 auto 18px;
@@ -1837,7 +1861,8 @@ a:hover {
     padding: 12px 14px;
     margin: -10px 0 18px;
   }
-  .top4-bar-cell {
+  .top4-bar-cell,
+  .bar-cell {
     min-width: 0;
   }
   .rival-match-meta {

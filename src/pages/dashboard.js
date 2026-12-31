@@ -84,21 +84,29 @@ function renderHeroSummary(summary) {
   }
 
   const dateline = summary.dateline_date ? `LIVERPOOL (${summary.dateline_date}) — ` : '';
+  const standingLine = `
+    <p class="hero-standing-line">
+      <span class="dateline">${escapeHtml(dateline)}</span><span class="highlight-stat">${escapeHtml(summary.position_ordinal)}</span>,
+      <span class="highlight-stat">${escapeHtml(String(summary.points))} points</span>
+      (<span class="highlight-stat">${escapeHtml(summary.record_str)}</span>).
+    </p>
+  `;
+
   if (wc.quiet_week || !(wc.items || []).length) {
     return `
+      ${standingLine}
       <div class="hero-changes">
         <p class="hero-changes-quiet">
-          <span class="dateline">${escapeHtml(dateline)}</span>${escapeHtml(wc.summary_text || 'Little has changed since the last match.')}
+          ${escapeHtml(wc.summary_text || 'Little has changed since the last league match.')}
         </p>
       </div>
     `;
   }
 
   return `
+    ${standingLine}
     <div class="hero-changes">
-      <div class="hero-changes-eyebrow">
-        <span class="dateline">${escapeHtml(dateline)}</span>What changed since the last match
-      </div>
+      <div class="hero-changes-eyebrow">What changed since the last league match</div>
       <ul class="hero-changes-list">
         ${wc.items
           .map(
@@ -207,9 +215,9 @@ function renderDomesticCupsPanel(cupsData) {
                   <thead>
                     <tr>
                       <th>Date</th>
-                      <th>Round</th>
+                      <th class="hide-sm">Round</th>
                       <th>Opponent</th>
-                      <th>Venue</th>
+                      <th class="hide-sm">Venue</th>
                       <th class="num">Result</th>
                     </tr>
                   </thead>
@@ -219,12 +227,13 @@ function renderDomesticCupsPanel(cupsData) {
                         (m) => `
                       <tr>
                         <td>${fmtShortDate(m.date)}</td>
-                        <td style="color:#5b6472;">${escapeHtml(m.round || '—')}</td>
-                        <td>
+                        <td class="hide-sm" style="color:#5b6472;">${escapeHtml(m.round || '—')}</td>
+                        <td class="xpts-opp-cell">
                           <strong>${escapeHtml(m.opponent)}</strong>
+                          <div class="show-sm-block scorecard-subline">${escapeHtml(m.round || 'Cup')} · ${escapeHtml(m.venue)}</div>
                           ${m.note ? `<div style="font-size:0.73rem;color:#00857e;">${escapeHtml(m.note)}</div>` : ''}
                         </td>
-                        <td><span class="venue-tag venue-${escapeHtml(m.home_away)}">${escapeHtml(m.venue)}</span></td>
+                        <td class="hide-sm"><span class="venue-tag venue-${escapeHtml(m.home_away)}">${escapeHtml(m.venue)}</span></td>
                         <td class="num">
                           ${
                             m.status === 'FINISHED'
@@ -505,9 +514,9 @@ function renderAttendanceTable(attData) {
           <tr>
             <th>#</th>
             <th>Club</th>
-            <th>Stadium</th>
-            <th class="num">Avg. Fans / Match</th>
-            <th class="num">Capacity</th>
+            <th class="hide-sm">Stadium</th>
+            <th class="num">Avg. Fans</th>
+            <th class="num hide-sm">Capacity</th>
             <th class="num">% Full</th>
           </tr>
         </thead>
@@ -518,15 +527,18 @@ function renderAttendanceTable(attData) {
               return `
               <tr class="${c.is_lfc ? 'is-lfc' : ''}">
                 <td>${c.rank}</td>
-                <td>${escapeHtml(c.team)}</td>
-                <td style="color:#5b6472;">${escapeHtml(c.stadium)}</td>
+                <td class="xpts-opp-cell">
+                  <div>${escapeHtml(c.team)}</div>
+                  <div class="show-sm-block scorecard-subline">${escapeHtml(c.stadium)}</div>
+                </td>
+                <td class="hide-sm" style="color:#5b6472;">${escapeHtml(c.stadium)}</td>
                 <td class="num bar-cell">
                   <div class="bar-flex">
-                    <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+                    <div class="bar-track hide-sm"><div class="bar-fill" style="width:${pct}%;"></div></div>
                     <span class="bar-val"><strong>${fmtNum(c.avg_attendance)}</strong></span>
                   </div>
                 </td>
-                <td class="num">${fmtNum(c.capacity)}</td>
+                <td class="num hide-sm">${fmtNum(c.capacity)}</td>
                 <td class="num">${fmtNum(c.fill_pct, 1)}%</td>
               </tr>
             `;
