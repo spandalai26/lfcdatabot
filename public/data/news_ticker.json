@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T22:36:22Z",
+  "updated_at": "2027-01-01T06:06:47Z",
   "rss_live": true,
   "rss_stale": false,
   "rss_stale_since": null,
@@ -9,7 +9,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "display_date": "Doubtful",
       "player": "Virgil van Dijk",
       "position": "DEF",
@@ -21,7 +21,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "display_date": "Doubtful",
       "player": "Bradley Barcola",
       "position": "MID",
@@ -33,7 +33,7 @@
       "kind": "status",
       "badge": "Squad",
       "source": "Squad Report",
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "display_date": "Doubtful",
       "player": "Victor Munoz",
       "position": "MID",
@@ -105,11 +105,11 @@
       "kind": "news",
       "badge": "News",
       "source": "The Guardian",
-      "date": "2026-12-31",
-      "display_date": "Dec 31",
-      "headline": "Five great Premier League free transfers, from Gullit to Okocha",
-      "url": "https://www.theguardian.com/football/2026/dec/31/five-great-premier-league-free-signings",
-      "is_transfer": true
+      "date": "2027-01-01",
+      "display_date": "Jan 1",
+      "headline": "Premier League: 10 things to look out for this weekend",
+      "url": "https://www.theguardian.com/football/2027/jan/01/premier-league-10-things-to-look-out-for-this-weekend",
+      "is_transfer": false
     },
     {
       "kind": "news",
@@ -117,9 +117,18 @@
       "source": "The Guardian",
       "date": "2026-12-31",
       "display_date": "Dec 31",
-      "headline": "Aston Villa launch appeal against Tyrone Mings’ red card in Liverpool game",
-      "url": "https://www.theguardian.com/football/2026/dec/31/aston-villa-appeal-tyrone-mings-red-card-liverpool-premier-league",
-      "is_transfer": false
+      "headline": "Five great Premier League free transfers, from Gullit to Okocha",
+      "url": "https://www.theguardian.com/football/2026/dec/31/five-great-premier-league-free-signings",
+      "is_transfer": true
+    },
+    {
+      "kind": "move",
+      "badge": "Added to squad",
+      "source": "Winter 2027",
+      "date": "2027-01-01",
+      "display_date": "01-01",
+      "headline": "Djylian N'Guessan — Added to Liverpool FC roster — unconfirmed (signing, loan return, or academy promotion).",
+      "url": "#/moves"
     },
     {
       "kind": "move",
@@ -146,15 +155,6 @@
       "date": "2026-08-31",
       "display_date": "08-31",
       "headline": "Harvey Elliott — Joined Valencia on a season-long loan for the 2026-27 campaign.",
-      "url": "#/moves"
-    },
-    {
-      "kind": "move",
-      "badge": "Loan Out",
-      "source": "Live FPL",
-      "date": "2026-08-26",
-      "display_date": "08-26",
-      "headline": "Calvin Ramsay — Has joined St Mirren on loan for the rest of the season",
       "url": "#/moves"
     }
   ]
