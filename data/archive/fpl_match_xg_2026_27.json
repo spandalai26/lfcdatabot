@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
   "source": "Official FPL API (event/{gw}/live/)",
-  "fixture_count": 180,
+  "fixture_count": 181,
   "fixtures": {
     "1": {
       "fixture_id": 1,
@@ -3242,6 +3242,24 @@
       "xga_h": 1.39,
       "xga_a": 2.29,
       "locked": true
+    },
+    "186": {
+      "fixture_id": 186,
+      "gw": 19,
+      "kickoff_time": "2027-01-01T20:00:00Z",
+      "team_h_id": 13,
+      "team_a_id": 9,
+      "team_h": "Leeds",
+      "team_a": "Everton",
+      "goals_h": 3,
+      "goals_a": 1,
+      "red_cards_h": 0,
+      "red_cards_a": 0,
+      "xg_h": 2.42,
+      "xg_a": 0.71,
+      "xga_h": 0.71,
+      "xga_a": 2.41,
+      "locked": false
     }
   }
 }

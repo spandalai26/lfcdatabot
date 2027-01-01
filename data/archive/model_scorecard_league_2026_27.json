@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2027-01-01T18:37:49Z",
+  "updated_at": "2027-01-01T22:36:37Z",
   "model_version": "v1.0-xg-eb14",
   "baseline": {
     "sample_size": 173,
@@ -12,19 +12,19 @@
     "away_win_pct": 28.3,
     "description": "Frozen league-wide outcome rates from the 173 Premier League matches played before tracking began (41.6% home win, 30.1% draw, 28.3% away win)."
   },
-  "graded_count": 7,
+  "graded_count": 8,
   "calibration_ready": false,
-  "model_brier": 0.546,
-  "baseline_brier": 0.734,
+  "model_brier": 0.519,
+  "baseline_brier": 0.706,
   "brier_diff": -0.188,
   "by_version": [
     {
       "model_version": "v1.0-xg-eb14",
-      "graded_count": 7,
-      "model_brier": 0.546,
-      "baseline_brier": 0.734,
+      "graded_count": 8,
+      "model_brier": 0.519,
+      "baseline_brier": 0.706,
       "brier_diff": -0.188,
-      "verdict_threshold": 0.17,
+      "verdict_threshold": 0.159,
       "too_early_to_judge": true,
       "verdict_label": "Too early to judge"
     }
@@ -203,6 +203,31 @@
       "baseline_brier_exact": 0.777306,
       "logged_at": "2026-12-30T18:37:30Z",
       "locked_at": "2026-12-30T22:36:30Z",
+      "model_version": "v1.0-xg-eb14"
+    },
+    {
+      "fixture_id": 186,
+      "gameweek": 19,
+      "kickoff_time": "2027-01-01T20:00:00Z",
+      "date": "2027-01-01",
+      "home_team": "Leeds",
+      "away_team": "Everton",
+      "is_lfc": false,
+      "goals_home": 3,
+      "goals_away": 1,
+      "actual_outcome": "H",
+      "home_win_pct": 53.5,
+      "draw_pct": 24.9,
+      "away_win_pct": 21.6,
+      "expected_goals_home": 1.61,
+      "expected_goals_away": 0.92,
+      "outcome_prob_pct": 53.5,
+      "model_brier": 0.325,
+      "baseline_brier": 0.511,
+      "model_brier_exact": 0.324882,
+      "baseline_brier_exact": 0.51141,
+      "logged_at": "2027-01-01T18:37:49Z",
+      "locked_at": "2027-01-01T22:36:37Z",
       "model_version": "v1.0-xg-eb14"
     }
   ]

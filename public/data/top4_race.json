@@ -1,10 +1,10 @@
 {
   "season": "2026-27",
-  "updated_at": "2027-01-01T18:37:49Z",
+  "updated_at": "2027-01-01T22:36:37Z",
   "model_version": "v1.0-xg-eb14",
-  "stale": false,
-  "stale_since": null,
-  "stale_reason": null,
+  "stale": true,
+  "stale_since": "2027-01-01T18:37:49Z",
+  "stale_reason": "Source sync mismatch (Leeds: 18+19!=38, Everton: 18+19!=38)",
   "trials": 3000,
   "noise_threshold_pp": 2.0,
   "rival_range_pct": [

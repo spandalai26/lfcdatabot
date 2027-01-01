@@ -1,13 +1,13 @@
 {
   "season": "2026-27",
-  "updated_at": "2027-01-01T18:37:49Z",
+  "updated_at": "2027-01-01T22:36:37Z",
   "has_next_match": true,
   "is_pl": true,
   "model_available": true,
   "model_note": "Odds and expected goals are team-level Poisson ratings and do not adjust for individual absences.",
-  "stale": false,
-  "stale_since": null,
-  "stale_reason": null,
+  "stale": true,
+  "stale_since": "2027-01-01T18:37:49Z",
+  "stale_reason": "Source sync mismatch (Leeds: 18+19!=38, Everton: 18+19!=38)",
   "fixture": {
     "id": "PL-187",
     "fixture_id": 187,
@@ -291,8 +291,8 @@
     "weighted_top4_empirical_pct": 57.9,
     "weighted_top4_analytical_pct": 58.0,
     "trials": 3000,
-    "stale": false,
-    "stale_since": null,
+    "stale": true,
+    "stale_since": "2027-01-01T18:37:49Z",
     "note": "Grouped from the existing 3,000 season simulations by this match's simulated result."
   },
   "absences": {
