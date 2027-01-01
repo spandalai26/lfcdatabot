@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "updated_at": "2027-01-01T06:06:47Z",
-  "rss_updated_at": "2027-01-01T06:06:46Z",
+  "updated_at": "2027-01-01T14:36:51Z",
+  "rss_updated_at": "2027-01-01T14:36:51Z",
   "rss_stale": false,
   "rss_stale_since": null,
   "availability": [
@@ -14,7 +14,7 @@
       "player": "Virgil van Dijk",
       "position": "DEF",
       "status": "Doubtful",
-      "headline": "Virgil van Dijk (DEF): Knee injury - 50% chance of playing",
+      "headline": "Virgil van Dijk (DEF): Knee injury - 25% chance of playing",
       "url": "#/moves"
     },
     {
@@ -58,11 +58,11 @@
       "badge": "Squad",
       "source": "Squad Report",
       "date": "2027-01-01",
-      "display_date": "Injured",
+      "display_date": "Doubtful",
       "player": "Ryan Gravenberch",
       "position": "MID",
-      "status": "Injured",
-      "headline": "Ryan Gravenberch (MID): Foot injury - Unknown return date",
+      "status": "Doubtful",
+      "headline": "Ryan Gravenberch (MID): Foot injury - 50% chance of playing",
       "url": "#/moves"
     },
     {
@@ -249,6 +249,16 @@
     {
       "kind": "news",
       "badge": "News",
+      "source": "BBC Sport",
+      "date": "2027-01-01",
+      "display_date": "Jan 1",
+      "headline": "Iraola on the January transfer window",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cq5yykxnk68mo?at_medium=RSS&at_campaign=rss",
+      "is_transfer": true
+    },
+    {
+      "kind": "news",
+      "badge": "News",
       "source": "The Guardian",
       "date": "2026-12-31",
       "display_date": "Dec 31",
@@ -268,6 +278,16 @@
     }
   ],
   "news": [
+    {
+      "kind": "news",
+      "badge": "News",
+      "source": "BBC Sport",
+      "date": "2027-01-01",
+      "display_date": "Jan 1",
+      "headline": "Iraola on the January transfer window",
+      "url": "https://www.bbc.co.uk/sport/football/videos/cq5yykxnk68mo?at_medium=RSS&at_campaign=rss",
+      "is_transfer": true
+    },
     {
       "kind": "news",
       "badge": "News",
@@ -316,16 +336,6 @@
       "display_date": "Dec 30",
       "headline": "How Alisson and Nyoni inspired Liverpool's comeback win over Villa",
       "url": "https://www.bbc.co.uk/sport/football/videos/cq999pnzr3r7o?at_medium=RSS&at_campaign=rss",
-      "is_transfer": false
-    },
-    {
-      "kind": "news",
-      "badge": "News",
-      "source": "BBC Sport",
-      "date": "2026-12-30",
-      "display_date": "Dec 30",
-      "headline": "Andoni Iraola post-match interview - Aston Villa 2-5 Liverpool",
-      "url": "https://www.bbc.co.uk/sport/football/videos/c6y88933j152o?at_medium=RSS&at_campaign=rss",
       "is_transfer": false
     },
     {

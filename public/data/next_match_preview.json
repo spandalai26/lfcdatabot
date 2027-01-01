@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2027-01-01T06:06:46Z",
+  "updated_at": "2027-01-01T14:36:51Z",
   "has_next_match": true,
   "is_pl": true,
   "model_available": true,
@@ -38,7 +38,7 @@
     "expected_goals_away": 0.99,
     "expected_goals_lfc": 2.08,
     "expected_goals_opp": 0.99,
-    "logged_at": "2027-01-01T06:06:46Z",
+    "logged_at": "2027-01-01T14:36:51Z",
     "status": "open",
     "model_version": "v1.0-xg-eb14",
     "from_prediction_log": true,
@@ -298,38 +298,22 @@
   "absences": {
     "counts": {
       "total": 9,
-      "out": 5,
+      "out": 4,
       "suspended": 0,
-      "injured": 5,
-      "doubtful": 4
+      "injured": 4,
+      "doubtful": 5
     },
     "available_minutes": 1620,
     "team_total_xgi": 59.49,
     "impact": {
-      "out_xgi_share_pct": 0.6,
-      "doubtful_xgi_share_pct": 22.8,
+      "out_xgi_share_pct": 0.0,
+      "doubtful_xgi_share_pct": 23.4,
       "combined_xgi_share_pct": 23.4,
-      "summary_out": "Players out (injured or suspended) account for 0.6% of Liverpool's xG + xA this season.",
-      "summary_doubtful": "Doubtful players account for 22.8% of Liverpool's xG + xA this season.",
+      "summary_out": "Players out (injured or suspended) account for 0.0% of Liverpool's xG + xA this season.",
+      "summary_doubtful": "Doubtful players account for 23.4% of Liverpool's xG + xA this season.",
       "framing_note": "Measures attacking output missing, not points lost. For defenders and goalkeepers, minutes share is shown instead because xG + xA does not measure their value."
     },
     "players": [
-      {
-        "id": 371,
-        "name": "Ryan Gravenberch",
-        "web_name": "Gravenberch",
-        "position": "MID",
-        "shirt_number": 38,
-        "status": "i",
-        "status_label": "Injured",
-        "news": "Foot injury - Unknown return date",
-        "minutes": 341,
-        "minutes_share_pct": 21.0,
-        "xgi": 0.34,
-        "xgi_share_pct": 0.6,
-        "xgi_per_90": 0.09,
-        "minutes_only": false
-      },
       {
         "id": 360,
         "name": "Conor Bradley",
@@ -402,7 +386,7 @@
         "shirt_number": 4,
         "status": "d",
         "status_label": "Doubtful",
-        "news": "Knee injury - 50% chance of playing",
+        "news": "Knee injury - 25% chance of playing",
         "minutes": 1260,
         "minutes_share_pct": 77.8,
         "xgi": 1.27,
@@ -456,6 +440,22 @@
         "xgi": 4.5,
         "xgi_share_pct": 7.6,
         "xgi_per_90": 0.52,
+        "minutes_only": false
+      },
+      {
+        "id": 371,
+        "name": "Ryan Gravenberch",
+        "web_name": "Gravenberch",
+        "position": "MID",
+        "shirt_number": 38,
+        "status": "d",
+        "status_label": "Doubtful",
+        "news": "Foot injury - 50% chance of playing",
+        "minutes": 341,
+        "minutes_share_pct": 21.0,
+        "xgi": 0.34,
+        "xgi_share_pct": 0.6,
+        "xgi_per_90": 0.09,
         "minutes_only": false
       }
     ],
