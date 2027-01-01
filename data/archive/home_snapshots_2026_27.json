@@ -1,10 +1,10 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-31T14:37:34Z",
+  "updated_at": "2027-01-01T18:37:50Z",
   "snapshots": [
     {
-      "recorded_at": "2026-12-31T14:37:34Z",
-      "date": "2026-12-31",
+      "recorded_at": "2027-01-01T18:37:50Z",
+      "date": "2027-01-01",
       "lfc_played": 18,
       "last_lfc_fixture_id": 171,
       "last_lfc_opponent": "Aston Villa",
@@ -48,7 +48,7 @@
         "358": {
           "name": "Kerkez",
           "position": "DEF",
-          "status": "a",
+          "status": "d",
           "minutes_share_pct": 85.2
         },
         "368": {

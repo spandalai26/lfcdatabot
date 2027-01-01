@@ -1,10 +1,22 @@
 {
-  "updated_at": "2027-01-01T14:36:51Z",
+  "updated_at": "2027-01-01T18:37:50Z",
   "rss_live": true,
   "rss_stale": false,
   "rss_stale_since": null,
   "count": 15,
   "items": [
+    {
+      "kind": "status",
+      "badge": "Squad",
+      "source": "Squad Report",
+      "date": "2027-01-01",
+      "display_date": "Doubtful",
+      "player": "Milos Kerkez",
+      "position": "DEF",
+      "status": "Doubtful",
+      "headline": "Milos Kerkez (DEF): Illness - 75% chance of playing",
+      "url": "#/moves"
+    },
     {
       "kind": "status",
       "badge": "Squad",
@@ -27,18 +39,6 @@
       "position": "MID",
       "status": "Doubtful",
       "headline": "Bradley Barcola (MID): Leg injury - 75% chance of playing",
-      "url": "#/moves"
-    },
-    {
-      "kind": "status",
-      "badge": "Squad",
-      "source": "Squad Report",
-      "date": "2027-01-01",
-      "display_date": "Doubtful",
-      "player": "Victor Munoz",
-      "position": "MID",
-      "status": "Doubtful",
-      "headline": "Victor Munoz (MID): Illness - 75% chance of playing",
       "url": "#/moves"
     },
     {

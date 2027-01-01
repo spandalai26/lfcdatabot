@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "updated_at": "2027-01-01T14:36:51Z",
+  "updated_at": "2027-01-01T18:37:49Z",
   "has_next_match": true,
   "is_pl": true,
   "model_available": true,
@@ -38,7 +38,7 @@
     "expected_goals_away": 0.99,
     "expected_goals_lfc": 2.08,
     "expected_goals_opp": 0.99,
-    "logged_at": "2027-01-01T14:36:51Z",
+    "logged_at": "2027-01-01T18:37:49Z",
     "status": "open",
     "model_version": "v1.0-xg-eb14",
     "from_prediction_log": true,
@@ -297,20 +297,20 @@
   },
   "absences": {
     "counts": {
-      "total": 9,
+      "total": 10,
       "out": 4,
       "suspended": 0,
       "injured": 4,
-      "doubtful": 5
+      "doubtful": 6
     },
     "available_minutes": 1620,
     "team_total_xgi": 59.49,
     "impact": {
       "out_xgi_share_pct": 0.0,
-      "doubtful_xgi_share_pct": 23.4,
-      "combined_xgi_share_pct": 23.4,
+      "doubtful_xgi_share_pct": 25.0,
+      "combined_xgi_share_pct": 25.0,
       "summary_out": "Players out (injured or suspended) account for 0.0% of Liverpool's xG + xA this season.",
-      "summary_doubtful": "Doubtful players account for 23.4% of Liverpool's xG + xA this season.",
+      "summary_doubtful": "Doubtful players account for 25.0% of Liverpool's xG + xA this season.",
       "framing_note": "Measures attacking output missing, not points lost. For defenders and goalkeepers, minutes share is shown instead because xG + xA does not measure their value."
     },
     "players": [
@@ -375,6 +375,22 @@
         "minutes_share_pct": 0.0,
         "xgi": 0.0,
         "xgi_share_pct": 0.0,
+        "xgi_per_90": null,
+        "minutes_only": true
+      },
+      {
+        "id": 358,
+        "name": "Milos Kerkez",
+        "web_name": "Kerkez",
+        "position": "DEF",
+        "shirt_number": 6,
+        "status": "d",
+        "status_label": "Doubtful",
+        "news": "Illness - 75% chance of playing",
+        "minutes": 1381,
+        "minutes_share_pct": 85.2,
+        "xgi": 0.96,
+        "xgi_share_pct": 1.6,
         "xgi_per_90": null,
         "minutes_only": true
       },
